@@ -1,0 +1,51 @@
+# The same checks CI runs, before a commit. Install with `pre-commit install`.
+# Hooks are pinned by commit; the comment names the release.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: cef0300fd0fc4d2a87a85fa2093c6b283ea36f4b # v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: check-merge-conflict
+      - id: detect-private-key
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: 916ad0aaa108c64d294101002066f530ea170b10 # v0.23.3
+    hooks:
+      - id: markdownlint-cli2
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: fa412071e4f5d44d44f9e365f4676f9df92456a2 # v1.30.1
+    hooks:
+      - id: zizmor
+        args: ["--persona=pedantic"]
+  - repo: local
+    hooks:
+      - id: lock
+        name: pdm lock --check
+        entry: pdm lock --check
+        language: system
+        pass_filenames: false
+        files: ^(pyproject\.toml|pdm\.lock)$
+      - id: lint
+        name: ruff check
+        entry: pdm run lint
+        language: system
+        pass_filenames: false
+      - id: format
+        name: ruff format --check
+        entry: pdm run format
+        language: system
+        pass_filenames: false
+      - id: typecheck
+        name: mypy (three platforms)
+        entry: pdm run typecheck
+        language: system
+        pass_filenames: false
+      - id: gate
+        name: public-surface gate
+        entry: pdm run gate
+        language: system
+        pass_filenames: false

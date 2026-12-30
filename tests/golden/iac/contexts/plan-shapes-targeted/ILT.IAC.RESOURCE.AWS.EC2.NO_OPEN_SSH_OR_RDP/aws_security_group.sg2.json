@@ -1,0 +1,288 @@
+{
+  "context": {
+    "apiVersion": "iltero.com/v1",
+    "apply_job_details": null,
+    "apply_job_timing": null,
+    "approvals": null,
+    "artifact": null,
+    "assurance": null,
+    "attestation_outcome": null,
+    "change": {
+      "digest": "sha256:8bc61d2e44e77b84000c054d83062484ce24fb5810e71e773e109416e8c41b87",
+      "resources": [
+        {
+          "action": "create",
+          "category": "security_group",
+          "id": "aws_security_group.sg",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group"
+        },
+        {
+          "action": "create",
+          "category": "security_group",
+          "id": "aws_security_group.sg2",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group"
+        },
+        {
+          "action": "create",
+          "category": "security_group_rule",
+          "id": "aws_security_group_rule.r",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group_rule"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_vpc.v",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_vpc"
+        }
+      ]
+    },
+    "commit_review": null,
+    "deployment": null,
+    "drift_check": null,
+    "evaluation": {
+      "activity": "iac_change",
+      "assertion": {
+        "id": "ILT.IAC.RESOURCE.AWS.EC2.NO_OPEN_SSH_OR_RDP",
+        "version": "1.0.0"
+      },
+      "id": "golden-run",
+      "stage": "plan",
+      "timestamp": "2026-09-21T12:00:00.000Z"
+    },
+    "evaluations": null,
+    "kind": "AssuranceContext",
+    "organization_scope": {
+      "environment": {
+        "allowed_pipeline_definitions": [],
+        "name": "production",
+        "production": true
+      },
+      "organization": null,
+      "workspace": null
+    },
+    "plan": {
+      "applyable": true,
+      "artifact_digest": null,
+      "artifact_digest_source": "not_provided",
+      "complete": false,
+      "digest": "sha256:587ab9cf10b6bf31448f4e0e42a5483039f33d659913cdfd739f069e5a2d2714",
+      "digest_version": "redacted-1",
+      "format_version": "1.2",
+      "resource_categories_digest": "sha256:6b16bf42ad0cabea59da28b3d4cf39c62e3d93b07814dc624a1095eb20fc4bbb",
+      "resources": [
+        {
+          "action": "create",
+          "category": "security_group",
+          "id": "aws_security_group.sg",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group"
+        },
+        {
+          "action": "create",
+          "category": "security_group",
+          "id": "aws_security_group.sg2",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group"
+        },
+        {
+          "action": "create",
+          "category": "security_group_rule",
+          "id": "aws_security_group_rule.r",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group_rule"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_vpc.v",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_vpc"
+        }
+      ],
+      "source_commit": "c84e7a1000000000000000000000000000000000",
+      "tool": "terraform",
+      "tool_version": "1.14.0"
+    },
+    "reference_time": {
+      "source": "runner_clock",
+      "value": "2026-09-21T12:00:00.000Z"
+    },
+    "replan_check": null,
+    "resource": {
+      "action": "create",
+      "after": {
+        "arn": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "description": "Managed by Terraform",
+        "egress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ingress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "name": "sg2",
+        "name_prefix": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "owner_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "revoke_rules_on_delete": false,
+        "tags": null,
+        "tags_all": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "timeouts": null,
+        "vpc_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        }
+      },
+      "before": null,
+      "category": "security_group",
+      "id": "aws_security_group.sg2",
+      "module": null,
+      "name": "sg2",
+      "provider": "aws",
+      "related": [
+        {
+          "address": "aws_security_group_rule.r",
+          "relation": "configures",
+          "resource": {
+            "action": "create",
+            "address": "aws_security_group_rule.r",
+            "after": {
+              "cidr_blocks": null,
+              "description": null,
+              "from_port": 1,
+              "id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "ipv6_cidr_blocks": null,
+              "prefix_list_ids": null,
+              "protocol": "tcp",
+              "security_group_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "security_group_rule_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "self": false,
+              "source_security_group_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "timeouts": null,
+              "to_port": 1,
+              "type": "ingress"
+            },
+            "before": null,
+            "type": "aws_security_group_rule"
+          },
+          "tool_data": {
+            "match": "instance",
+            "tool": "terraform"
+          },
+          "type": "aws_security_group_rule",
+          "via": [
+            "source_security_group_id"
+          ]
+        }
+      ],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [
+          "ingress"
+        ],
+        "arguments_that_refer_to_a_resource": [
+          {
+            "argument": "vpc_id",
+            "attribute": "id",
+            "configured_address": "aws_vpc.v",
+            "resource_type": "aws_vpc"
+          }
+        ],
+        "importing": null,
+        "previous_address": null,
+        "provider_source": "registry.terraform.io/hashicorp/aws",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "aws_security_group"
+    },
+    "run": null,
+    "source": {
+      "commit": {
+        "sha": "c84e7a1000000000000000000000000000000000"
+      },
+      "pull_request": null,
+      "ref": {
+        "name": "main",
+        "type": "branch"
+      },
+      "repository": null,
+      "vcs": "git"
+    },
+    "subject": {
+      "identities": [
+        {
+          "scheme": "terraform_address",
+          "scope": {
+            "unit": "root"
+          },
+          "value": "aws_security_group.sg2"
+        }
+      ],
+      "key": "sha256:923f82a9f4434392fbd302ef4441dedde6ac0144a03a2cccc90b262dc91019e1",
+      "kind": "resource"
+    },
+    "tests": null,
+    "verified_source": null,
+    "vulnerability_findings": null
+  },
+  "input_digest": "sha256:413e134e8f4c07fa5d245b2869fe34d5944e65decdc3560650315507ecdf1f6c"
+}

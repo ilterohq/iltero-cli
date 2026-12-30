@@ -1,0 +1,288 @@
+name: Release to PyPI
+
+# Pushing a tag vX.Y.Z is the release. Every job starts with no permissions;
+# what is published is the exact set of bytes that was built, smoked and
+# attested: each job re-checks the distribution digests the build recorded.
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  verify:
+    name: Verify the tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read # read the CI run's conclusion for this commit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: The tag names the project version and sits on main
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(grep -E '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
+          if [[ "v$version" != "$TAG" ]]; then
+            echo "::error::tag $TAG does not match project version $version"
+            exit 1
+          fi
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      # The push to main tests on Linux only. A manual CI run tests every Python version on every
+      # operating system, so a release needs both to have passed for this commit.
+      - name: CI passed for this commit on main, and so did a full manual run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for event in push workflow_dispatch; do
+            conclusion=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&event=${event}&status=completed" \
+              --jq '.workflow_runs[0].conclusion // empty')
+            if [[ "$conclusion" != "success" ]]; then
+              echo "::error::the ${event} CI run has not passed for ${GITHUB_SHA} (status: ${conclusion:-not found})"
+              if [[ "$event" == workflow_dispatch ]]; then
+                echo "::error::start it with: gh workflow run ci.yml --ref main"
+              fi
+              exit 1
+            fi
+          done
+      - name: The shared contract is one exact published version
+        run: |
+          if ! grep -Eq '^\s*"iltero-schemas==[0-9]' pyproject.toml || grep -q 'iltero-schemas @ ' pdm.lock; then
+            echo "::error::iltero-schemas must be pinned to one exact published version in pyproject.toml and pdm.lock"
+            exit 1
+          fi
+      - name: The changelog has this version's section and nothing left unreleased
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          section() { awk -v ver="$1" '$0 ~ "^## \\[" ver "\\]" { found = 1; next } found && /^## \[/ { exit } found { print }' CHANGELOG.md; }
+          if [[ -z "$(section "${TAG#v}" | grep -v '^\s*$')" ]]; then
+            echo "::error::CHANGELOG.md has no section for ${TAG#v}"
+            exit 1
+          fi
+          if [[ -n "$(section Unreleased | grep -v '^\s*$')" ]]; then
+            echo "::error::CHANGELOG.md still has entries under [Unreleased]"
+            exit 1
+          fi
+
+  build:
+    name: Build
+    needs: verify
+    uses: $/.github/workflows/build.yml
+    permissions:
+      contents: read
+    secrets:
+      PUBLIC_SURFACE_PRIVATE_PATTERNS: ${{ secrets.PUBLIC_SURFACE_PRIVATE_PATTERNS }}
+    with:
+      published: true
+
+  attest:
+    name: SBOM and build provenance
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write # sign the attestations with Sigstore
+      attestations: write # store the attestations on the repository
+      contents: read
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+      - name: The artifact is what the build recorded
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: (cd dist && echo "$CHECKSUMS" | sha256sum -c --strict)
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: smoke-support
+          path: smoke-support
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # The SBOM describes an installed platform wheel: the Python packages
+      # from their metadata and the vendored evaluator from the Go build
+      # information inside the binary. A directory of wheel archives would
+      # describe neither.
+      - name: Install the manylinux x86_64 wheel with its locked dependencies
+        run: |
+          python -m venv sbom-env
+          sbom-env/bin/pip install --quiet --require-hashes --only-binary :all: -r smoke-support/requirements-prod.txt
+          sbom-env/bin/pip install --quiet --no-deps dist/iltero_cli-*manylinux_2_17_x86_64*.whl
+          echo "site=$(sbom-env/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')" >> "$GITHUB_ENV"
+      - uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+        with:
+          path: ${{ env.site }}
+          format: spdx-json
+          output-file: iltero.sbom.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: The SBOM names the CLI and the evaluator
+        run: |
+          jq -e '.packages[] | select(.name == "iltero-cli")' iltero.sbom.spdx.json > /dev/null
+          jq -e '.packages[] | select(.name | test("open-policy-agent/opa"))' iltero.sbom.spdx.json > /dev/null
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*.whl, dist/*.tar.gz"
+      - uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
+        with:
+          # Every wheel except the Intel Mac one, whose cryptography version is not the one this SBOM lists.
+          subject-path: "dist/*linux*.whl, dist/*macosx*arm64.whl, dist/*win_amd64.whl, dist/*none-any.whl, dist/*.tar.gz"
+          sbom-path: iltero.sbom.spdx.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sbom
+          path: iltero.sbom.spdx.json
+          if-no-files-found: error
+
+  publish-to-testpypi:
+    name: Publish to TestPyPI
+    needs: [build, attest]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/iltero-cli
+    permissions:
+      id-token: write # trusted publishing; no API token is stored
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+      - name: The artifact is what the build recorded
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: (cd dist && echo "$CHECKSUMS" | sha256sum -c --strict)
+      # A file name already on TestPyPI is skipped so that a failure later in
+      # this run can be retried without a new tag; PyPI stays strict.
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+          print-hash: true
+
+  smoke-from-testpypi:
+    name: Install from TestPyPI
+    needs: [build, publish-to-testpypi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: smoke-support
+          path: smoke-support
+      # Dependencies come from PyPI only; TestPyPI serves exactly the one
+      # package under test, by exact version, with no dependency resolution.
+      - name: Install the release as a user would and check readiness
+        env:
+          TAG: ${{ github.ref_name }}
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: |
+          python -m venv v
+          v/bin/pip install --quiet --require-hashes --only-binary :all: -r smoke-support/requirements-prod.txt
+          for attempt in 1 2 3 4 5 6; do
+            if v/bin/pip install --quiet --no-deps --index-url https://test.pypi.org/simple/ "iltero-cli==${TAG#v}"; then
+              break
+            fi
+            [[ "$attempt" == 6 ]] && exit 1
+            sleep 20
+          done
+          v/bin/pip check
+          v/bin/pip download --quiet --no-deps --index-url https://test.pypi.org/simple/ -d fetched "iltero-cli==${TAG#v}"
+          (cd fetched && echo "$CHECKSUMS" | grep -F "$(ls)" | sha256sum -c --strict)
+          v/bin/iltero --version
+          v/bin/iltero doctor --format json > doctor.json
+          python -c "import json; r = json.load(open('doctor.json')); assert r['ready'], r['evaluator']['problem']"
+
+  publish-to-pypi:
+    name: Publish to PyPI
+    needs: [build, smoke-from-testpypi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/p/iltero-cli
+    permissions:
+      id-token: write # trusted publishing; no API token is stored
+      contents: read # verify the attestations made earlier in this run
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+      - name: The artifact is what the build recorded and what was attested
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && echo "$CHECKSUMS" | sha256sum -c --strict)
+          for artifact in dist/*.whl dist/*.tar.gz; do
+            gh attestation verify "$artifact" --repo "$GITHUB_REPOSITORY"
+          done
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          print-hash: true
+
+  github-release:
+    name: Create GitHub release
+    needs: [build, publish-to-pypi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the GitHub release and attach the distributions
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: sbom
+          path: dist
+      - name: The artifact is what the build recorded
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: (cd dist && echo "$CHECKSUMS" | sha256sum -c --strict --ignore-missing)
+      - name: Release notes are this version's changelog section
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          awk -v ver="${TAG#v}" '
+            $0 ~ "^## \\[" ver "\\]" { found = 1; next }
+            found && /^## \[/           { exit }
+            found                       { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+      - name: Create the release with every distribution and the SBOM attached
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Release $TAG" --notes-file "$RUNNER_TEMP/release-notes.md" dist/*

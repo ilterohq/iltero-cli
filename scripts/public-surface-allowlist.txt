@@ -1,0 +1,20 @@
+# Tokens the public-surface gate accepts although they match a forbidden
+# pattern: one per line, exactly as matched. Each is a documented test constant
+# or the redaction module's own pattern text, never a real value. A token
+# listed here must occur in a tracked file under iltero/ or tests/.
+/Users/[^
+/Users/***
+/home/[^
+/home/***
+/Users/alice
+/home/alice
+/home/x
+AKIAIOSFODNN7EXAMPLE
+ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123
+-----BEGIN PRIVATE KEY-----
+ilt_abc123def456
+ilt_p_abc-123_def456
+ilt_secret123456
+localhost:8000
+# Grype's update-download-timeout (300 seconds in nanoseconds), in the real Grype reports under tests/fixtures.
+300000000000

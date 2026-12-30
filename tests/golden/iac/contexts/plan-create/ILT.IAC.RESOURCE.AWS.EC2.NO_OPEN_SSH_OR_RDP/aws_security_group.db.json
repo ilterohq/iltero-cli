@@ -1,0 +1,542 @@
+{
+  "context": {
+    "apiVersion": "iltero.com/v1",
+    "apply_job_details": null,
+    "apply_job_timing": null,
+    "approvals": null,
+    "artifact": null,
+    "assurance": null,
+    "attestation_outcome": null,
+    "change": {
+      "digest": "sha256:47b73ef34c2ca3aaa0891f76c1b99c9acfc0009191f75bf67400bf8f88b0caf4",
+      "resources": [
+        {
+          "action": "create",
+          "category": "rds_instance",
+          "id": "aws_db_instance.payments",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_db_instance"
+        },
+        {
+          "action": "create",
+          "category": "iam_access_key",
+          "id": "aws_iam_access_key.ci[\"audit\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_access_key"
+        },
+        {
+          "action": "create",
+          "category": "iam_access_key",
+          "id": "aws_iam_access_key.ci[\"deploy\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_access_key"
+        },
+        {
+          "action": "create",
+          "category": "iam_user",
+          "id": "aws_iam_user.ci[\"audit\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_user"
+        },
+        {
+          "action": "create",
+          "category": "iam_user",
+          "id": "aws_iam_user.ci[\"deploy\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_user"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_instance.bastion",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_instance"
+        },
+        {
+          "action": "create",
+          "category": "kms_key",
+          "id": "aws_kms_key.payments",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_kms_key"
+        },
+        {
+          "action": "create",
+          "category": "s3_bucket",
+          "id": "aws_s3_bucket.logs",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_s3_bucket"
+        },
+        {
+          "action": "create",
+          "category": "public_access_setting",
+          "id": "aws_s3_bucket_public_access_block.logs",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "action": "create",
+          "category": "security_group",
+          "id": "aws_security_group.db",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_ssm_parameter.connection",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_ssm_parameter"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_subnet.private[0]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_subnet"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_subnet.private[1]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_subnet"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_vpc.main",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_vpc"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"primary\"].aws_sns_topic.alerts",
+          "module": "module.notify[\"primary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic"
+        },
+        {
+          "action": "create",
+          "category": "resource_policy",
+          "id": "module.notify[\"primary\"].aws_sns_topic_policy.alerts",
+          "module": "module.notify[\"primary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic_policy"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"secondary\"].aws_sns_topic.alerts",
+          "module": "module.notify[\"secondary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic"
+        },
+        {
+          "action": "create",
+          "category": "resource_policy",
+          "id": "module.notify[\"secondary\"].aws_sns_topic_policy.alerts",
+          "module": "module.notify[\"secondary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic_policy"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"primary\"].module.dlq.aws_sqs_queue.this",
+          "module": "module.notify[\"primary\"].module.dlq",
+          "provider": "aws",
+          "type": "aws_sqs_queue"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"secondary\"].module.dlq.aws_sqs_queue.this",
+          "module": "module.notify[\"secondary\"].module.dlq",
+          "provider": "aws",
+          "type": "aws_sqs_queue"
+        }
+      ]
+    },
+    "commit_review": null,
+    "deployment": null,
+    "drift_check": null,
+    "evaluation": {
+      "activity": "iac_change",
+      "assertion": {
+        "id": "ILT.IAC.RESOURCE.AWS.EC2.NO_OPEN_SSH_OR_RDP",
+        "version": "1.0.0"
+      },
+      "id": "golden-run",
+      "stage": "plan",
+      "timestamp": "2026-09-21T12:00:00.000Z"
+    },
+    "evaluations": null,
+    "kind": "AssuranceContext",
+    "organization_scope": {
+      "environment": {
+        "allowed_pipeline_definitions": [],
+        "name": "production",
+        "production": true
+      },
+      "organization": null,
+      "workspace": null
+    },
+    "plan": {
+      "applyable": true,
+      "artifact_digest": null,
+      "artifact_digest_source": "not_provided",
+      "complete": true,
+      "digest": "sha256:bc8e5bb8b5ae02f757db62aa2f38c562b7c5ed6e8086e5dd9dfb2f38a1791157",
+      "digest_version": "redacted-1",
+      "format_version": "1.2",
+      "resource_categories_digest": "sha256:6b16bf42ad0cabea59da28b3d4cf39c62e3d93b07814dc624a1095eb20fc4bbb",
+      "resources": [
+        {
+          "action": "create",
+          "category": "rds_instance",
+          "id": "aws_db_instance.payments",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_db_instance"
+        },
+        {
+          "action": "create",
+          "category": "iam_access_key",
+          "id": "aws_iam_access_key.ci[\"audit\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_access_key"
+        },
+        {
+          "action": "create",
+          "category": "iam_access_key",
+          "id": "aws_iam_access_key.ci[\"deploy\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_access_key"
+        },
+        {
+          "action": "create",
+          "category": "iam_user",
+          "id": "aws_iam_user.ci[\"audit\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_user"
+        },
+        {
+          "action": "create",
+          "category": "iam_user",
+          "id": "aws_iam_user.ci[\"deploy\"]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_iam_user"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_instance.bastion",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_instance"
+        },
+        {
+          "action": "create",
+          "category": "kms_key",
+          "id": "aws_kms_key.payments",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_kms_key"
+        },
+        {
+          "action": "create",
+          "category": "s3_bucket",
+          "id": "aws_s3_bucket.logs",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_s3_bucket"
+        },
+        {
+          "action": "create",
+          "category": "public_access_setting",
+          "id": "aws_s3_bucket_public_access_block.logs",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "action": "create",
+          "category": "security_group",
+          "id": "aws_security_group.db",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_security_group"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_ssm_parameter.connection",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_ssm_parameter"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_subnet.private[0]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_subnet"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_subnet.private[1]",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_subnet"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "aws_vpc.main",
+          "module": null,
+          "provider": "aws",
+          "type": "aws_vpc"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"primary\"].aws_sns_topic.alerts",
+          "module": "module.notify[\"primary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic"
+        },
+        {
+          "action": "create",
+          "category": "resource_policy",
+          "id": "module.notify[\"primary\"].aws_sns_topic_policy.alerts",
+          "module": "module.notify[\"primary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic_policy"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"secondary\"].aws_sns_topic.alerts",
+          "module": "module.notify[\"secondary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic"
+        },
+        {
+          "action": "create",
+          "category": "resource_policy",
+          "id": "module.notify[\"secondary\"].aws_sns_topic_policy.alerts",
+          "module": "module.notify[\"secondary\"]",
+          "provider": "aws",
+          "type": "aws_sns_topic_policy"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"primary\"].module.dlq.aws_sqs_queue.this",
+          "module": "module.notify[\"primary\"].module.dlq",
+          "provider": "aws",
+          "type": "aws_sqs_queue"
+        },
+        {
+          "action": "create",
+          "category": {
+            "__unknown": true,
+            "reason": "resource_type_not_reviewed"
+          },
+          "id": "module.notify[\"secondary\"].module.dlq.aws_sqs_queue.this",
+          "module": "module.notify[\"secondary\"].module.dlq",
+          "provider": "aws",
+          "type": "aws_sqs_queue"
+        }
+      ],
+      "source_commit": "c84e7a1000000000000000000000000000000000",
+      "tool": "terraform",
+      "tool_version": "1.14.0"
+    },
+    "reference_time": {
+      "source": "runner_clock",
+      "value": "2026-09-21T12:00:00.000Z"
+    },
+    "replan_check": null,
+    "resource": {
+      "action": "create",
+      "after": {
+        "arn": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "description": "database access",
+        "egress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ingress": [
+          {
+            "cidr_blocks": [
+              "10.0.0.0/16"
+            ],
+            "description": "",
+            "from_port": 5432,
+            "ipv6_cidr_blocks": [],
+            "prefix_list_ids": [],
+            "protocol": "tcp",
+            "security_groups": [],
+            "self": false,
+            "to_port": 5432
+          }
+        ],
+        "name": "payments-db",
+        "name_prefix": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "owner_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "revoke_rules_on_delete": false,
+        "tags": null,
+        "tags_all": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "timeouts": null,
+        "vpc_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        }
+      },
+      "before": null,
+      "category": "security_group",
+      "id": "aws_security_group.db",
+      "module": null,
+      "name": "db",
+      "provider": "aws",
+      "related": [],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [],
+        "arguments_that_refer_to_a_resource": [],
+        "importing": null,
+        "previous_address": null,
+        "provider_source": "registry.terraform.io/hashicorp/aws",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "aws_security_group"
+    },
+    "run": null,
+    "source": {
+      "commit": {
+        "sha": "c84e7a1000000000000000000000000000000000"
+      },
+      "pull_request": null,
+      "ref": {
+        "name": "main",
+        "type": "branch"
+      },
+      "repository": null,
+      "vcs": "git"
+    },
+    "subject": {
+      "identities": [
+        {
+          "scheme": "terraform_address",
+          "scope": {
+            "unit": "root"
+          },
+          "value": "aws_security_group.db"
+        }
+      ],
+      "key": "sha256:fa7977a3f92a7cb1d42b61cd025b8226732e94448e0070792635a83a10fe7770",
+      "kind": "resource"
+    },
+    "tests": null,
+    "verified_source": null,
+    "vulnerability_findings": null
+  },
+  "input_digest": "sha256:2afad4973b0019e8bef8dd53296522c275aeb956547f35d6f601289b1a282847"
+}

@@ -1,0 +1,910 @@
+{
+    "check_type": "terraform_plan",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_41",
+                "bc_check_id": null,
+                "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        1,
+                        "{\"format_version\":\"1.2\",\"terraform_version\":\"1.13.9\",\"planned_values\":{\"root_module\":{\"resources\":[{\"address\":\"aws_s3_bucket.logs\",\"mode\":\"managed\",\"type\":\"aws_s3_bucket\",\"name\":\"logs\",\"provider_name\":\"registry.opentofu.org/hashicorp/aws\",\"schema_version\":0,\"values\":{\"bucket\":\"plan-capture-logs-bucket\",\"force_destroy\":false,\"region\":\"us-east-1\",\"tags\":null,\"timeouts\":null},\"sensitive_values\":{\"cors_rule\":[],\"grant\":[],\"lifecycle_rule\":[],\"logging\":[],\"object_lock_configuration\":[],\"replication_configuration\":[],\"server_side_encryption_configuration\":[],\"tags_all\":{},\"versioning\":[],\"website\":[]},\"identity\":{\"account_id\":null,\"bucket\":null,\"region\":null},\"identity_schema_version\":0},{\"address\":\"awscc_s3_bucket.data\",\"mode\":\"managed\",\"type\":\"awscc_s3_bucket\",\"name\":\"data\",\"provider_name\":\"registry.opentofu.org/hashicorp/awscc\",\"schema_version\":1,\"values\":{\"bucket_name\":\"plan-capture-data-bucket\"},\"sensitive_values\":{\"accelerate_configuration\":{},\"analytics_configurations\":[],\"bucket_encryption\":{},\"cors_configuration\":{},\"intelligent_tiering_configurations\":[],\"inventory_configurations\":[],\"lifecycle_configuration\":{},\"logging_configuration\":{},\"metadata_configuration\":{},\"metadata_table_configuration\":{},\"metrics_configurations\":[],\"notification_configuration\":{},\"object_lock_configuration\":{},\"ownership_controls\":{},\"public_access_block_configuration\":{},\"replication_configuration\":{},\"tags\":[],\"versioning_configuration\":{},\"website_configuration\":{}}},{\"address\":\"null_resource.plain\",\"mode\":\"managed\",\"type\":\"null_resource\",\"name\":\"plain\",\"provider_name\":\"registry.opentofu.org/hashicorp/null\",\"schema_version\":0,\"values\":{\"triggers\":null},\"sensitive_values\":{}},{\"address\":\"null_resource.with_provisioner\",\"mode\":\"managed\",\"type\":\"null_resource\",\"name\":\"with_provisioner\",\"provider_name\":\"registry.opentofu.org/hashicorp/null\",\"schema_version\":0,\"values\":{\"triggers\":null},\"sensitive_values\":{}},{\"address\":\"random_id.suffix\",\"mode\":\"managed\",\"type\":\"random_id\",\"name\":\"suffix\",\"provider_name\":\"registry.opentofu.org/hashicorp/random\",\"schema_version\":0,\"values\":{\"byte_length\":4,\"keepers\":null,\"prefix\":null},\"sensitive_values\":{}},{\"address\":\"random_password.db\",\"mode\":\"managed\",\"type\":\"random_password\",\"name\":\"db\",\"provider_name\":\"registry.opentofu.org/hashicorp/random\",\"schema_version\":3,\"values\":{\"keepers\":null,\"length\":12,\"lower\":true,\"min_lower\":0,\"min_numeric\":0,\"min_special\":0,\"min_upper\":0,\"number\":true,\"numeric\":true,\"override_special\":null,\"special\":false,\"upper\":true},\"sensitive_values\":{\"bcrypt_hash\":true,\"result\":true}}]}},\"resource_changes\":[{\"address\":\"aws_s3_bucket.logs\",\"mode\":\"managed\",\"type\":\"aws_s3_bucket\",\"name\":\"logs\",\"provider_name\":\"registry.opentofu.org/hashicorp/aws\",\"change\":{\"actions\":[\"create\"],\"before\":null,\"after\":{\"bucket\":\"plan-capture-logs-bucket\",\"force_destroy\":false,\"region\":\"us-east-1\",\"tags\":null,\"timeouts\":null},\"after_unknown\":{\"acceleration_status\":true,\"acl\":true,\"arn\":true,\"bucket_domain_name\":true,\"bucket_namespace\":true,\"bucket_prefix\":true,\"bucket_region\":true,\"bucket_regional_domain_name\":true,\"cors_rule\":true,\"grant\":true,\"hosted_zone_id\":true,\"id\":true,\"lifecycle_rule\":true,\"logging\":true,\"object_lock_configuration\":true,\"object_lock_enabled\":true,\"policy\":true,\"replication_configuration\":true,\"request_payer\":true,\"server_side_encryption_configuration\":true,\"tags_all\":true,\"versioning\":true,\"website\":true,\"website_domain\":true,\"website_endpoint\":true},\"before_sensitive\":false,\"after_sensitive\":{\"cors_rule\":[],\"grant\":[],\"lifecycle_rule\":[],\"logging\":[],\"object_lock_configuration\":[],\"replication_configuration\":[],\"server_side_encryption_configuration\":[],\"tags_all\":{},\"versioning\":[],\"website\":[]},\"after_identity\":{\"account_id\":null,\"bucket\":null,\"region\":null}}},{\"address\":\"awscc_s3_bucket.data\",\"mode\":\"managed\",\"type\":\"awscc_s3_bucket\",\"name\":\"data\",\"provider_name\":\"registry.opentofu.org/hashicorp/awscc\",\"change\":{\"actions\":[\"create\"],\"before\":null,\"after\":{\"bucket_name\":\"plan-capture-data-bucket\"},\"after_unknown\":{\"abac_status\":true,\"accelerate_configuration\":true,\"access_control\":true,\"analytics_configurations\":true,\"arn\":true,\"bucket_encryption\":true,\"bucket_name_prefix\":true,\"bucket_namespace\":true,\"cors_configuration\":true,\"domain_name\":true,\"dual_stack_domain_name\":true,\"id\":true,\"intelligent_tiering_configurations\":true,\"inventory_configurations\":true,\"lifecycle_configuration\":true,\"logging_configuration\":true,\"metadata_configuration\":true,\"metadata_table_configuration\":true,\"metrics_configurations\":true,\"notification_configuration\":true,\"object_lock_configuration\":true,\"object_lock_enabled\":true,\"ownership_controls\":true,\"public_access_block_configuration\":true,\"regional_domain_name\":true,\"replication_configuration\":true,\"tags\":true,\"versioning_configuration\":true,\"website_configuration\":true,\"website_url\":true},\"before_sensitive\":false,\"after_sensitive\":{\"accelerate_configuration\":{},\"analytics_configurations\":[],\"bucket_encryption\":{},\"cors_configuration\":{},\"intelligent_tiering_configurations\":[],\"inventory_configurations\":[],\"lifecycle_configuration\":{},\"logging_configuration\":{},\"metadata_configuration\":{},\"metadata_table_configuration\":{},\"metrics_configurations\":[],\"notification_configuration\":{},\"object_lock_configuration\":{},\"ownership_controls\":{},\"public_access_block_configuration\":{},\"replication_configuration\":{},\"tags\":[],\"versioning_configuration\":{},\"website_configuration\":{}}}},{\"address\":\"null_resource.plain\",\"mode\":\"managed\",\"type\":\"null_resource\",\"name\":\"plain\",\"provider_name\":\"registry.opentofu.org/hashicorp/null\",\"change\":{\"actions\":[\"create\"],\"before\":null,\"after\":{\"triggers\":null},\"after_unknown\":{\"id\":true},\"before_sensitive\":false,\"after_sensitive\":{}}},{\"address\":\"null_resource.with_provisioner\",\"mode\":\"managed\",\"type\":\"null_resource\",\"name\":\"with_provisioner\",\"provider_name\":\"registry.opentofu.org/hashicorp/null\",\"change\":{\"actions\":[\"create\"],\"before\":null,\"after\":{\"triggers\":null},\"after_unknown\":{\"id\":true},\"before_sensitive\":false,\"after_sensitive\":{}}},{\"address\":\"random_id.suffix\",\"mode\":\"managed\",\"type\":\"random_id\",\"name\":\"suffix\",\"provider_name\":\"registry.opentofu.org/hashicorp/random\",\"change\":{\"actions\":[\"create\"],\"before\":null,\"after\":{\"byte_length\":4,\"keepers\":null,\"prefix\":null},\"after_unknown\":{\"b64_std\":true,\"b64_url\":true,\"dec\":true,\"hex\":true,\"id\":true},\"before_sensitive\":false,\"after_sensitive\":{}}},{\"address\":\"random_password.db\",\"mode\":\"managed\",\"type\":\"random_password\",\"name\":\"db\",\"provider_name\":\"registry.opentofu.org/hashicorp/random\",\"change\":{\"actions\":[\"create\"],\"before\":null,\"after\":{\"keepers\":null,\"length\":12,\"lower\":true,\"min_lower\":0,\"min_numeric\":0,\"min_special\":0,\"min_upper\":0,\"number\":true,\"numeric\":true,\"override_special\":null,\"special\":false,\"upper\":true},\"after_unknown\":{\"bcrypt_hash\":true,\"id\":true,\"result\":true},\"before_sensitive\":false,\"after_sensitive\":{\"bcrypt_hash\":true,\"result\":true}}}],\"configuration\":{\"provider_config\":{\"aws\":{\"name\":\"aws\",\"full_name\":\"registry.opentofu.org/hashicorp/aws\",\"expressions\":{\"region\":{\"constant_value\":\"us-east-1\"},\"skip_credentials_validation\":{\"constant_value\":true},\"skip_metadata_api_check\":{\"constant_value\":true},\"skip_requesting_account_id\":{\"constant_value\":true}}},\"awscc\":{\"name\":\"awscc\",\"full_name\":\"registry.opentofu.org/hashicorp/awscc\",\"expressions\":{\"endpoints\":{\"constant_value\":{\"sts\":\"http://127.0.0.1:47123\"}},\"region\":{\"constant_value\":\"us-east-1\"}}},\"null\":{\"name\":\"null\",\"full_name\":\"registry.opentofu.org/hashicorp/null\"},\"random\":{\"name\":\"random\",\"full_name\":\"registry.opentofu.org/hashicorp/random\"}},\"root_module\":{\"resources\":[{\"address\":\"aws_s3_bucket.logs\",\"mode\":\"managed\",\"type\":\"aws_s3_bucket\",\"name\":\"logs\",\"provider_config_key\":\"aws\",\"expressions\":{\"bucket\":{\"constant_value\":\"plan-capture-logs-bucket\"}},\"schema_version\":0},{\"address\":\"awscc_s3_bucket.data\",\"mode\":\"managed\",\"type\":\"awscc_s3_bucket\",\"name\":\"data\",\"provider_config_key\":\"awscc\",\"expressions\":{\"bucket_name\":{\"constant_value\":\"plan-capture-data-bucket\"}},\"schema_version\":1},{\"address\":\"null_resource.plain\",\"mode\":\"managed\",\"type\":\"null_resource\",\"name\":\"plain\",\"provider_config_key\":\"null\",\"schema_version\":0},{\"address\":\"null_resource.with_provisioner\",\"mode\":\"managed\",\"type\":\"null_resource\",\"name\":\"with_provisioner\",\"provider_config_key\":\"null\",\"provisioners\":[{\"type\":\"local-exec\"}],\"schema_version\":0},{\"address\":\"random_id.suffix\",\"mode\":\"managed\",\"type\":\"random_id\",\"name\":\"suffix\",\"provider_config_key\":\"random\",\"expressions\":{\"byte_length\":{\"constant_value\":4}},\"schema_version\":0},{\"address\":\"random_password.db\",\"mode\":\"managed\",\"type\":\"random_password\",\"name\":\"db\",\"provider_config_key\":\"random\",\"expressions\":{\"length\":{\"constant_value\":12},\"special\":{\"constant_value\":false}},\"schema_version\":3}]}},\"timestamp\":\"2026-11-20T17:14:01Z\",\"errored\":false}\n"
+                    ]
+                ],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    1
+                ],
+                "resource": "aws.default",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.provider.aws.credentials",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws.default",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "acl",
+                        "access_control_policy",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy/grant"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": null,
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "access_control_policy/grant/*/permission",
+                        "acl",
+                        "access_control_policy",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy/grant"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "block_public_policy",
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": null,
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "lifecycle_rule"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": null,
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "logging"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "rule/*/status",
+                        "replication_configuration/rules/*/status"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": null,
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "bucket": [
+                                    "plan-capture-logs-bucket"
+                                ],
+                                "force_destroy": [
+                                    false
+                                ],
+                                "region": [
+                                    "us-east-1"
+                                ],
+                                "tags": [
+                                    null
+                                ],
+                                "timeouts": [
+                                    null
+                                ],
+                                "__file__": [
+                                    "/private/tmp/iltero-capture/work/input/plan.json"
+                                ],
+                                "__startline__": [
+                                    1
+                                ],
+                                "__endline__": [
+                                    1
+                                ],
+                                "start_line": [
+                                    0
+                                ],
+                                "end_line": [
+                                    0
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__change_actions__": [
+                                    "create"
+                                ],
+                                "__change_keys__": []
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning/enabled",
+                        "resource_type",
+                        "versioning_configuration/status"
+                    ]
+                },
+                "code_block": [],
+                "file_path": "/plan.json",
+                "file_abs_path": "/private/tmp/iltero-capture/work/input/plan.json",
+                "repo_file_path": "/input/plan.json",
+                "file_line_range": [
+                    0,
+                    0
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": "aws_s3_bucket.logs",
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/private/tmp/iltero-capture/work/input/plan.json"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 5,
+        "failed": 7,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 6,
+        "checkov_version": "3.4.3"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

@@ -1,0 +1,162 @@
+name: Scheduled checks
+
+# A vulnerability can be published after the last push, when no other check
+# runs. This workflow audits the locked dependencies every Monday and on a
+# manual run. It keeps one labelled issue:
+# - A finding opens the issue or updates it. A comment is added when the
+#   findings change.
+# - A clean audit closes the issue.
+# - A check that does not finish keeps the issue's text, adds what it found
+#   and comments when the result is new. It opens an issue when none is open.
+on:
+  schedule:
+    - cron: "27 6 * * 1"
+  workflow_dispatch:
+
+# Each job asks for the permissions it needs.
+permissions: {}
+
+concurrency:
+  group: scheduled-checks
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHON_VERSION: "3.11"
+  # This is the PDM version that wrote pdm.lock. It must match ci.yml.
+  PDM_VERSION: "2.26.2"
+  PDM_NO_CACHE: "1"
+  PDM_CHECK_UPDATE: "false"
+
+jobs:
+  check:
+    name: Dependency audit
+    # Forks do not run the schedule.
+    if: github.repository == 'ilterohq/iltero-cli'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      report: ${{ steps.report.outputs.report }}
+      result: ${{ steps.report.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pdm-project/setup-pdm@973541a5febeafcfdadf8a51211435be6ecfd90f # v4.5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          version: ${{ env.PDM_VERSION }}
+          cache: false
+      - name: Install pip-audit
+        run: pip install --require-hashes --no-deps -r .github/requirements/pip-audit.txt
+      # These are the same lists as in ci.yml. Each list is audited even when
+      # another has a finding. The report step reads the results and says when an
+      # audit did not finish, so this step never fails the job.
+      - name: pip-audit over every locked package
+        id: audit
+        continue-on-error: true
+        run: |
+          lists="$RUNNER_TEMP/lists"
+          audits="$RUNNER_TEMP/audits"
+          mkdir "$lists" "$audits"
+          for name in prod dev other-systems; do
+            code=0
+            scripts/audit-dependencies.sh "$name" "$lists/$name.txt" --format json --desc off \
+              --output "$audits/$name.json" || code=$?
+            echo "$code" > "$audits/$name.code"
+            echo "$name: exit code $code"
+          done
+          touch "$audits/finished"
+      # The issue text holds only fixed sentences, the run's address, and
+      # package names, versions and vulnerability ids of the expected shape.
+      - name: Write the issue text
+        id: report
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python -I scripts/scheduled_check_report.py --audits "$RUNNER_TEMP/audits" \
+            --run-url "$RUN_URL" --output "$RUNNER_TEMP/issue.md" --result "$RUNNER_TEMP/result"
+          cat "$RUNNER_TEMP/issue.md"
+          echo "result=$(cat "$RUNNER_TEMP/result")" >> "$GITHUB_OUTPUT"
+          delimiter="report_$(openssl rand -hex 16)"
+          {
+            echo "report<<$delimiter"
+            cat "$RUNNER_TEMP/issue.md"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
+  issue:
+    name: Open, update or close the issue
+    needs: [check]
+    # The job also runs when the check failed or ran out of time, so a check
+    # that keeps breaking is not missed. A scheduled run always runs on the
+    # default branch. A manual run from another branch writes no issue.
+    if: >-
+      always() &&
+      needs.check.result != 'skipped' &&
+      (github.event_name == 'schedule' ||
+       github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write # open, update or close the scheduled-check issue
+    steps:
+      # The lookup reads only open issues with the label, opened by this
+      # workflow, with the exact title.
+      - name: Write the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CHECK_RESULT: ${{ needs.check.result }}
+          REPORT: ${{ needs.check.outputs.report }}
+          AUDIT_RESULT: ${{ needs.check.outputs.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "Scheduled check: known vulnerabilities in dependencies"
+        run: |
+          number=$(gh issue list --state open --label scheduled-check --author app/github-actions \
+            --json number,title --jq '.[] | select(.title == env.TITLE) | .number' | head -n 1)
+          current=""
+          if [ -n "$number" ]; then
+            current=$(gh issue view "$number" --json body --jq .body)
+          fi
+          if [ "$CHECK_RESULT" = "success" ] && [ "$AUDIT_RESULT" = "clean" ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "The scheduled check found nothing this time. See the run: $RUN_URL"
+            fi
+            exit 0
+          fi
+          marker=$(printf '%s\n' "$REPORT" | grep -E '^<!-- findings [0-9a-f]{64} -->$' || true)
+          if [ "$CHECK_RESULT" = "success" ] && [ "$AUDIT_RESULT" = "findings" ] && [ -n "$marker" ]; then
+            body="$REPORT"
+            comment="The result of the scheduled check changed. This issue lists the current findings. See the run: $RUN_URL"
+          elif [ "$CHECK_RESULT" = "success" ] && [ "$AUDIT_RESULT" = "unfinished" ] && [ -n "$marker" ]; then
+            # Only part of the audit finished. The findings that an open issue
+            # lists may still apply, so what this run found is added below them.
+            comment="Part of the scheduled check did not finish. This issue keeps its earlier text and adds what this run found. See the run: $RUN_URL"
+            if grep -qF -- "$marker" <<< "$current"; then exit 0; fi
+            body="$REPORT"
+            if [ -n "$current" ]; then body=$(printf '%s\n\n---\n\n%s' "$current" "$REPORT"); fi
+          else
+            # The check broke or ran out of time and has no report. The issue's
+            # text is kept for the same reason.
+            marker="<!-- the last check did not finish -->"
+            comment="The scheduled check could not run to the end. See the run: $RUN_URL"
+            if grep -qF -- "$marker" <<< "$current"; then exit 0; fi
+            body=$(printf '%s\n\n%s' "${current:-$comment}" "$marker")
+          fi
+          if [ -n "$number" ]; then
+            # GitHub sends an email for a comment, but not for an edit. The
+            # comment comes first, so that the next run repeats it if the edit
+            # fails.
+            if ! grep -qF -- "$marker" <<< "$current"; then
+              gh issue comment "$number" --body "$comment"
+            fi
+            printf '%s\n' "$body" | gh issue edit "$number" --body-file -
+          else
+            printf '%s\n' "$body" | gh issue create --label scheduled-check --title "$TITLE" --body-file -
+          fi

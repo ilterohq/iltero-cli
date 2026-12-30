@@ -1,0 +1,304 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Nothing in this workflow needs to write to the repository.
+permissions: {}
+
+# A newer push to a pull request supersedes the running check; a push to main
+# never cancels the run a later tag will require to have passed.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: iltero-cli
+
+env:
+  PYTHON_VERSION: "3.11"
+  # The version that wrote pdm.lock; `pdm lock --check` is only meaningful with it.
+  PDM_VERSION: "2.26.2"
+  PDM_NO_CACHE: "1"
+  PDM_CHECK_UPDATE: "false"
+  # The Python versions the tests run on. Linux runs all of them. macOS and Windows are billed at a higher
+  # rate, so a pull request tests them on the newest version only, and a manual run tests every version.
+  TEST_PYTHON_VERSIONS: "3.11 3.12 3.13"
+  NEWEST_PYTHON_VERSION: "3.13"
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      code: ${{ steps.plan.outputs.code }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+          fetch-depth: 0
+      # A pull request that changes only Markdown files or docs/ runs no tests and no build.
+      # The push to main has been tested in its pull request, so it tests on Linux only and builds nothing.
+      # The list of changed files is written to a file first, so a git failure fails this job instead of
+      # reading as "docs only". Renames are listed as a deletion and an addition, so a file moved out of the
+      # package still counts as code.
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          code=true
+          if [ "$EVENT" = pull_request ]; then
+            if [ -z "$BASE_SHA" ] || [ -z "$HEAD_SHA" ]; then
+              echo "::error::the pull request's base or head commit is missing"
+              exit 1
+            fi
+            git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changed"
+            if [ -s "$RUNNER_TEMP/changed" ] && ! grep -Evq '(\.md$|^docs/)' "$RUNNER_TEMP/changed"; then
+              code=false
+            fi
+          fi
+          case "$EVENT" in
+            workflow_dispatch) other_versions="$TEST_PYTHON_VERSIONS" ;;
+            pull_request) other_versions="$NEWEST_PYTHON_VERSION" ;;
+            *) other_versions="" ;;
+          esac
+          entries=()
+          for version in $TEST_PYTHON_VERSIONS; do
+            entries+=("{\"os\":\"ubuntu-24.04\",\"python-version\":\"$version\"}")
+          done
+          for os in macos-15 windows-2025; do
+            for version in $other_versions; do
+              entries+=("{\"os\":\"$os\",\"python-version\":\"$version\"}")
+            done
+          done
+          matrix="{\"include\":[$(IFS=,; echo "${entries[*]}")]}"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "code changed: $code"
+          echo "test matrix: $matrix"
+
+  lock:
+    name: Lock file in sync
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+      - uses: pdm-project/setup-pdm@973541a5febeafcfdadf8a51211435be6ecfd90f # v4.5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          version: ${{ env.PDM_VERSION }}
+          cache: false
+      # Never regenerate the lock in CI: resolution can execute build backends on
+      # untrusted input. A stale lock is fixed locally with `pdm lock`
+      # and then `pdm lock --refresh`, which lists the wheels of every platform. Never
+      # delete the lock file: only it holds the list of platforms.
+      - run: pdm lock --check
+
+  quality:
+    name: Lint, format, types, gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+      - uses: pdm-project/setup-pdm@973541a5febeafcfdadf8a51211435be6ecfd90f # v4.5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          version: ${{ env.PDM_VERSION }}
+          cache: false
+      # --no-isolation: the project's own editable install uses the hash-pinned hatchling and editables too.
+      - run: pdm install -G dev --no-isolation
+      - run: pdm run lint
+      - run: pdm run format
+      - run: pdm run typecheck
+      # The words that name internal material live in a repository secret, not
+      # in the tree. A fork's pull request cannot read it and runs the generic
+      # rules only; the push to main that a release requires runs them all.
+      - name: Pre-publication gate over the tree
+        env:
+          PUBLIC_SURFACE_PRIVATE_PATTERNS: ${{ secrets.PUBLIC_SURFACE_PRIVATE_PATTERNS }}
+          PUBLIC_SURFACE_PRIVATE_PATTERNS_OPTIONAL: ${{ github.event.pull_request.head.repo.fork && '1' || '' }}
+        run: pdm run gate
+      - name: Workflow lint
+        uses: zizmorcore/zizmor-action@cc914d7f3750a2d13d75c7f184a1060aa0e9d482 # v0.6.4
+        with:
+          inputs: iltero-cli/.github/workflows
+          version: "1.30.1"
+          persona: pedantic
+          advanced-security: false
+          annotations: true
+      - name: Documentation lint
+        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff # v24.2.0
+        with:
+          config: iltero-cli/.markdownlint-cli2.jsonc
+          globs: |
+            iltero-cli/**/*.md
+            !iltero-cli/.venv
+
+  security:
+    name: Dependency audit
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+      - uses: pdm-project/setup-pdm@973541a5febeafcfdadf8a51211435be6ecfd90f # v4.5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          version: ${{ env.PDM_VERSION }}
+          cache: false
+      - name: pip-audit over every locked package
+        run: |
+          pip install --require-hashes --no-deps -r .github/requirements/pip-audit.txt
+          for name in prod dev other-systems; do
+            scripts/audit-dependencies.sh "$name" "$RUNNER_TEMP/$name.txt"
+          done
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Fetch the pinned gitleaks release and verify it
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c --strict
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the full history
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 .'
+
+  test:
+    name: Tests (${{ matrix.os }}, py${{ matrix.python-version }})
+    needs: [plan]
+    if: needs.plan.outputs.code == 'true'
+    runs-on: ${{ matrix.os }}
+    # Windows keeps a longer limit, because starting programs such as git and writing files are slow there. Linux and
+    # macOS keep the shorter limit, which also caps the billed macOS minutes.
+    timeout-minutes: ${{ startsWith(matrix.os, 'windows') && 90 || 30 }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      # The one job that measures coverage and uploads it. Measuring slows every test, most of all on Windows.
+      MEASURE_COVERAGE: ${{ matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.11' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+      - uses: pdm-project/setup-pdm@973541a5febeafcfdadf8a51211435be6ecfd90f # v4.5
+        with:
+          python-version: ${{ matrix.python-version }}
+          version: ${{ env.PDM_VERSION }}
+          cache: false
+      # Windows Defender scans every file the install and the tests write, which slows the job a lot. The runner is
+      # thrown away after the job, so its real-time scanning is switched off for it.
+      - name: Stop real-time malware scanning on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Set-MpPreference -DisableRealtimeMonitoring $true
+      # --no-isolation: the project's own editable install uses the hash-pinned hatchling and editables too.
+      - run: pdm install -G dev --no-isolation
+      # The tests run in parallel, one worker on each core the runner has. On Windows pytest-timeout uses the thread
+      # method. A test that hangs ends its worker. The run reports that test as failed and exits 1, so it never hangs.
+      - name: Unit and structural tests
+        env:
+          COVERAGE_OPTION: ${{ env.MEASURE_COVERAGE == 'true' && '--cov-report=xml' || '--no-cov' }}
+        run: pdm run pytest tests -n auto "$COVERAGE_OPTION"
+      - name: Upload coverage
+        if: env.MEASURE_COVERAGE == 'true'
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          files: ./iltero-cli/coverage.xml
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  build:
+    name: Build
+    needs: [lock, plan]
+    if: needs.plan.outputs.code == 'true' && github.event_name != 'push'
+    uses: $/.github/workflows/build.yml
+    permissions:
+      contents: read
+    secrets:
+      PUBLIC_SURFACE_PRIVATE_PATTERNS: ${{ secrets.PUBLIC_SURFACE_PRIVATE_PATTERNS }}
+    with:
+      published: false
+
+  summary:
+    name: CI summary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [plan, lock, quality, security, secrets, test, build]
+    if: always()
+    permissions: {}
+    steps:
+      # The plan skips some jobs on purpose. A job may be skipped only when the plan says it should be;
+      # every other job must have succeeded.
+      - name: Every job must have succeeded or been skipped by the plan
+        working-directory: ${{ github.workspace }}
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          CODE: ${{ needs.plan.outputs.code }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "$RESULTS"
+          result() { jq -r --arg job "$1" '.[$job].result' <<< "$RESULTS"; }
+          failed=0
+          if [ "$CODE" != true ] && [ "$CODE" != false ]; then
+            echo "::error::the plan gave no answer on whether code changed"
+            failed=1
+          fi
+          for job in plan lock quality secrets; do
+            [ "$(result "$job")" = success ] || { echo "::error::$job did not succeed"; failed=1; }
+          done
+          for job in test security; do
+            outcome=$(result "$job")
+            [ "$outcome" = success ] || { [ "$outcome" = skipped ] && [ "$CODE" = false ]; } \
+              || { echo "::error::$job did not succeed"; failed=1; }
+          done
+          outcome=$(result build)
+          [ "$outcome" = success ] || { [ "$outcome" = skipped ] && { [ "$CODE" = false ] || [ "$EVENT" = push ]; }; } \
+            || { echo "::error::build did not succeed"; failed=1; }
+          exit "$failed"

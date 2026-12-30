@@ -1,0 +1,78 @@
+{
+  "buildx.build.provenance/linux/amd64": {
+    "builder": {
+      "id": ""
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "pkg:docker/alpine@3.18.0?platform=linux%2Famd64",
+        "digest": {
+          "sha256": "02bb6f428431fbc2809c5d1b41eab5a68350194fb508869a33cb1af4444c9b11"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ]
+      },
+      "environment": {
+        "dockerfileVersion": "1.27.0",
+        "platform": "linux/arm64"
+      }
+    }
+  },
+  "buildx.build.provenance/linux/arm64": {
+    "builder": {
+      "id": ""
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "pkg:docker/alpine@3.18.0?platform=linux%2Farm64",
+        "digest": {
+          "sha256": "02bb6f428431fbc2809c5d1b41eab5a68350194fb508869a33cb1af4444c9b11"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ]
+      },
+      "environment": {
+        "dockerfileVersion": "1.27.0",
+        "platform": "linux/arm64"
+      }
+    }
+  },
+  "buildx.build.ref": "iltero-fixtures/iltero-fixtures0/7wzdaqsch0d0u8pf035053vv4",
+  "containerimage.descriptor": {
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "digest": "sha256:6478fc1f518b0440598919a02f9f9aa093ea340511f1326095f70b904d030f8d",
+    "size": 1607
+  },
+  "containerimage.digest": "sha256:6478fc1f518b0440598919a02f9f9aa093ea340511f1326095f70b904d030f8d",
+  "image.name": "127.0.0.1:5000/acme/api:1.4.2,127.0.0.1:5000/acme/api:latest"
+}

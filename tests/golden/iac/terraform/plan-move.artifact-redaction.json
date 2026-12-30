@@ -1,0 +1,187 @@
+{
+  "exempted": [],
+  "input": {
+    "digest": "sha256:f8682940269bfede44c9338a77c8c51e99dba00ab5adec2dbd96f138bf362034",
+    "kind": "artifact"
+  },
+  "policy": {
+    "digest": "sha256:8504e56c2c603044d4beaa2ff96867fc2895579bb396f98dd31901cd17a1f20f",
+    "id": "iltero.redaction",
+    "version": "1"
+  },
+  "redacted": [
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "input",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "triggers_replace",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "input",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "variables",
+        "api_token",
+        "default"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "planned_values",
+        "root_module",
+        "resources",
+        3,
+        "values",
+        "input",
+        "token"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "prior_state",
+        "values",
+        "root_module",
+        "resources",
+        4,
+        "values",
+        "input",
+        "token"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "prior_state",
+        "values",
+        "root_module",
+        "resources",
+        4,
+        "values",
+        "output",
+        "token"
+      ],
+      "reason": "sensitive_value_reuse",
+      "value_change": null
+    },
+    {
+      "path": [
+        "resource_changes",
+        4,
+        "change",
+        "after",
+        "input",
+        "token"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "resource_changes",
+        4,
+        "change",
+        "before",
+        "input",
+        "token"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "resource_changes",
+        4,
+        "change",
+        "before",
+        "output",
+        "token"
+      ],
+      "reason": "sensitive_value_reuse",
+      "value_change": null
+    },
+    {
+      "path": [
+        "variables",
+        "api_token",
+        "value"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    }
+  ],
+  "unknown": [
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "id"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "output"
+    ],
+    [
+      "resource_changes",
+      4,
+      "change",
+      "after",
+      "output"
+    ],
+    [
+      "resource_changes",
+      5,
+      "change",
+      "after",
+      "output"
+    ],
+    [
+      "resource_changes",
+      6,
+      "change",
+      "after",
+      "output"
+    ]
+  ]
+}

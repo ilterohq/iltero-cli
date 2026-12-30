@@ -1,0 +1,1457 @@
+{
+  "applyable": true,
+  "checks": [
+    {
+      "address": {
+        "kind": "check",
+        "name": "bucket_named",
+        "to_display": "check.bucket_named"
+      },
+      "status": "unknown"
+    }
+  ],
+  "complete": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "region": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "secret_key": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_credentials_validation": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_metadata_api_check": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_region_validation": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_requesting_account_id": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "5.100.0"
+      },
+      "aws.west": {
+        "alias": "west",
+        "expressions": {
+          "access_key": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "region": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "secret_key": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_credentials_validation": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_metadata_api_check": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_region_validation": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_requesting_account_id": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "5.100.0"
+      },
+      "module.p:aws": {
+        "expressions": {
+          "access_key": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "region": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "secret_key": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_credentials_validation": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_metadata_api_check": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_region_validation": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          },
+          "skip_requesting_account_id": {
+            "__redacted": true,
+            "present": true,
+            "reason": "provider_configuration",
+            "type": "object"
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "module_address": "module.p",
+        "name": "aws"
+      },
+      "terraform": {
+        "full_name": "terraform.io/builtin/terraform",
+        "name": "terraform"
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "m": {
+          "count_expression": {
+            "constant_value": {
+              "__redacted": true,
+              "present": true,
+              "reason": "configuration_value",
+              "type": "number"
+            }
+          },
+          "expressions": {
+            "i": {
+              "references": [
+                "count.index"
+              ]
+            }
+          },
+          "module": {
+            "module_calls": {
+              "n": {
+                "count_expression": {
+                  "constant_value": {
+                    "__redacted": true,
+                    "present": true,
+                    "reason": "configuration_value",
+                    "type": "number"
+                  }
+                },
+                "module": {
+                  "resources": [
+                    {
+                      "address": "terraform_data.deep",
+                      "expressions": {
+                        "input": {
+                          "constant_value": {
+                            "__redacted": true,
+                            "present": true,
+                            "reason": "unplanned_configuration",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "mode": "managed",
+                      "name": "deep",
+                      "provider_config_key": "terraform",
+                      "schema_version": 0,
+                      "type": "terraform_data"
+                    }
+                  ]
+                },
+                "source": "./n"
+              }
+            },
+            "resources": [
+              {
+                "address": "terraform_data.a",
+                "expressions": {
+                  "input": {
+                    "references": [
+                      "var.i"
+                    ]
+                  }
+                },
+                "mode": "managed",
+                "name": "a",
+                "provider_config_key": "terraform",
+                "schema_version": 0,
+                "type": "terraform_data"
+              },
+              {
+                "address": "terraform_data.b",
+                "expressions": {
+                  "input": {
+                    "references": [
+                      "terraform_data.a.output",
+                      "terraform_data.a"
+                    ]
+                  }
+                },
+                "mode": "managed",
+                "name": "b",
+                "provider_config_key": "terraform",
+                "schema_version": 0,
+                "type": "terraform_data"
+              }
+            ],
+            "variables": {
+              "i": {}
+            }
+          },
+          "source": "./modules/m"
+        },
+        "p": {
+          "module": {
+            "outputs": {
+              "key_id": {
+                "expression": {
+                  "references": [
+                    "aws_kms_key.k.key_id",
+                    "aws_kms_key.k"
+                  ]
+                }
+              }
+            },
+            "resources": [
+              {
+                "address": "aws_kms_key.k",
+                "mode": "managed",
+                "name": "k",
+                "provider_config_key": "module.p:aws",
+                "schema_version": 0,
+                "type": "aws_kms_key"
+              }
+            ]
+          },
+          "source": "./modules/p"
+        }
+      },
+      "outputs": {
+        "vpc": {
+          "expression": {
+            "references": [
+              "aws_vpc.v.id",
+              "aws_vpc.v"
+            ]
+          }
+        }
+      },
+      "resources": [
+        {
+          "address": "aws_db_instance.w",
+          "expressions": {
+            "allocated_storage": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "number"
+              }
+            },
+            "engine": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "identifier": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "instance_class": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "password_wo": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "password_wo_version": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "number"
+              }
+            },
+            "skip_final_snapshot": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "boolean"
+              }
+            },
+            "username": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "w",
+          "provider_config_key": "aws.west",
+          "schema_version": 2,
+          "type": "aws_db_instance"
+        },
+        {
+          "address": "aws_db_instance.w2",
+          "expressions": {
+            "allocated_storage": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "number"
+              }
+            },
+            "engine": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "identifier": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "instance_class": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "password_wo": {
+              "references": [
+                "var.wo"
+              ]
+            },
+            "password_wo_version": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "number"
+              }
+            },
+            "skip_final_snapshot": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "boolean"
+              }
+            },
+            "username": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "w2",
+          "provider_config_key": "aws",
+          "schema_version": 2,
+          "type": "aws_db_instance"
+        },
+        {
+          "address": "aws_kms_alias.al",
+          "expressions": {
+            "name": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "target_key_id": {
+              "references": [
+                "module.p.key_id",
+                "module.p"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "al",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_kms_alias"
+        },
+        {
+          "address": "aws_lb.lb",
+          "depends_on": [
+            "aws_vpc.v"
+          ],
+          "expressions": {
+            "name": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "subnet_mapping": [
+              {
+                "subnet_id": {
+                  "references": [
+                    "aws_subnet.s.id",
+                    "aws_subnet.s"
+                  ]
+                }
+              }
+            ],
+            "tags": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "object"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "lb",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_lb"
+        },
+        {
+          "address": "aws_s3_bucket.b",
+          "expressions": {
+            "bucket": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "tags": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "object"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "b",
+          "provider_config_key": "aws",
+          "provisioners": [
+            {
+              "expressions": {
+                "__redacted": true,
+                "present": true,
+                "reason": "provisioner_configuration",
+                "type": "object"
+              },
+              "type": "local-exec"
+            },
+            {
+              "expressions": {
+                "__redacted": true,
+                "present": true,
+                "reason": "provisioner_configuration",
+                "type": "object"
+              },
+              "type": "remote-exec"
+            }
+          ],
+          "schema_version": 0,
+          "type": "aws_s3_bucket"
+        },
+        {
+          "address": "aws_s3_bucket_policy.bp",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.b.id",
+                "aws_s3_bucket.b"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.d.json",
+                "data.aws_iam_policy_document.d"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "bp",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_policy"
+        },
+        {
+          "address": "aws_security_group.sg",
+          "expressions": {
+            "name": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "string"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.v.id",
+                "aws_vpc.v"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "sg",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_security_group"
+        },
+        {
+          "address": "aws_security_group.sg2",
+          "expressions": {
+            "name": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "string"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.v.id",
+                "aws_vpc.v"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "sg2",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_security_group"
+        },
+        {
+          "address": "aws_security_group_rule.r",
+          "expressions": {
+            "from_port": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "number"
+              }
+            },
+            "protocol": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "string"
+              }
+            },
+            "security_group_id": {
+              "references": [
+                "aws_security_group.sg.id",
+                "aws_security_group.sg"
+              ]
+            },
+            "source_security_group_id": {
+              "references": [
+                "aws_security_group.sg2.id",
+                "aws_security_group.sg2"
+              ]
+            },
+            "to_port": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "number"
+              }
+            },
+            "type": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "string"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "r",
+          "provider_config_key": "aws",
+          "schema_version": 2,
+          "type": "aws_security_group_rule"
+        },
+        {
+          "address": "aws_ssm_parameter.off",
+          "count_expression": {
+            "constant_value": {
+              "__redacted": true,
+              "present": true,
+              "reason": "configuration_value",
+              "type": "number"
+            }
+          },
+          "expressions": {
+            "name": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "type": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "value": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "off",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        },
+        {
+          "address": "aws_subnet.s",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.v.id",
+                "aws_vpc.v"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "s",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_subnet"
+        },
+        {
+          "address": "aws_subnet.via_local",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "local.vpc_id"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "via_local",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_subnet"
+        },
+        {
+          "address": "aws_vpc.v",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "string"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "v",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_vpc"
+        },
+        {
+          "address": "aws_vpc_endpoint.ep",
+          "expressions": {
+            "service_name": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.v.id",
+                "aws_vpc.v"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "ep",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_vpc_endpoint"
+        },
+        {
+          "address": "terraform_data.cbd",
+          "expressions": {
+            "input": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "string"
+              }
+            },
+            "triggers_replace": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "unplanned_configuration",
+                "type": "array"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "cbd",
+          "provider_config_key": "terraform",
+          "schema_version": 0,
+          "type": "terraform_data"
+        },
+        {
+          "address": "terraform_data.new",
+          "expressions": {
+            "input": {
+              "constant_value": {
+                "__redacted": true,
+                "present": true,
+                "reason": "configuration_value",
+                "type": "string"
+              }
+            }
+          },
+          "mode": "managed",
+          "name": "new",
+          "provider_config_key": "terraform",
+          "schema_version": 0,
+          "type": "terraform_data"
+        },
+        {
+          "address": "data.aws_iam_policy_document.d",
+          "expressions": {
+            "statement": [
+              {
+                "actions": {
+                  "constant_value": {
+                    "__redacted": true,
+                    "present": true,
+                    "reason": "unplanned_configuration",
+                    "type": "array"
+                  }
+                },
+                "resources": {
+                  "references": [
+                    "aws_s3_bucket.b.arn",
+                    "aws_s3_bucket.b"
+                  ]
+                }
+              }
+            ]
+          },
+          "mode": "data",
+          "name": "d",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_iam_policy_document"
+        }
+      ],
+      "variables": {
+        "wo": {
+          "default": {
+            "__redacted": true,
+            "present": true,
+            "reason": "declared_sensitive",
+            "type": "string"
+          },
+          "sensitive": true
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "output_changes": {
+    "vpc": {
+      "actions": [
+        "create"
+      ],
+      "after": {
+        "__unknown": true,
+        "present": true,
+        "reason": "known_after_deploy"
+      },
+      "after_sensitive": false,
+      "after_unknown": true,
+      "before": null,
+      "before_sensitive": false
+    }
+  },
+  "planned_values": {
+    "outputs": {
+      "vpc": {
+        "sensitive": false
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_security_group.sg",
+          "mode": "managed",
+          "name": "sg",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "sensitive_values": {
+            "egress": [],
+            "ingress": [],
+            "tags_all": {}
+          },
+          "type": "aws_security_group",
+          "values": {
+            "description": "Managed by Terraform",
+            "name": "sg",
+            "revoke_rules_on_delete": false,
+            "tags": null,
+            "timeouts": null
+          }
+        },
+        {
+          "address": "aws_security_group.sg2",
+          "mode": "managed",
+          "name": "sg2",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "sensitive_values": {
+            "egress": [],
+            "ingress": [],
+            "tags_all": {}
+          },
+          "type": "aws_security_group",
+          "values": {
+            "description": "Managed by Terraform",
+            "name": "sg2",
+            "revoke_rules_on_delete": false,
+            "tags": null,
+            "timeouts": null
+          }
+        },
+        {
+          "address": "aws_security_group_rule.r",
+          "mode": "managed",
+          "name": "r",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 2,
+          "sensitive_values": {},
+          "type": "aws_security_group_rule",
+          "values": {
+            "cidr_blocks": null,
+            "description": null,
+            "from_port": 1,
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "self": false,
+            "timeouts": null,
+            "to_port": 1,
+            "type": "ingress"
+          }
+        },
+        {
+          "address": "aws_vpc.v",
+          "mode": "managed",
+          "name": "v",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "sensitive_values": {
+            "tags_all": {}
+          },
+          "type": "aws_vpc",
+          "values": {
+            "assign_generated_ipv6_cidr_block": null,
+            "cidr_block": "10.0.0.0/16",
+            "enable_dns_support": true,
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_ipam_pool_id": null,
+            "ipv6_netmask_length": null,
+            "tags": null
+          }
+        },
+        {
+          "address": "terraform_data.new",
+          "mode": "managed",
+          "name": "new",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "terraform_data",
+          "values": {
+            "id": "5a791c3a-98e1-cedd-5f66-6ce882538a7a",
+            "input": "v1",
+            "output": "v1",
+            "triggers_replace": null
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.14.0",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "terraform_data.cbd",
+            "mode": "managed",
+            "name": "cbd",
+            "provider_name": "terraform.io/builtin/terraform",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "terraform_data",
+            "values": {
+              "id": "c3e5d278-37e2-296d-3019-276829c40191",
+              "input": "v1",
+              "output": "v1",
+              "triggers_replace": null
+            }
+          },
+          {
+            "address": "terraform_data.gone",
+            "mode": "managed",
+            "name": "gone",
+            "provider_name": "terraform.io/builtin/terraform",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "terraform_data",
+            "values": {
+              "id": "49c93cf9-ffe1-4762-2f72-65e5fd450151",
+              "input": "v1",
+              "output": "v1",
+              "triggers_replace": null
+            }
+          },
+          {
+            "address": "terraform_data.new",
+            "mode": "managed",
+            "name": "new",
+            "provider_name": "terraform.io/builtin/terraform",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "terraform_data",
+            "values": {
+              "id": "5a791c3a-98e1-cedd-5f66-6ce882538a7a",
+              "input": "v1",
+              "output": "v1",
+              "triggers_replace": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  "relevant_attributes": [
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_security_group.sg2"
+    },
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_security_group.sg"
+    },
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_vpc.v"
+    }
+  ],
+  "resource_changes": [
+    {
+      "address": "aws_security_group.sg",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "arn": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "description": "Managed by Terraform",
+          "egress": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "ingress": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "name": "sg",
+          "name_prefix": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "owner_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "revoke_rules_on_delete": false,
+          "tags": null,
+          "tags_all": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "timeouts": null,
+          "vpc_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          }
+        },
+        "after_sensitive": {
+          "egress": [],
+          "ingress": [],
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "egress": true,
+          "id": true,
+          "ingress": true,
+          "name_prefix": true,
+          "owner_id": true,
+          "tags_all": true,
+          "vpc_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "sg",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_security_group"
+    },
+    {
+      "address": "aws_security_group.sg2",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "arn": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "description": "Managed by Terraform",
+          "egress": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "ingress": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "name": "sg2",
+          "name_prefix": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "owner_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "revoke_rules_on_delete": false,
+          "tags": null,
+          "tags_all": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "timeouts": null,
+          "vpc_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          }
+        },
+        "after_sensitive": {
+          "egress": [],
+          "ingress": [],
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "egress": true,
+          "id": true,
+          "ingress": true,
+          "name_prefix": true,
+          "owner_id": true,
+          "tags_all": true,
+          "vpc_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "sg2",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_security_group"
+    },
+    {
+      "address": "aws_security_group_rule.r",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "cidr_blocks": null,
+          "description": null,
+          "from_port": 1,
+          "id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "ipv6_cidr_blocks": null,
+          "prefix_list_ids": null,
+          "protocol": "tcp",
+          "security_group_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "security_group_rule_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "self": false,
+          "source_security_group_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "timeouts": null,
+          "to_port": 1,
+          "type": "ingress"
+        },
+        "after_sensitive": {},
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "security_group_rule_id": true,
+          "source_security_group_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "r",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_security_group_rule"
+    },
+    {
+      "address": "aws_vpc.v",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "arn": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "assign_generated_ipv6_cidr_block": null,
+          "cidr_block": "10.0.0.0/16",
+          "default_network_acl_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "default_route_table_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "default_security_group_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "dhcp_options_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "enable_dns_hostnames": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "ipv6_cidr_block": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "ipv6_cidr_block_network_border_group": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "ipv6_ipam_pool_id": null,
+          "ipv6_netmask_length": null,
+          "main_route_table_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "owner_id": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          },
+          "tags": null,
+          "tags_all": {
+            "__unknown": true,
+            "present": true,
+            "reason": "known_after_deploy"
+          }
+        },
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "default_network_acl_id": true,
+          "default_route_table_id": true,
+          "default_security_group_id": true,
+          "dhcp_options_id": true,
+          "enable_dns_hostnames": true,
+          "enable_network_address_usage_metrics": true,
+          "id": true,
+          "ipv6_association_id": true,
+          "ipv6_cidr_block": true,
+          "ipv6_cidr_block_network_border_group": true,
+          "main_route_table_id": true,
+          "owner_id": true,
+          "tags_all": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "v",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_vpc"
+    },
+    {
+      "address": "terraform_data.new",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "id": "5a791c3a-98e1-cedd-5f66-6ce882538a7a",
+          "input": "v1",
+          "output": "v1",
+          "triggers_replace": null
+        },
+        "after_sensitive": {},
+        "after_unknown": {},
+        "before": {
+          "id": "5a791c3a-98e1-cedd-5f66-6ce882538a7a",
+          "input": "v1",
+          "output": "v1",
+          "triggers_replace": null
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "new",
+      "previous_address": "terraform_data.old",
+      "provider_name": "terraform.io/builtin/terraform",
+      "type": "terraform_data"
+    }
+  ],
+  "terraform_version": "1.14.0",
+  "timestamp": "2026-09-22T00:03:37Z",
+  "variables": {
+    "wo": {
+      "value": {
+        "__redacted": true,
+        "present": true,
+        "reason": "declared_sensitive",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "buildx.build.provenance": {
+    "builder": {
+      "id": ""
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "pkg:docker/alpine@3.18.0?platform=linux%2Famd64",
+        "digest": {
+          "sha256": "02bb6f428431fbc2809c5d1b41eab5a68350194fb508869a33cb1af4444c9b11"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ]
+      },
+      "environment": {
+        "dockerfileVersion": "1.27.0",
+        "platform": "linux/arm64"
+      }
+    }
+  },
+  "buildx.build.ref": "iltero-fixtures/iltero-fixtures0/3dhq78uboz848wpezfqdk4zmy",
+  "containerimage.config.digest": "sha256:f146362e8ec0f9954be6fbe170d253f35f63eb966757d1aa7f0078944e14e626",
+  "containerimage.descriptor": {
+    "mediaType": "application/vnd.oci.image.manifest.v1+json",
+    "digest": "sha256:9dac5f2d0a787f79d20f235e3dfcfc8b149a3b9cf3e1bd2ff2c5004db9f2e96b",
+    "size": 668,
+    "platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "containerimage.digest": "sha256:9dac5f2d0a787f79d20f235e3dfcfc8b149a3b9cf3e1bd2ff2c5004db9f2e96b",
+  "image.name": "127.0.0.1:5000/acme/worker:2.0.0"
+}

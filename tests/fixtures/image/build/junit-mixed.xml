@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="2" skipped="1" tests="5" time="0.049" timestamp="2026-11-02T17:42:08.454577+00:00" hostname="ci-runner"><testcase classname="test_service" name="test_health_endpoint_answers" time="0.001" /><testcase classname="test_service" name="test_orders_are_totalled" time="0.001"><failure message="assert 5 == 6&#10; +  where 5 = sum([2, 3])">def test_orders_are_totalled():
+&gt;       assert sum([2, 3]) == 6
+E       assert 5 == 6
+E        +  where 5 = sum([2, 3])
+
+test_service.py:7: AssertionError</failure></testcase><testcase classname="test_service" name="test_orders_are_saved" time="0.000"><skipped type="pytest.skip" message="needs a database">/work/test_service.py:9: needs a database</skipped></testcase><testcase classname="test_service" name="test_config_is_read" time="0.000"><failure message="RuntimeError: config file missing">def test_config_is_read():
+&gt;       raise RuntimeError("config file missing")
+E       RuntimeError: config file missing
+
+test_service.py:14: RuntimeError</failure></testcase><testcase classname="test_service" name="test_orders_are_listed" time="0.000"><error message="failed on setup with &quot;ConnectionError: database unreachable&quot;">@pytest.fixture
+    def database():
+&gt;       raise ConnectionError("database unreachable")
+E       ConnectionError: database unreachable
+
+test_service.py:18: ConnectionError</error></testcase></testsuite></testsuites>

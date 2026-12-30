@@ -1,0 +1,218 @@
+[project]
+name = "iltero-cli"
+version = "0.8.0"
+description = "Iltero CLI - verifiable assurance records for infrastructure changes"
+authors = [{name = "Iltero Team"}]
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["infrastructure", "compliance", "terraform", "iac", "security", "policy", "assurance", "opa"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+# Runtime dependency set is deliberately small: the CLI spawns only ``opa``, ``git``
+# and, in a run the server opened, the pinned scanners.
+dependencies = [
+    "typer>=0.27.0",              # CLI framework; interrupts exit 130 and usage errors 2 from this line
+    "rich>=13.7.0",               # terminal output (all untrusted text passes core.console)
+    "httpx>=0.27.0",              # server client transport and pinned scanner downloads (cloud/ only)
+    "certifi>=2024.2.2",          # the default trusted certificate authorities (cloud/network.py)
+    "pydantic>=2.8.0",            # strict models (extra="forbid" everywhere)
+    "pydantic-settings>=2.14.2",  # ILTERO_* settings; GHSA-4xgf-cpjx-pc3j fixed in 2.14.2
+    "keyring>=25.0.0",            # long-lived token store for a future interactive login (never in CI)
+    "pyyaml>=6.0",                # config.yml / assertion YAML (safe_load only)
+    # ES256 signature of an assertion bundle (assurance/bundle/trust.py only). 48.0.1 is the last version with a
+    # ready-made file for Intel Macs, so they alone get it: a newer one needs a Rust compiler there. Its known
+    # vulnerabilities, listed in scripts/audit-dependencies.sh, are in functions the CLI never calls.
+    "cryptography>=50.0.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "cryptography>=48.0.1,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "regex>=2022.1.18",           # in-match timeout for config.yml git_ref patterns (ReDoS budget)
+    "packaging>=24.2",            # the wheel platforms this Python can install, to choose a pinned scanner's hash lock
+    # The shared contract (schemas, canonicalization, compiler, OPA pin). Exact,
+    # because the evaluator pin the wheel was built against lives in that version.
+    "iltero-schemas==0.1.0",
+    # Floors on transitive dependencies with published advisories. The lock
+    # already resolves above them; the floors protect `pip install iltero-cli`.
+    "idna>=3.15",                                        # via httpx; PYSEC-2026-215
+]
+
+[dependency-groups]
+# The tools the installed-wheel smoke tests need, pip included. The dev group includes them too.
+smoke = [
+    "pip==26.2.1",
+    "pytest>=9.0.3",
+    "pytest-timeout>=2.3.0",
+]
+dev = [
+    {include-group = "smoke"},
+    "pytest-cov>=5.0.0",
+    "pytest-mock>=3.14.0",
+    "mypy>=1.11.0",
+    "ruff>=0.5.0",
+    "types-PyYAML>=6.0.12",
+    "types-regex>=2024.11.6",
+    "hatchling==1.32.4",          # the build backend, same pin as [build-system]; also lets the hook be tested
+    "editables>=0.5",             # hatchling's editable install of this project, installed with --no-isolation
+    "twine>=7.0.0",               # checks the built distributions; 7 reads wheel metadata version 2.5
+    "boto3>=1.37.0",              # the aws extra, so its adapter is tested
+    "boto3-stubs[s3,sts]>=1.37.0",
+    "pytest-xdist>=3.6.0",        # runs the tests on every core in CI
+]
+
+[project.optional-dependencies]
+# The client of each cloud a run's storage can be in, for `--store` and `storage fetch`.
+# Install with `pip install 'iltero-cli[aws]'`.
+aws = [
+    "boto3>=1.37.0",
+]
+
+[project.urls]
+Homepage = "https://iltero.com"
+Documentation = "https://docs.iltero.com/cli"
+Repository = "https://github.com/ilterohq/iltero-cli"
+Issues = "https://github.com/ilterohq/iltero-cli/issues"
+Changelog = "https://github.com/ilterohq/iltero-cli/blob/main/CHANGELOG.md"
+
+[project.scripts]
+iltero = "iltero.cli:cli_main"
+
+# One definition of each check, used locally and by CI.
+[tool.pdm.scripts]
+lint = "ruff check iltero tests scripts hatch_build.py"
+format = "ruff format --check iltero tests scripts hatch_build.py"
+typecheck = {composite = ["mypy iltero scripts hatch_build.py", "mypy --platform win32 iltero", "mypy --platform darwin iltero"]}
+test = "pytest tests"
+gate = "bash scripts/check-public-surface.sh"
+# Rewrite the committed list of the server routes the CLI calls (contract/routes.json).
+routes = "python scripts/write_routes.py"
+check = {composite = ["lint", "format", "typecheck", "test", "gate"]}
+
+[build-system]
+# Exact: the backend that assembles the published wheels is part of the build's
+# identity. Builds run with `--no-isolation`, so the locked copy is the one used.
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+skip-excluded-dirs = true
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    ".claude/",
+    ".github/",
+    ".vscode/",
+    ".idea/",
+    ".ruff_cache/",
+    ".mypy_cache/",
+    ".pytest_cache/",
+    "htmlcov/",
+    "/design/",
+    "scripts/",
+    "docs/",
+    "tests/",
+    "pdm.lock",
+    ".pre-commit-config.yaml",
+    ".gitignore",
+    ".markdownlint-cli2.jsonc",
+    ".pdm-python",
+    ".coverage",
+    "coverage.xml",
+    "iltero/_vendor/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "*.bak",
+    "*.old",
+    "*.backup.*",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["iltero"]
+# A stray local build artefact must never ride into the pure-Python wheel; the
+# platform build adds the vendored files explicitly through the hook.
+exclude = ["iltero/_vendor/"]
+
+# Vendors the pinned opa binary into platform wheels; a no-op unless the release
+# workflow sets ILTERO_VENDOR_OPA / ILTERO_VENDOR_OPA_SHA256 / ILTERO_VENDOR_OPA_LICENSE / ILTERO_WHEEL_TAG.
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "hatch_build.py"
+
+# Ruff configuration
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "iltero/_vendor",  # vendored opa binary + licence, placed by the wheel build
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "W",   # pycodestyle warnings
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit: subprocess, yaml, temp files, asserts in production code
+    "T20", # no print(): every string shown to a user passes through core.console
+    "B",   # flake8-bugbear
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S108", "S603", "S607"]  # asserts, canary secrets, temp paths and real spawns are the tests' job
+
+# Mypy configuration (strict mode)
+[tool.mypy]
+python_version = "3.11"
+strict = true
+exclude = [
+    "^iltero/_vendor/.*$",
+]
+
+# Pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=iltero --cov-report=term --timeout=120"
+pythonpath = [".", "scripts"]
+# pytest's default list without "build": the image build's tests live in a folder of that name.
+norecursedirs = ["*.egg", ".*", "_darcs", "CVS", "dist", "node_modules", "venv", "{arch}"]
+
+# Coverage configuration
+[tool.coverage.run]
+omit = [
+    "iltero/_vendor/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]

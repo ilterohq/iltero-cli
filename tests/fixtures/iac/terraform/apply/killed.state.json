@@ -1,0 +1,1 @@
+{"format_version":"1.0","terraform_version":"1.14.0","values":{"root_module":{"resources":[{"address":"terraform_data.fast","mode":"managed","type":"terraform_data","name":"fast","provider_name":"terraform.io/builtin/terraform","schema_version":0,"values":{"id":"ab919403-ecb3-7257-6fd4-d0f19dc80e8e","input":"a","output":"a","triggers_replace":null},"sensitive_values":{}}]}}}

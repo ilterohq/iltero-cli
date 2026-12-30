@@ -1,0 +1,3779 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:cf492072-c24e-4572-a550-9bae41cf94d6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T02:07:59Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "grype",
+          "version": "0.122.1"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "8c57e56aa5cdef5b",
+      "type": "container",
+      "name": "layout",
+      "version": "sha256:ef944aa884b4900ec7b032618c1743fb4f8e5be1b7338865ed2c9aed165e62d5"
+    },
+    "properties": [
+      {
+        "name": "syft:image:labels:dev.chainguard.image.title",
+        "value": "wolfi-base"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.authors",
+        "value": "Chainguard Team https://www.chainguard.dev/"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.created",
+        "value": "2026-12-01T21:01:42Z"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.source",
+        "value": "https://github.com/chainguard-images/images/tree/main/images/wolfi-base"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.title",
+        "value": "wolfi-base"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.url",
+        "value": "https://images.chainguard.dev/directory/image/wolfi-base/overview"
+      },
+      {
+        "name": "syft:image:labels:org.opencontainers.image.vendor",
+        "value": "Chainguard"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:apk/wolfi/apk-tools@2.14.13-r1?arch=x86_64&distro=wolfi-20230201&package-id=22fcb95cdb7e1636",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "apk-tools",
+      "version": "2.14.13-r1",
+      "description": "apk-tools (Wolfi package manager)",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:apk-tools:apk-tools:2.14.13-r1:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/apk-tools@2.14.13-r1?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:apk-tools:apk_tools:2.14.13-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:apk_tools:apk-tools:2.14.13-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:apk_tools:apk_tools:2.14.13-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:apk:apk-tools:2.14.13-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:apk:apk_tools:2.14.13-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "d8c1739b8ac0376433f810660cfe5c19987e66d2"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "456604"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "apk-tools"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "cmd:apk=2.14.13-r1"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so-ver:libapk.so.2.14.10=2.14.13-r1"
+        },
+        {
+          "name": "syft:metadata:provides:2",
+          "value": "so:libapk.so.2.14.10=2.14.10"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q14YF4Kelxu3Rgq9+JxTy+N61oS/I="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "ca-certificates-bundle"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "so:ld-linux-x86-64.so.2"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:4",
+          "value": "so:libcrypto.so.4"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:5",
+          "value": "so:libssl.so.4"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:6",
+          "value": "so:libz.so.1"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:7",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "198470"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/busybox@1.38.0-r4?arch=x86_64&distro=wolfi-20230201&package-id=d8cb4f8904771a60",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "busybox",
+      "version": "1.38.0-r4",
+      "description": "swiss-army knife for embedded systems",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:busybox:busybox:1.38.0-r4:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/busybox@1.38.0-r4?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "192945801d77f27cb12ab935859bbc68ec51d19c"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "740243"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "busybox"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "cmd:busybox=1.38.0-r4"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1jhIRCvcJEWA3sI2roAiWE4IeUIE="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "merged-bin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "so:ld-linux-x86-64.so.2"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:4",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:5",
+          "value": "so:libcrypt.so.1"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:6",
+          "value": "so:libm.so.6"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:7",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "443223"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/ca-certificates-bundle@20261020-r1?arch=x86_64&distro=wolfi-20230201&package-id=a80183949185e010&upstream=ca-certificates",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "ca-certificates-bundle",
+      "version": "20261020-r1",
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND MIT"
+        }
+      ],
+      "cpe": "cpe:2.3:a:ca-certificates-bundle:ca-certificates-bundle:20261020-r1:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/ca-certificates-bundle@20261020-r1?arch=x86_64&distro=wolfi-20230201&upstream=ca-certificates",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca-certificates-bundle:ca_certificates_bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca_certificates_bundle:ca-certificates-bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca_certificates_bundle:ca_certificates_bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca-certificates:ca-certificates-bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca-certificates:ca_certificates_bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca_certificates:ca-certificates-bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca_certificates:ca_certificates_bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca:ca-certificates-bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ca:ca_certificates_bundle:20261020-r1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "192945801d77f27cb12ab935859bbc68ec51d19c"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "229624"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1KM8rfs/fuIpS1nqnIz9biSSN5L4="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "125326"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "glibc-2.44",
+      "version": "2.44-r31",
+      "description": "the GNU C library",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44:glibc:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:gnu:glibc-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:gnu:glibc_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:gnu:glibc:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "6b9eedac3aee9016dfeb2942adbd857139bbe8e8"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "6596676"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "cmd:ldconfig=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "glibc=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:10",
+          "value": "so-ver:libnsl.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:11",
+          "value": "so-ver:libnss_compat.so.2=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:12",
+          "value": "so-ver:libnss_dns.so.2=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:13",
+          "value": "so-ver:libnss_files.so.2=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:14",
+          "value": "so-ver:libpthread.so.0=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:15",
+          "value": "so-ver:libresolv.so.2=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:16",
+          "value": "so-ver:librt.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:17",
+          "value": "so-ver:libthread_db.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:18",
+          "value": "so-ver:libutil.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:19",
+          "value": "so:libBrokenLocale.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:2",
+          "value": "so-ver:libBrokenLocale.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:20",
+          "value": "so:libanl.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:21",
+          "value": "so:libc.so.6=6"
+        },
+        {
+          "name": "syft:metadata:provides:22",
+          "value": "so:libc_malloc_debug.so.0=0"
+        },
+        {
+          "name": "syft:metadata:provides:23",
+          "value": "so:libdl.so.2=2"
+        },
+        {
+          "name": "syft:metadata:provides:24",
+          "value": "so:libm.so.6=6"
+        },
+        {
+          "name": "syft:metadata:provides:25",
+          "value": "so:libmemusage.so=0"
+        },
+        {
+          "name": "syft:metadata:provides:26",
+          "value": "so:libmvec.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:27",
+          "value": "so:libnsl.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:28",
+          "value": "so:libnss_compat.so.2=2"
+        },
+        {
+          "name": "syft:metadata:provides:29",
+          "value": "so:libnss_dns.so.2=2"
+        },
+        {
+          "name": "syft:metadata:provides:3",
+          "value": "so-ver:libanl.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:30",
+          "value": "so:libnss_files.so.2=2"
+        },
+        {
+          "name": "syft:metadata:provides:31",
+          "value": "so:libpthread.so.0=0"
+        },
+        {
+          "name": "syft:metadata:provides:32",
+          "value": "so:libresolv.so.2=2"
+        },
+        {
+          "name": "syft:metadata:provides:33",
+          "value": "so:librt.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:34",
+          "value": "so:libthread_db.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:35",
+          "value": "so:libutil.so.1=1"
+        },
+        {
+          "name": "syft:metadata:provides:4",
+          "value": "so-ver:libc.so.6=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:5",
+          "value": "so-ver:libc_malloc_debug.so.0=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:6",
+          "value": "so-ver:libdl.so.2=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:7",
+          "value": "so-ver:libm.so.6=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:8",
+          "value": "so-ver:libmemusage.so=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:9",
+          "value": "so-ver:libmvec.so.1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1v3p6xevr11qTiy6SMBAWIdJ25lA="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "!musl"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "glibc-2.44-locale-posix"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "ld-linux-2.44=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "libgcc"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:4",
+          "value": "merged-lib"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:5",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:6",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:7",
+          "value": "so:ld-linux-x86-64.so.2"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:8",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "3179860"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d380e236ff9efa6c&upstream=glibc-2.44",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "glibc-2.44-locale-posix",
+      "version": "2.44-r31",
+      "description": "POSIX locale data for glibc",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:glibc-2.44-locale-posix:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r31?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale-posix:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale_posix:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale_posix:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale-posix:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale-posix:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale-posix:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale-posix:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale_posix:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale_posix:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale_posix:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale_posix:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale-posix:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale-posix:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale_posix:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale_posix:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44-locale:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44_locale:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-locale:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_locale:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc-2.44:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc-2.44-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc_2.44_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc_2.44:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc-locale-posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:glibc:glibc_locale_posix:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "6b9eedac3aee9016dfeb2942adbd857139bbe8e8"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "421850"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "glibc-locale-posix=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1zrJFXE7fsQKnhWqhkzQI7pdFykM="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "merged-lib"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "108903"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=39a3558b29dabdb3&upstream=glibc-2.44",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "ld-linux-2.44",
+      "version": "2.44-r31",
+      "description": "the GLIBC ELF interpreter",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:ld-linux-2.44:ld-linux-2.44:2.44-r31:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux-2.44:ld_linux_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux_2.44:ld-linux-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux_2.44:ld_linux_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux-2.44:ld-linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux-2.44:ld_linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux:ld-linux-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux:ld_linux_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux:ld-linux-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux:ld_linux_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux_2.44:ld-linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux_2.44:ld_linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux:ld-linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld-linux:ld_linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux:ld-linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld_linux:ld_linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld:ld-linux-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld:ld_linux_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld:ld-linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ld:ld_linux:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "6b9eedac3aee9016dfeb2942adbd857139bbe8e8"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "315116"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "ld-linux=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so-ver:ld-linux-x86-64.so.2=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:2",
+          "value": "so:ld-linux-x86-64.so.2=2"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1YrE7ScoTCm9oIxEpR6IovpP6Wcc="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "glibc-2.44=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "merged-lib"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:4",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "172749"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=e329f71f5bdb75dd&upstream=brotli",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "libbrotlicommon1",
+      "version": "1.2.1-r4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libbrotlicommon1:libbrotlicommon1:1.2.1-r4:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&upstream=brotli",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlicommon1:libbrotlicommon:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlicommon:libbrotlicommon1:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlicommon:libbrotlicommon:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "aff16b716f3ab2dc7c7ea882138811528974ba2f"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "177261"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "brotli"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "so-ver:libbrotlicommon.so.1=1.2.1-r4"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libbrotlicommon.so.1=1"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1COZSrx/FvfYz7P8A5i8Efk+Te4Y="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "87014"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=c38b6c3970cf7f86&upstream=brotli",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "libbrotlidec1",
+      "version": "1.2.1-r4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libbrotlidec1:libbrotlidec1:1.2.1-r4:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&upstream=brotli",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlidec1:libbrotlidec:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlidec:libbrotlidec1:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlidec:libbrotlidec:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "aff16b716f3ab2dc7c7ea882138811528974ba2f"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "97682"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "brotli"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "so-ver:libbrotlidec.so.1=1.2.1-r4"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libbrotlidec.so.1=1"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1ytpxBJMhBm3PQEnszbJfHgljQDg="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "so:libbrotlicommon.so.1"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "50288"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=68fe75b5e6c7d32e&upstream=brotli",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "libbrotlienc1",
+      "version": "1.2.1-r4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libbrotlienc1:libbrotlienc1:1.2.1-r4:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&upstream=brotli",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlienc1:libbrotlienc:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlienc:libbrotlienc1:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libbrotlienc:libbrotlienc:1.2.1-r4:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "aff16b716f3ab2dc7c7ea882138811528974ba2f"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "936714"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "brotli"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "so-ver:libbrotlienc.so.1=1.2.1-r4"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libbrotlienc.so.1=1"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1WvMjqhPxtupIzptfF5isxhh/qs8="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "so:libbrotlicommon.so.1"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "so:libm.so.6"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "449619"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libcrypt1-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=27021c67487e4007&upstream=glibc-2.44",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "libcrypt1-2.44",
+      "version": "2.44-r31",
+      "description": "Password hashing library included with glibc",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:libcrypt1-2.44:libcrypt1-2.44:2.44-r31:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/libcrypt1-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1-2.44:libcrypt1_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1_2.44:libcrypt1-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1_2.44:libcrypt1_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1-2.44:libcrypt1:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1:libcrypt1-2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1:libcrypt1_2.44:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1_2.44:libcrypt1:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:libcrypt1:libcrypt1:2.44-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "6b9eedac3aee9016dfeb2942adbd857139bbe8e8"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "26438"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "glibc-2.44"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "libcrypt1=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libcrypt.so.1=1"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1pxJ3B7bkhT+oQ41qNvFQXkX70N0="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "glibc-2.44=2.44-r31"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "libxcrypt"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "merged-lib"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:4",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:5",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "33818"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=wolfi-20230201&package-id=ce91706b495eb068&upstream=gcc",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "libgcc",
+      "version": "16.2.0-r5",
+      "description": "GCC runtime library",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ],
+      "cpe": "cpe:2.3:a:libgcc:libgcc:16.2.0-r5:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=wolfi-20230201&upstream=gcc",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "80acf1077f43d24ba99bb8e06a972aa6a9d2d5ed"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "236504"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "gcc"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "libgcc-16=16.2.0-r5"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so-ver:libgcc_s.so.1=16.2.0-r5"
+        },
+        {
+          "name": "syft:metadata:provides:2",
+          "value": "so:libgcc_s.so.1=1"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1u+PM7EtOrS8BQarHdsB57bgL/qo="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "so:ld-linux-x86-64.so.2"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "115369"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/libxcrypt@4.5.2-r8?arch=x86_64&distro=wolfi-20230201&package-id=d263dc94d155b445",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "libxcrypt",
+      "version": "4.5.2-r8",
+      "description": "Modern library for one-way hashing of passwords",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-or-later AND LGPL-2.1-or-later"
+        }
+      ],
+      "cpe": "cpe:2.3:a:libxcrypt:libxcrypt:4.5.2-r8:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/libxcrypt@4.5.2-r8?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "b9898dbb7125f3678bc8c6cd9e7a43d9d9d2c518"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "255531"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "libxcrypt"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1+8LswRqfx4C6qb8NnOfwhjKSNWc="
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "119228"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=c08396bd15e5cdaf&upstream=openssl-4.0",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "openssl-4.0-libcrypto",
+      "version": "4.0.4-r0",
+      "description": "OpenSSL libcrypto library",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:openssl-4.0-libcrypto:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0-libcrypto:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libcrypto:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libcrypto:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0-libcrypto:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0-libcrypto:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libcrypto:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libcrypto:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libcrypto:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libcrypto:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libcrypto:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libcrypto:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libcrypto:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libcrypto:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libcrypto:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libcrypto:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl-4.0-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl_4.0_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl-libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl_libcrypto:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "6bc5853aba9b1b94dad168bc05bd20dd86d46ca8"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "6128861"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "openssl-4.0"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "so-ver:libcrypto.so.4=4.0.4-r0"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libcrypto.so.4=4"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1AQ1Av871+Wckmh86XK5imayowws="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "openssl-provider-legacy-allowed"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "so:libbrotlidec.so.1"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "so:libbrotlienc.so.1"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:3",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "2422696"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=287f3eff33f48552&upstream=openssl-4.0",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "openssl-4.0-libssl",
+      "version": "4.0.4-r0",
+      "description": "OpenSSL libssl library",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:openssl-4.0-libssl:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0-libssl:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libssl:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libssl:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0-libssl:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0-libssl:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libssl:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libssl:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libssl:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0_libssl:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libssl:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libssl:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libssl:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-libssl:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libssl:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_libssl:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-4.0:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl-4.0-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl_4.0_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_4.0:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl-libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl_libssl:4.0.4-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "6bc5853aba9b1b94dad168bc05bd20dd86d46ca8"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "1236712"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "openssl-4.0"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "so-ver:libssl.so.4=4.0.4-r0"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libssl.so.4=4"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1VSzyp6rtsXvK7leYY6TH1jLu9js="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "so:libcrypto.so.4"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "595235"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=wolfi-20230201&package-id=015e253c5356f767",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "openssl-provider-legacy-allowed",
+      "version": "4.1.1-r0",
+      "description": "Chainguard Legacy Allowed FIPS 140-3 I.G. 2.4.A Provider",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:openssl-provider-legacy-allowed:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-provider-legacy-allowed:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_provider_legacy_allowed:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_provider_legacy_allowed:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-provider-legacy:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-provider-legacy:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_provider_legacy:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_provider_legacy:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-provider:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl-provider:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_provider:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl_provider:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl-provider-legacy-allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:openssl:openssl_provider_legacy_allowed:4.1.1-r0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "c1ca2108f50004a6083e97ca8ad9d2419f31fe29"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "845759"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "openssl-provider-legacy-allowed"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1WdZCWO7E7SQG4j/CsoqY3SjVpO8="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "373671"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/wolfi-base@1-r8?arch=x86_64&distro=wolfi-20230201&package-id=4a9127e68beac468",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "wolfi-base",
+      "version": "1-r8",
+      "description": "Wolfi base metapackage",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:wolfi-base:wolfi-base:1-r8:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/wolfi-base@1-r8?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi-base:wolfi_base:1-r8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi_base:wolfi-base:1-r8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi_base:wolfi_base:1-r8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi:wolfi-base:1-r8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi:wolfi_base:1-r8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "09f8fa2a6ee89ced3c49f2253fc16ba62cd17fdf"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "24663"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "wolfi-base"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1egnVthiILKJnfZ8GWxkmDaHFEKI="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "apk-tools"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "busybox"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "wolfi-keys"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "2766"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "wolfi-baselayout",
+      "version": "20230201-r31",
+      "description": "baselayout data for Wolfi",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:wolfi-baselayout:wolfi-baselayout:20230201-r31:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi-baselayout:wolfi_baselayout:20230201-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi_baselayout:wolfi-baselayout:20230201-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi_baselayout:wolfi_baselayout:20230201-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi:wolfi-baselayout:20230201-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi:wolfi_baselayout:20230201-r31:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "ed415005c84750f03c4a9252137813734a224ae7"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "137722"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "merged-bin"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "merged-lib"
+        },
+        {
+          "name": "syft:metadata:provides:2",
+          "value": "merged-sbin"
+        },
+        {
+          "name": "syft:metadata:provides:3",
+          "value": "merged-usrsbin"
+        },
+        {
+          "name": "syft:metadata:provides:4",
+          "value": "merged-varrun"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1W4ff78hzbtDn6J9JJRRwbjKmKR4="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "ca-certificates-bundle"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "14592"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/wolfi-keys@1-r15?arch=x86_64&distro=wolfi-20230201&package-id=4c421e262eb443bf",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "wolfi-keys",
+      "version": "1-r15",
+      "description": "Wolfi signing keyring",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:wolfi-keys:wolfi-keys:1-r15:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/wolfi-keys@1-r15?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi-keys:wolfi_keys:1-r15:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi_keys:wolfi-keys:1-r15:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi_keys:wolfi_keys:1-r15:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi:wolfi-keys:1-r15:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wolfi:wolfi_keys:1-r15:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "984595522611d79e6a17f017b8179f031c3871c0"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "63936"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "wolfi-keys"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1dz4m11I3b0s52KsG8H0Pvn2onxo="
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "4086"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=05ec3964700090d6",
+      "type": "library",
+      "publisher": "wolfi",
+      "name": "zlib",
+      "version": "1.4-r0",
+      "description": "a library implementing the zlib compression algorithms",
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND MIT"
+        }
+      ],
+      "cpe": "cpe:2.3:a:zlib:zlib:1.4-r0:*:*:*:*:*:*:*",
+      "purl": "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=wolfi-20230201",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "apk-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "apk"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "apk-db-entry"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:7858268805825db45d57f81504822c6c52e1db71fe0f5f388fe9894c26186656"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/lib/apk/db/installed"
+        },
+        {
+          "name": "syft:metadata:gitCommitOfApkPort",
+          "value": "39dffadc2ebd903e1e9159176da4c86af805b44b"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "151082"
+        },
+        {
+          "name": "syft:metadata:originPackage",
+          "value": "zlib"
+        },
+        {
+          "name": "syft:metadata:provides:0",
+          "value": "so-ver:libz.so.1=1.4-r0"
+        },
+        {
+          "name": "syft:metadata:provides:1",
+          "value": "so:libz.so.1=1"
+        },
+        {
+          "name": "syft:metadata:pullChecksum",
+          "value": "Q1qVwTiCkkizmeQd8KP04a2CqR+38="
+        },
+        {
+          "name": "syft:metadata:pullDependencies:0",
+          "value": "merged-lib"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:1",
+          "value": "so:libc.so.6"
+        },
+        {
+          "name": "syft:metadata:pullDependencies:2",
+          "value": "wolfi-baselayout"
+        },
+        {
+          "name": "syft:metadata:size",
+          "value": "85157"
+        }
+      ]
+    },
+    {
+      "bom-ref": "os:wolfi@20230201",
+      "type": "operating-system",
+      "name": "wolfi",
+      "version": "20230201",
+      "description": "Wolfi",
+      "swid": {
+        "tagId": "wolfi",
+        "name": "wolfi",
+        "version": "20230201"
+      },
+      "externalReferences": [
+        {
+          "url": "https://github.com/wolfi-dev/os/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://wolfi.dev",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:distro:extendedSupport",
+          "value": "false"
+        },
+        {
+          "name": "syft:distro:id",
+          "value": "wolfi"
+        },
+        {
+          "name": "syft:distro:prettyName",
+          "value": "Wolfi"
+        },
+        {
+          "name": "syft:distro:versionID",
+          "value": "20230201"
+        }
+      ]
+    },
+    {
+      "bom-ref": "86388b879abba551",
+      "type": "file",
+      "name": "/etc/ssl/ca.cnf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "416e2c379bdb23ee80a068c2a4c4d15c8cf58d9506d5e50de118c05128ac48b8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "eb5359a91fe08270",
+      "type": "file",
+      "name": "/etc/ssl/openssl.cnf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8aa4848e92908c82ec09324f890a5fddaa5dc7849292fb32971bde2795270429"
+        }
+      ]
+    },
+    {
+      "bom-ref": "37d9b77ea7a6b66d",
+      "type": "file",
+      "name": "/usr/lib/libcrypto.so.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "417cc8e551e65983aa94eb77e02b91976243514a9e38856992b3303d57cdf0e2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "226867af6642b60d",
+      "type": "file",
+      "name": "/usr/lib/libssl.so.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42b416ff4c0eec7358ed455b13e19b96bb82f9f00c04240e3dd93a7c0d6218ad"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e94b030f832ce6cc",
+      "type": "file",
+      "name": "/var/lib/db/sbom/openssl-4.0-libcrypto-4.0.4-r0.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5830f33bfc45b2a20d9e90d8f13633c47539fd8e3cd0c1cbe5b76db5db22db0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "08f89d47ed1d1003",
+      "type": "file",
+      "name": "/var/lib/db/sbom/openssl-4.0-libssl-4.0.4-r0.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36df8785f21520b73e97fb4d165316d8ed2378eb38fa9d9487082b8106ce051c"
+        }
+      ]
+    },
+    {
+      "bom-ref": "82f9063842323397",
+      "type": "file",
+      "name": "/etc/apk/commit_hooks.d/ldconfig-commit.sh",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b7637d6b5e83fe60045d8bd6155b971503ba03f447f3670062368da8916227e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "540b5a8e1fbbe6d0",
+      "type": "file",
+      "name": "/etc/ld.so.conf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27d7ebd402e1b9a20fd3a0663ccc10e1b1feff2d9dfb1ad7dd12bb76cfe0880a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "4dcf73560ebf07d3",
+      "type": "file",
+      "name": "/etc/ld.so.conf.d/libc.conf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb79854205e3e21969d710c2a2b8ea262a7627852f2226cdfe1cb7c72feb7d2d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "19440ff3ef62382a",
+      "type": "file",
+      "name": "/etc/rpc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b24a975dcde688434258566813a83ce256a4c73efd7a8a9c3998327b0b4de68"
+        }
+      ]
+    },
+    {
+      "bom-ref": "00ea2a51b27db214",
+      "type": "file",
+      "name": "/usr/bin/ldconfig",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae20799513c08ab8f64f45614fd6d954210b12a38b971d905c4063c2b12a5c83"
+        }
+      ]
+    },
+    {
+      "bom-ref": "0da823cc6a0d4445",
+      "type": "file",
+      "name": "/usr/lib/ld-linux-x86-64.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "be78d7f24fb1932f9841c3b2d8aa005640e938b8c74b83f3591c5666b11cd6c1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "a06dd64f7c4ca4fa",
+      "type": "file",
+      "name": "/usr/lib/libBrokenLocale.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae7af678244c81e447dd7cdf57e3f30dff4acae13b0de501aad6fe1853958e9a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "3cb2cdbe4c9a2391",
+      "type": "file",
+      "name": "/usr/lib/libanl.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ab8350eca2dbfade19d8877d3a03f5e889e5549707142dd3ade0197b522e5e7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ee6bd3b90673750f",
+      "type": "file",
+      "name": "/usr/lib/libc.so.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ab920c3e234113d9a03ba83f5153d86a8cb2b1f65d0e6b24d97a89fcec7bcf4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "fa32b0e2db2bc52f",
+      "type": "file",
+      "name": "/usr/lib/libc_malloc_debug.so.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4acdde64d19edb312c4820bc81bb99879c34030b7a14b2b5acb05639908734e0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "dad7167f28ba4c10",
+      "type": "file",
+      "name": "/usr/lib/libdl.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82ac922c2f5823ffd673fc122ecc35794d593cd93b21b2baed118ad5cfbb5b97"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c2c3937b11f73f87",
+      "type": "file",
+      "name": "/usr/lib/libm.so.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca9bf7d7b6a2578335b2e2cc28b1a4c6b969d71e13bb68a20a210584a1cd3cd8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "7dbdc94d739c2f51",
+      "type": "file",
+      "name": "/usr/lib/libmemusage.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5389cb66b73a7cf10cbc852a0ed5af43e4d84573dc98df44b14f0e8a0a075edc"
+        }
+      ]
+    },
+    {
+      "bom-ref": "070789c419dbe13f",
+      "type": "file",
+      "name": "/usr/lib/libmvec.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "03327fd1113ec4ef98faed97f6ffb482b7420555ca67448306b934bcd28ebb33"
+        }
+      ]
+    },
+    {
+      "bom-ref": "35e08e09e202e41e",
+      "type": "file",
+      "name": "/usr/lib/libnsl.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "972998917c8da37c6467550850614a7431a4f9d00d4646e7691769d38856475b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "7ffa0c7df121b498",
+      "type": "file",
+      "name": "/usr/lib/libnss_compat.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "400b08b97a745b24a155bbf2eadbfb4a3af2f30b90dbc5c3e96aee0370ea7dcb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ffccfab58cc451dd",
+      "type": "file",
+      "name": "/usr/lib/libnss_dns.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76f8640ba64d6d84ac7dfc4acea1bf6d53866c998c2b51104ef12d36ded44fd7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "666d25eb9092e2f8",
+      "type": "file",
+      "name": "/usr/lib/libnss_files.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "449d92c85718d5cc0c4fa574d50a886331a2b8f041d9cc9b2599a739c05927e8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "32697f9e88c4b408",
+      "type": "file",
+      "name": "/usr/lib/libpthread.so.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "99baac085fa3497673bb150aa2e78fa5c7492073829a3e5d83e1933c96ff1685"
+        }
+      ]
+    },
+    {
+      "bom-ref": "109cd8cf717b685b",
+      "type": "file",
+      "name": "/usr/lib/libresolv.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2d4a52fb559d7c31d1c6b525ccc25b3944f3b8cdfa10556423f4a5903bbba0b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "6442093a3a875efc",
+      "type": "file",
+      "name": "/usr/lib/librt.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dca8004306ec1ddbb5ba16ac51f921c84123d87f556c6559c92eff19dc4ab646"
+        }
+      ]
+    },
+    {
+      "bom-ref": "cf861c4a7a42f613",
+      "type": "file",
+      "name": "/usr/lib/libthread_db.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8caaf6c97395508655a5d4542915103b01c1bbda2e5f79ef6af820fd31570177"
+        }
+      ]
+    },
+    {
+      "bom-ref": "88bc286a1280f94e",
+      "type": "file",
+      "name": "/usr/lib/libutil.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "48c732fef03b3f5455d3ec50158e07fc4db9cf29b16d9bf0234fafa1434919a0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "53fdfeb6c221b2d5",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_ADDRESS",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26e2800affab801cb36d4ff9625a95c3abceeda2b6553a7aecd0cfcf34c98099"
+        }
+      ]
+    },
+    {
+      "bom-ref": "6b843fab6b168198",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_COLLATE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47a5f5359a8f324abc39d69a7f6241a2ac0e2fbbeae5b9c3a756e682b75d087b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "6b00c79434ed499a",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_CTYPE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40680545df4f92443c15e7c6f51a7fdc9154ebedd9eff1ed5c48437039add365"
+        }
+      ]
+    },
+    {
+      "bom-ref": "671762f72963f5a1",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_IDENTIFICATION",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "be5c6f4aa0cc2c05ab5ce3ed43c538cd7decbf97b42bc7c73f19414292f4dd4c"
+        }
+      ]
+    },
+    {
+      "bom-ref": "2954bd798d18d6f7",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_MEASUREMENT",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb14a6f2cbd5092a755e8f272079822d3e842620dd4542a8dfa1e5e72fc6115b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "8b11972260357fc4",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9ad02f1d8eba721d4cbd50c365b5c681c39aec008f90bfc2be2dc80bfbaddcb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c4b7aa39499e954e",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_MONETARY",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfd9e9975443b834582493fe9a8d7aefcd989376789c17470a1e548aee76fd55"
+        }
+      ]
+    },
+    {
+      "bom-ref": "f72a724718e9b4e9",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_NAME",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14507aad9f806112e464b9ca94c93b2e4d759ddc612b5f87922d7cac7170697d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "17237119e3632392",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_NUMERIC",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f5976e6b3e6b24dfe03caad6a5b98d894d8110d8bd15507e690fd60fd3e04ab2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "66b3afa71286828e",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_PAPER",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cde048b81e2a026517cc707c906aebbd50f5ee3957b6f0c1c04699dffcb7c015"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e010c82dec5732cf",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_TELEPHONE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4caf0d12844219b65ba42edc7ec2f5ac1b2fc36a3c88c28887457275daca1ee"
+        }
+      ]
+    },
+    {
+      "bom-ref": "a0e4d02b4b1a4905",
+      "type": "file",
+      "name": "/usr/lib/locale/C.utf8/LC_TIME",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0910b595d1d5d4e52cc0f415bbb1ff07c015d6860d34aae02505dd9973a63154"
+        }
+      ]
+    },
+    {
+      "bom-ref": "eb5ff0b4ee259baa",
+      "type": "file",
+      "name": "/var/lib/db/sbom/glibc-2.44-2.44-r31.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26144fbfc78f2479dbe7a455a058b6286a255434ecd45f8841ac44123e622d95"
+        }
+      ]
+    },
+    {
+      "bom-ref": "24e2eb3ae4fcfd84",
+      "type": "file",
+      "name": "/var/lib/db/sbom/glibc-2.44-locale-posix-2.44-r31.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7c1717af4402a8e14f5353d76500df1ace88989f5648867eb688d4645ee0b4a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "3133e9122282d386",
+      "type": "file",
+      "name": "/var/lib/db/sbom/ld-linux-2.44-2.44-r31.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e391f52e10e41c47aaf654caa2fa8202a1bfb7a7b2fc3477887f0a21a4e02a26"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c7b29d65ee5ce9a3",
+      "type": "file",
+      "name": "/var/lib/db/sbom/libcrypt1-2.44-2.44-r31.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cbff85e8ec17a00dde038301b87bfcdf9328555fc4cb1d5ff13321556fea974"
+        }
+      ]
+    },
+    {
+      "bom-ref": "18e793e8310a5d42",
+      "type": "file",
+      "name": "/usr/lib/libbrotlicommon.so.1.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "687085ed6e4366a5803fef49ededdc2396e979398428bbf9160d8df6f1d55dd1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "80248ae833a62108",
+      "type": "file",
+      "name": "/usr/lib/libbrotlidec.so.1.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "458498c9184566e14b63fa4f05d2e63359bbdce56ba47e084a5e1d632dfe26ca"
+        }
+      ]
+    },
+    {
+      "bom-ref": "795e3a7867149192",
+      "type": "file",
+      "name": "/usr/lib/libbrotlienc.so.1.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e85b83d516182fcc88ba7cb2722ad5c94493dd03889e339fef4f7bc9b50ac494"
+        }
+      ]
+    },
+    {
+      "bom-ref": "f3fe8eac6ca21f50",
+      "type": "file",
+      "name": "/var/lib/db/sbom/libbrotlicommon1-1.2.1-r4.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4398710b502cdeffe02fa977e10b0ec5f07e54580e712119aee926bb3a6ed408"
+        }
+      ]
+    },
+    {
+      "bom-ref": "0606b827ce5541a4",
+      "type": "file",
+      "name": "/var/lib/db/sbom/libbrotlidec1-1.2.1-r4.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7fd72e7790bfc20ddfd09923ec8fc2e63ad85853ddda967f5bdda6449d455531"
+        }
+      ]
+    },
+    {
+      "bom-ref": "52db999fa03cda43",
+      "type": "file",
+      "name": "/var/lib/db/sbom/libbrotlienc1-1.2.1-r4.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "746b5097a786638e5f5f1a5d036174c321369526033a9e0e2df8522d4a993e37"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e874eead29eca7ac",
+      "type": "file",
+      "name": "/usr/lib/ossl-modules-3/legacy.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c6fcde09614cfc5d2f8b4f4f4ca621da32f7df24f565af6ab2d13dde19ac8ae"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c292990313f1744b",
+      "type": "file",
+      "name": "/usr/lib/ossl-modules-4/legacy.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c6fcde09614cfc5d2f8b4f4f4ca621da32f7df24f565af6ab2d13dde19ac8ae"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ad0c68775fad881f",
+      "type": "file",
+      "name": "/usr/lib/ossl-modules/legacy.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c6fcde09614cfc5d2f8b4f4f4ca621da32f7df24f565af6ab2d13dde19ac8ae"
+        }
+      ]
+    },
+    {
+      "bom-ref": "9ae7918763ec5982",
+      "type": "file",
+      "name": "/var/lib/db/sbom/openssl-provider-legacy-allowed-4.1.1-r0.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79f9b5437db7f3971261d7ff004f4a33338cde426b70976ee99ce0fda62c25f4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "71ea7c78050da510",
+      "type": "file",
+      "name": "/etc/busybox-paths.d/busybox",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d6cf52e59a96bde772b6bb3ef10539b26048bda3d4dd185dbbd87bd3f4d6fb9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "73dfc0b3db2f36e7",
+      "type": "file",
+      "name": "/etc/securetty",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "49382575069e4b954a36f1fb2248d1bd96ee7ba28a5b12798fa92d80a29d0fab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "377a41cd78a93610",
+      "type": "file",
+      "name": "/usr/bin/busybox",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1659f900713a72080aa40d8ecf29cb9428f292b8762c4521dab2481506236964"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e888e29b23442b7f",
+      "type": "file",
+      "name": "/var/lib/db/sbom/busybox-1.38.0-r4.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc410e14a67b8b6bfc75863828a3489d66404561a383336edd3ba640b6af077a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e0b0e8c0c52c906b",
+      "type": "file",
+      "name": "/usr/bin/apk",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e62e84711f39896e2d76e634c7ff403f3f7341937152f0ddc9c3c911073ec66a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "4bc2bb5fb22867d3",
+      "type": "file",
+      "name": "/usr/lib/libapk.so.2.14.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c18985101a95208baff9ec37ffafbda70e565dab8f8f4dc6a42825f436251901"
+        }
+      ]
+    },
+    {
+      "bom-ref": "685db9d0597f2897",
+      "type": "file",
+      "name": "/usr/share/doc/apk/README.md",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d9f17935aeac66569c02aaad62eb76ab9fb8d31d0a24267922ee749f340a278"
+        }
+      ]
+    },
+    {
+      "bom-ref": "224dcae4c1d2a425",
+      "type": "file",
+      "name": "/var/lib/db/sbom/apk-tools-2.14.13-r1.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fcd8ce513f7476a5a48959f74c3bc55a1b09b4b426c8c1e79522f49cac37ae4d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "fce7061b45720f39",
+      "type": "file",
+      "name": "/usr/lib/libcrypt.so.1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e81559811ce3d8403a6b6c1223589bf56201cf984eb08687f7cafd30bf3efc2e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "4093054a746b7a7f",
+      "type": "file",
+      "name": "/var/lib/db/sbom/libxcrypt-4.5.2-r8.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "379d79e4294f38caa1c53f9f787218d820b64bfd38e14d3379739e7278143da3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "a4ae8169bc1ba03f",
+      "type": "file",
+      "name": "/usr/lib/libgcc_s.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9ab645251259f033e385bf75ff3ed914ad36aeed38a77479dc584820337a696"
+        }
+      ]
+    },
+    {
+      "bom-ref": "62bbe95fd07caeb7",
+      "type": "file",
+      "name": "/usr/lib/libgcc_s_asneeded.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10bc094393cfacd92e7683eff066803c7c5bfd51ac8ee8eb7b57847a4c9b3ebb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e789ea324241fbe4",
+      "type": "file",
+      "name": "/var/lib/db/sbom/libgcc-16.2.0-r5.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb580bb2e44d95f409047d479a422e9d0bdf64fe6c8a3251b52903a338439c13"
+        }
+      ]
+    },
+    {
+      "bom-ref": "b1a3986869e3fa0f",
+      "type": "file",
+      "name": "/etc/ssl/certs/ca-certificates.crt",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5961c0a3c65459931c023e0075c09733f09aea4ca439cb85bc4a08bb4f3f568b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e8130de3f347fbba",
+      "type": "file",
+      "name": "/var/lib/db/sbom/ca-certificates-bundle-20261020-r1.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "addec6dd4ab8851b496804a93454f2aa102fd7de073569436b5ab0d0abdcc745"
+        }
+      ]
+    },
+    {
+      "bom-ref": "3ce3e34a1e7186c3",
+      "type": "file",
+      "name": "/etc/apk/keys/wolfi-signing.rsa.pub",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0031424cf46f7db780ce63a45f0fd6aa6f85f601e6bb3b7a91fe3d4d5b7d2cc"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e8881d27de75d8bd",
+      "type": "file",
+      "name": "/etc/group",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91675ab17609ca76b96ba6b9dc52e63fad5d7961e06af099e99f960e0e7f91c2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "8fa96f648118c47d",
+      "type": "file",
+      "name": "/etc/host.conf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "380f5fe21d755923b44203b58ca3c8b9681c485d152bd5d7e3914f67d821d32a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "7f9196746e1beaf8",
+      "type": "file",
+      "name": "/etc/hosts",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3998dbe02b51dada33de87ae43d18a93ab6915b9e34f5a751bf2b9b25a55492"
+        }
+      ]
+    },
+    {
+      "bom-ref": "9e108091868d0c9e",
+      "type": "file",
+      "name": "/etc/nsswitch.conf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0e81dd0825cba9e39affd4c64f86e3ab983bb731789f19819215c0eadeab7be"
+        }
+      ]
+    },
+    {
+      "bom-ref": "7dbef890d5d88c28",
+      "type": "file",
+      "name": "/etc/os-release",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8209665b39efdb89514d7cadc50b7ffc3e64dff2cd05736cb04ea078a1a9a24a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "d8d962f00d73b05c",
+      "type": "file",
+      "name": "/etc/passwd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2670fd0e4974536004bdf2eb777a654c0ac46d5174ba912201a8ede6482b76af"
+        }
+      ]
+    },
+    {
+      "bom-ref": "1dbfd99fc689f236",
+      "type": "file",
+      "name": "/etc/profile",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24f1f6128f240648abb57b5b4a6f05ddeb65c73090b75bf1c879ed95f969a741"
+        }
+      ]
+    },
+    {
+      "bom-ref": "22c04ea1875590f9",
+      "type": "file",
+      "name": "/etc/profile.d/locale.sh",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84eb9034099d759ff08e6da5a731cacfc63a319547ad0f1dfc1c64853aca93f2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "85bb554d447402e3",
+      "type": "file",
+      "name": "/etc/protocols",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a90a2be9c2a88be6fbfc1fc73ba76f34698377bb19513e5de503dbb0bfe13be1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "dfcecefc6ab234d1",
+      "type": "file",
+      "name": "/etc/secfixes.d/wolfi",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fe0d31329e650f504c836dc259f5509cbfe6431920bf4b2b5b1d75dd02083145"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ab2f520a1bc57728",
+      "type": "file",
+      "name": "/etc/services",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a0b38b5fb03512134c9d9cf2e73a8ab4cbc3f6de95ee19dfe4b290268109493"
+        }
+      ]
+    },
+    {
+      "bom-ref": "417fd8afdb4a02ab",
+      "type": "file",
+      "name": "/etc/shadow",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "988a3eb8b10d8a21c6d1a657bfe60607875b8a8fced719bbc2cb76036602ac44"
+        }
+      ]
+    },
+    {
+      "bom-ref": "d97599e516305160",
+      "type": "file",
+      "name": "/etc/shells",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "35fa7f9244d299e08104d223b43e92d746dadb7d7b2d7df6281a60f675b0237d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "9639e0b5b9a6b572",
+      "type": "file",
+      "name": "/usr/lib/libz.so.1.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a726d9a8f90232d4dfdc610f0679d69cd3f8ec30e8fbf883dd9b49f047e3dab5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "f94cbbd1d5da6af5",
+      "type": "file",
+      "name": "/usr/share/apk/keys/aarch64/wolfi-signing.rsa.pub",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0031424cf46f7db780ce63a45f0fd6aa6f85f601e6bb3b7a91fe3d4d5b7d2cc"
+        }
+      ]
+    },
+    {
+      "bom-ref": "d4383cca3c70864e",
+      "type": "file",
+      "name": "/usr/share/apk/keys/x86_64/wolfi-signing.rsa.pub",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0031424cf46f7db780ce63a45f0fd6aa6f85f601e6bb3b7a91fe3d4d5b7d2cc"
+        }
+      ]
+    },
+    {
+      "bom-ref": "2e7f210754a48a1a",
+      "type": "file",
+      "name": "/var/lib/db/sbom/wolfi-base-1-r8.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0dc1ffe1522ff75701e7b40155df0fadfd85a95686c0d85bb00b077f92b921f2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "76c4f7286bb6100f",
+      "type": "file",
+      "name": "/var/lib/db/sbom/wolfi-baselayout-20230201-r31.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d464e18896cfd32ff3609d27eb15628a31a3f7bb191f97abc0d1f72e5b11a776"
+        }
+      ]
+    },
+    {
+      "bom-ref": "f0f7704788163788",
+      "type": "file",
+      "name": "/var/lib/db/sbom/wolfi-keys-1-r15.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d741633fc0bf726d9d57ee11c5ac8d4787fb631ed903c358b14a389dc9accc1b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e3b4c7c4506a2353",
+      "type": "file",
+      "name": "/var/lib/db/sbom/zlib-1.4-r0.spdx.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11a8a08ac275e6093df10370d31ac6baead8697f80d5e1af4463434438abf93f"
+        }
+      ]
+    },
+    {
+      "bom-ref": "d93803ed285f6241",
+      "type": "file",
+      "name": "/usr/lib/apk/db/installed",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "111a83ac5c01d946237fba3a88bfaf0c3b2dd8c190a208ab3fa0d898aea7ff9e"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:apk/wolfi/apk-tools@2.14.13-r1?arch=x86_64&distro=wolfi-20230201&package-id=22fcb95cdb7e1636",
+      "dependsOn": [
+        "pkg:apk/wolfi/ca-certificates-bundle@20261020-r1?arch=x86_64&distro=wolfi-20230201&package-id=a80183949185e010&upstream=ca-certificates",
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=39a3558b29dabdb3&upstream=glibc-2.44",
+        "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=c08396bd15e5cdaf&upstream=openssl-4.0",
+        "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=287f3eff33f48552&upstream=openssl-4.0",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a",
+        "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=05ec3964700090d6"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/busybox@1.38.0-r4?arch=x86_64&distro=wolfi-20230201&package-id=d8cb4f8904771a60",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=39a3558b29dabdb3&upstream=glibc-2.44",
+        "pkg:apk/wolfi/libcrypt1-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=27021c67487e4007&upstream=glibc-2.44",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/ca-certificates-bundle@20261020-r1?arch=x86_64&distro=wolfi-20230201&package-id=a80183949185e010&upstream=ca-certificates",
+      "dependsOn": [
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d380e236ff9efa6c&upstream=glibc-2.44",
+      "dependsOn": [
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d380e236ff9efa6c&upstream=glibc-2.44",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=39a3558b29dabdb3&upstream=glibc-2.44",
+        "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=wolfi-20230201&package-id=ce91706b495eb068&upstream=gcc",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=39a3558b29dabdb3&upstream=glibc-2.44",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=e329f71f5bdb75dd&upstream=brotli",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=c38b6c3970cf7f86&upstream=brotli",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=e329f71f5bdb75dd&upstream=brotli"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=68fe75b5e6c7d32e&upstream=brotli",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/libbrotlicommon1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=e329f71f5bdb75dd&upstream=brotli"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libcrypt1-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=27021c67487e4007&upstream=glibc-2.44",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/libxcrypt@4.5.2-r8?arch=x86_64&distro=wolfi-20230201&package-id=d263dc94d155b445",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=wolfi-20230201&package-id=ce91706b495eb068&upstream=gcc",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/ld-linux-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=39a3558b29dabdb3&upstream=glibc-2.44"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=c08396bd15e5cdaf&upstream=openssl-4.0",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/libbrotlidec1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=c38b6c3970cf7f86&upstream=brotli",
+        "pkg:apk/wolfi/libbrotlienc1@1.2.1-r4?arch=x86_64&distro=wolfi-20230201&package-id=68fe75b5e6c7d32e&upstream=brotli",
+        "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=wolfi-20230201&package-id=015e253c5356f767"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=287f3eff33f48552&upstream=openssl-4.0",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=c08396bd15e5cdaf&upstream=openssl-4.0"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/openssl-provider-legacy-allowed@4.1.1-r0?arch=x86_64&distro=wolfi-20230201&package-id=015e253c5356f767",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/wolfi-base@1-r8?arch=x86_64&distro=wolfi-20230201&package-id=4a9127e68beac468",
+      "dependsOn": [
+        "pkg:apk/wolfi/apk-tools@2.14.13-r1?arch=x86_64&distro=wolfi-20230201&package-id=22fcb95cdb7e1636",
+        "pkg:apk/wolfi/busybox@1.38.0-r4?arch=x86_64&distro=wolfi-20230201&package-id=d8cb4f8904771a60",
+        "pkg:apk/wolfi/wolfi-keys@1-r15?arch=x86_64&distro=wolfi-20230201&package-id=4c421e262eb443bf"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a",
+      "dependsOn": [
+        "pkg:apk/wolfi/ca-certificates-bundle@20261020-r1?arch=x86_64&distro=wolfi-20230201&package-id=a80183949185e010&upstream=ca-certificates"
+      ]
+    },
+    {
+      "ref": "pkg:apk/wolfi/zlib@1.4-r0?arch=x86_64&distro=wolfi-20230201&package-id=05ec3964700090d6",
+      "dependsOn": [
+        "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+        "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi-20230201&package-id=15772270645b7f9a"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "urn:uuid:acd4ef34-b990-47e1-afa2-471f5840fd7b",
+      "id": "CVE-2026-121758",
+      "source": {
+        "name": "nvd-cpe",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758"
+      },
+      "references": [
+        {
+          "id": "CVE-2026-121758",
+          "source": {
+            "name": "nvd-cpe",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "FIRST",
+            "url": "https://www.first.org/epss/"
+          },
+          "score": 0.00455,
+          "method": "other"
+        }
+      ],
+      "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+      "advisories": [
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34774"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+          "versions": [
+            {
+              "version": "2.44-r31",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:uuid:1bdda791-446f-4597-b4f0-35f139a4f848",
+      "id": "CVE-2026-124024",
+      "source": {
+        "name": "nvd-cpe",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024"
+      },
+      "references": [
+        {
+          "id": "CVE-2026-124024",
+          "source": {
+            "name": "nvd-cpe",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "FIRST",
+            "url": "https://www.first.org/epss/"
+          },
+          "score": 0.00455,
+          "method": "other"
+        }
+      ],
+      "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+      "advisories": [
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34914"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+          "versions": [
+            {
+              "version": "2.44-r31",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:uuid:dfa85bc7-b900-41fb-8e79-c3d92b7201ff",
+      "id": "CVE-2026-126765",
+      "source": {
+        "name": "nvd-cpe",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126765"
+      },
+      "references": [
+        {
+          "id": "CVE-2026-126765",
+          "source": {
+            "name": "nvd-cpe",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126765"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "FIRST",
+            "url": "https://www.first.org/epss/"
+          },
+          "score": 0.00452,
+          "method": "other"
+        }
+      ],
+      "description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+      "advisories": [
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34993"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032"
+        },
+        {
+          "url": "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html"
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2026/11/19/9"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201&package-id=d84bb9b1cffca8bb",
+          "versions": [
+            {
+              "version": "2.44-r31",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

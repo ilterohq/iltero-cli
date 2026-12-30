@@ -1,0 +1,18 @@
+apiVersion: iltero.com/v1
+kind: PolicySource
+metadata:
+  name: acme-policies
+spec:
+  policies:
+    - title: A bucket's name carries the team that owns it
+      assertion:
+        id: ACME.IAC.RESOURCE.AWS.S3.BUCKET_NAMED_FOR_ITS_TEAM
+        version: "1.0.0"
+      stage: plan
+      target:
+        kind: resource
+        resources:
+          - tool: terraform
+            provider: aws
+            resource_types: [aws_s3_bucket]
+      file: bucket_naming.rego

@@ -1,0 +1,195 @@
+name: Build
+
+# Builds every distribution and proves each one installs and runs. Called by
+# CI on every change and by the release workflow on a tag, so the bytes that
+# are published are built and checked exactly as the bytes CI verified.
+
+on:
+  workflow_call:
+    secrets:
+      PUBLIC_SURFACE_PRIVATE_PATTERNS:
+        description: Private patterns for the public-surface gate over the built distributions.
+        required: false
+    inputs:
+      published:
+        description: >-
+          Release mode: every distribution must be fit to publish, and the
+          install smoke also runs on the platforms kept for a release.
+        type: boolean
+        required: true
+    outputs:
+      checksums:
+        description: sha256 of every file in the dist artifact, one per line.
+        value: ${{ jobs.build.outputs.checksums }}
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: iltero-cli
+
+env:
+  PYTHON_VERSION: "3.11"
+  # The version that wrote pdm.lock; `pdm lock --check` is only meaningful with it.
+  PDM_VERSION: "2.26.2"
+  PDM_NO_CACHE: "1"
+  PDM_CHECK_UPDATE: "false"
+  # A second copy of the pinned OPA release tag, on purpose: fetch-opa.sh
+  # refuses to run when it differs from the pin in the shared contract.
+  OPA_TAG: v1.23.2
+
+jobs:
+  build:
+    name: Build sdist and wheels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      checksums: ${{ steps.checksums.outputs.checksums }}
+      smoke-targets: ${{ steps.smoke-targets.outputs.matrix }}
+    # Every platform the install smoke tries a distribution on. The Intel macOS runner is the slowest and
+    # among the most expensive, so it runs only for a release (release_only).
+    env:
+      SMOKE_TARGETS: |
+        [
+          {"name": "manylinux x86_64", "os": "ubuntu-24.04", "wheel": "manylinux_2_17_x86_64", "expect_ready": "true"},
+          {"name": "manylinux aarch64", "os": "ubuntu-24.04-arm", "wheel": "manylinux_2_17_aarch64", "expect_ready": "true"},
+          {"name": "musllinux x86_64", "os": "ubuntu-24.04", "image": "python:3.11-alpine@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e", "wheel": "musllinux_1_2_x86_64", "expect_ready": "true"},
+          {"name": "musllinux aarch64", "os": "ubuntu-24.04-arm", "image": "python:3.11-alpine@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e", "wheel": "musllinux_1_2_aarch64", "expect_ready": "true"},
+          {"name": "macOS arm64", "os": "macos-15", "wheel": "macosx_13_0_arm64", "expect_ready": "true"},
+          {"name": "macOS x86_64", "os": "macos-15-intel", "wheel": "macosx_13_0_x86_64", "expect_ready": "true", "release_only": true},
+          {"name": "Windows x86_64", "os": "windows-2025", "wheel": "win_amd64", "expect_ready": "true"},
+          {"name": "pure Python", "os": "ubuntu-24.04", "wheel": "none-any", "expect_ready": "false"}
+        ]
+    steps:
+      - id: smoke-targets
+        name: Choose the install smoke platforms
+        working-directory: ${{ github.workspace }}
+        env:
+          PUBLISHED: ${{ inputs.published }}
+        run: |
+          matrix=$(jq -c --argjson release "$PUBLISHED" \
+            '{include: [.[] | select($release or (.release_only != true)) | del(.release_only)]}' <<< "$SMOKE_TARGETS")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "install smoke: $matrix"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+      - uses: pdm-project/setup-pdm@973541a5febeafcfdadf8a51211435be6ecfd90f # v4.5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          version: ${{ env.PDM_VERSION }}
+          cache: false
+      # The smoke tools are exported from this lock, so a stale one stops the build here.
+      - run: pdm lock --check
+      # --no-isolation: the project's own editable install uses the hash-pinned hatchling and editables too.
+      - run: pdm install -G dev --no-isolation
+      - name: Reproducible timestamps from the commit being built
+        run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+      - name: Fetch and verify the pinned OPA release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/fetch-opa.sh "$RUNNER_TEMP/opa"
+      - name: Evaluator smoke tests against the verified binary
+        run: |
+          mkdir -p "$RUNNER_TEMP/opa-bin"
+          cp "$RUNNER_TEMP/opa/opa_linux_amd64_static" "$RUNNER_TEMP/opa-bin/opa"
+          chmod 755 "$RUNNER_TEMP/opa-bin/opa"
+          ILTERO_OPA_PATH="$RUNNER_TEMP/opa-bin/opa" pdm run pytest tests/smoke --no-cov
+      - name: Build the sdist and the pure-Python wheel
+        run: pdm build --no-isolation -d dist
+      - name: Build one wheel per platform
+        run: scripts/build-platform-wheels.sh "$RUNNER_TEMP/opa" dist
+      # What the smoke legs need besides the wheel under test, kept out of the
+      # publishable set: the locked runtime requirements and the locked test tools.
+      # Every package is pinned by hash: pip then refuses anything the lock does not name.
+      - name: Collect the smoke support files
+        run: |
+          mkdir -p smoke-support
+          pdm export -G smoke --no-default > smoke-support/requirements-smoke.txt
+          pdm export --prod > smoke-support/requirements-prod.txt
+      - name: Check the distributions
+        env:
+          PUBLISHED: ${{ inputs.published }}
+          PUBLIC_SURFACE_PRIVATE_PATTERNS: ${{ secrets.PUBLIC_SURFACE_PRIVATE_PATTERNS }}
+          PUBLIC_SURFACE_PRIVATE_PATTERNS_OPTIONAL: ${{ github.event.pull_request.head.repo.fork && '1' || '' }}
+        run: |
+          pdm run twine check --strict dist/*.whl dist/*.tar.gz
+          scripts/check-public-surface.sh dist
+          if [[ "$PUBLISHED" == "true" ]]; then
+            pdm run python scripts/check_wheels.py dist --published
+          else
+            pdm run python scripts/check_wheels.py dist
+          fi
+      - name: Record the distribution digests
+        id: checksums
+        run: |
+          {
+            echo 'checksums<<EOF'
+            (cd dist && sha256sum -- *)
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+          (cd dist && sha256sum -- *) >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: iltero-cli/dist/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: smoke-support
+          path: iltero-cli/smoke-support/
+          retention-days: 14
+          if-no-files-found: error
+
+  install-smoke:
+    name: Install smoke (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    needs: [build]
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.smoke-targets) }}
+    # A musl wheel is tried in the pinned Alpine image, started with `docker run`: GitHub's JavaScript
+    # actions (checkout, download-artifact) cannot run inside an Alpine container on an Arm runner.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: iltero-cli
+          persist-credentials: false
+      - if: ${{ !matrix.image }}
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: iltero-cli/dist
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: smoke-support
+          path: iltero-cli/dist
+      - if: ${{ !matrix.image }}
+        name: Install the wheel into a fresh environment and run doctor
+        env:
+          WHEEL_TAG: ${{ matrix.wheel }}
+          EXPECT_READY: ${{ matrix.expect_ready }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: scripts/install-smoke.sh dist "$WHEEL_TAG" "$EXPECT_READY"
+      - if: ${{ matrix.image }}
+        name: Install the wheel into a fresh Alpine container and run doctor
+        env:
+          IMAGE: ${{ matrix.image }}
+          WHEEL_TAG: ${{ matrix.wheel }}
+          EXPECT_READY: ${{ matrix.expect_ready }}
+        run: |
+          # The checkout is mounted read-only: the smoke run writes only under RUNNER_TEMP.
+          docker run --rm -v "$PWD:/w:ro" -w /w -e WHEEL_TAG -e EXPECT_READY -e RUNNER_TEMP=/tmp/smoke \
+            -e PYTHONDONTWRITEBYTECODE=1 "$IMAGE" \
+            sh -c 'apk add --no-cache bash git && mkdir -p "$RUNNER_TEMP" && scripts/install-smoke.sh dist "$WHEEL_TAG" "$EXPECT_READY"'

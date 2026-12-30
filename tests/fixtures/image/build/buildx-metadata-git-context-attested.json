@@ -1,0 +1,51 @@
+{
+  "buildx.build.provenance": {
+    "builder": {
+      "id": ""
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "https://github.com/docker-library/hello-world.git#master",
+        "digest": {
+          "sha1": "522bcd2faf422c60b9d20e64d7cd6d56600aec97"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "uri": "https://github.com/docker-library/hello-world.git#master:amd64",
+        "digest": {
+          "sha1": "522bcd2faf422c60b9d20e64d7cd6d56600aec97"
+        },
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "secrets": [
+          {
+            "id": "GIT_AUTH_HEADER",
+            "optional": true
+          },
+          {
+            "id": "GIT_AUTH_TOKEN",
+            "optional": true
+          }
+        ]
+      },
+      "environment": {
+        "dockerfileVersion": "1.29.0",
+        "platform": "linux/arm64",
+        "targetPlatform": "linux/amd64"
+      }
+    }
+  },
+  "buildx.build.ref": "iltero-capture/iltero-capture0/yw6u2nm867jrdvao77kavbasn",
+  "containerimage.descriptor": {
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "digest": "sha256:ce6e14d85925a3af1a69a1ad71b2add0e89c28c79aacc70e7d4a966e31e0bd6e",
+    "size": 855
+  },
+  "containerimage.digest": "sha256:ce6e14d85925a3af1a69a1ad71b2add0e89c28c79aacc70e7d4a966e31e0bd6e",
+  "image.name": "127.0.0.1:5000/acme/hello:attested"
+}

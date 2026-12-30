@@ -1,0 +1,613 @@
+{
+  "applyable": true,
+  "complete": false,
+  "deferred_changes": 0,
+  "format_version": "1.2",
+  "related_copies_omitted": 0,
+  "resources": [
+    {
+      "action": "create",
+      "address": "aws_security_group.sg",
+      "after": {
+        "arn": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "description": "Managed by Terraform",
+        "egress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ingress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "name": "sg",
+        "name_prefix": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "owner_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "revoke_rules_on_delete": false,
+        "tags": null,
+        "tags_all": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "timeouts": null,
+        "vpc_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        }
+      },
+      "before": null,
+      "deposed": null,
+      "mode": "managed",
+      "module": null,
+      "name": "sg",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "related": [
+        {
+          "address": "aws_security_group_rule.r",
+          "relation": "configures",
+          "resource": {
+            "action": "create",
+            "address": "aws_security_group_rule.r",
+            "after": {
+              "cidr_blocks": null,
+              "description": null,
+              "from_port": 1,
+              "id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "ipv6_cidr_blocks": null,
+              "prefix_list_ids": null,
+              "protocol": "tcp",
+              "security_group_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "security_group_rule_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "self": false,
+              "source_security_group_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "timeouts": null,
+              "to_port": 1,
+              "type": "ingress"
+            },
+            "before": null,
+            "type": "aws_security_group_rule"
+          },
+          "tool_data": {
+            "match": "instance",
+            "tool": "terraform"
+          },
+          "type": "aws_security_group_rule",
+          "via": [
+            "security_group_id"
+          ]
+        }
+      ],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [
+          "ingress"
+        ],
+        "arguments_that_refer_to_a_resource": [
+          {
+            "argument": "vpc_id",
+            "attribute": "id",
+            "configured_address": "aws_vpc.v",
+            "resource_type": "aws_vpc"
+          }
+        ],
+        "importing": null,
+        "previous_address": null,
+        "provider_source": "registry.terraform.io/hashicorp/aws",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "aws_security_group"
+    },
+    {
+      "action": "create",
+      "address": "aws_security_group.sg2",
+      "after": {
+        "arn": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "description": "Managed by Terraform",
+        "egress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ingress": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "name": "sg2",
+        "name_prefix": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "owner_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "revoke_rules_on_delete": false,
+        "tags": null,
+        "tags_all": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "timeouts": null,
+        "vpc_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        }
+      },
+      "before": null,
+      "deposed": null,
+      "mode": "managed",
+      "module": null,
+      "name": "sg2",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "related": [
+        {
+          "address": "aws_security_group_rule.r",
+          "relation": "configures",
+          "resource": {
+            "action": "create",
+            "address": "aws_security_group_rule.r",
+            "after": {
+              "cidr_blocks": null,
+              "description": null,
+              "from_port": 1,
+              "id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "ipv6_cidr_blocks": null,
+              "prefix_list_ids": null,
+              "protocol": "tcp",
+              "security_group_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "security_group_rule_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "self": false,
+              "source_security_group_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "timeouts": null,
+              "to_port": 1,
+              "type": "ingress"
+            },
+            "before": null,
+            "type": "aws_security_group_rule"
+          },
+          "tool_data": {
+            "match": "instance",
+            "tool": "terraform"
+          },
+          "type": "aws_security_group_rule",
+          "via": [
+            "source_security_group_id"
+          ]
+        }
+      ],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [
+          "ingress"
+        ],
+        "arguments_that_refer_to_a_resource": [
+          {
+            "argument": "vpc_id",
+            "attribute": "id",
+            "configured_address": "aws_vpc.v",
+            "resource_type": "aws_vpc"
+          }
+        ],
+        "importing": null,
+        "previous_address": null,
+        "provider_source": "registry.terraform.io/hashicorp/aws",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "aws_security_group"
+    },
+    {
+      "action": "create",
+      "address": "aws_security_group_rule.r",
+      "after": {
+        "cidr_blocks": null,
+        "description": null,
+        "from_port": 1,
+        "id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ipv6_cidr_blocks": null,
+        "prefix_list_ids": null,
+        "protocol": "tcp",
+        "security_group_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "security_group_rule_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "self": false,
+        "source_security_group_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "timeouts": null,
+        "to_port": 1,
+        "type": "ingress"
+      },
+      "before": null,
+      "deposed": null,
+      "mode": "managed",
+      "module": null,
+      "name": "r",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "related": [],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [],
+        "arguments_that_refer_to_a_resource": [
+          {
+            "argument": "security_group_id",
+            "attribute": "id",
+            "configured_address": "aws_security_group.sg",
+            "resource_type": "aws_security_group"
+          },
+          {
+            "argument": "source_security_group_id",
+            "attribute": "id",
+            "configured_address": "aws_security_group.sg2",
+            "resource_type": "aws_security_group"
+          }
+        ],
+        "importing": null,
+        "previous_address": null,
+        "provider_source": "registry.terraform.io/hashicorp/aws",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "aws_security_group_rule"
+    },
+    {
+      "action": "create",
+      "address": "aws_vpc.v",
+      "after": {
+        "arn": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "assign_generated_ipv6_cidr_block": null,
+        "cidr_block": "10.0.0.0/16",
+        "default_network_acl_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "default_route_table_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "default_security_group_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "dhcp_options_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "enable_dns_hostnames": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "enable_dns_support": true,
+        "enable_network_address_usage_metrics": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "instance_tenancy": "default",
+        "ipv4_ipam_pool_id": null,
+        "ipv4_netmask_length": null,
+        "ipv6_association_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ipv6_cidr_block": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ipv6_cidr_block_network_border_group": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "ipv6_ipam_pool_id": null,
+        "ipv6_netmask_length": null,
+        "main_route_table_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "owner_id": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        },
+        "tags": null,
+        "tags_all": {
+          "__unknown": true,
+          "present": true,
+          "reason": "known_after_deploy"
+        }
+      },
+      "before": null,
+      "deposed": null,
+      "mode": "managed",
+      "module": null,
+      "name": "v",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "related": [
+        {
+          "address": "aws_security_group.sg",
+          "relation": "targets",
+          "resource": {
+            "action": "create",
+            "address": "aws_security_group.sg",
+            "after": {
+              "arn": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "description": "Managed by Terraform",
+              "egress": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "ingress": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "name": "sg",
+              "name_prefix": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "owner_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "revoke_rules_on_delete": false,
+              "tags": null,
+              "tags_all": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "timeouts": null,
+              "vpc_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              }
+            },
+            "before": null,
+            "type": "aws_security_group"
+          },
+          "tool_data": {
+            "match": "instance",
+            "tool": "terraform"
+          },
+          "type": "aws_security_group",
+          "via": [
+            "vpc_id"
+          ]
+        },
+        {
+          "address": "aws_security_group.sg2",
+          "relation": "targets",
+          "resource": {
+            "action": "create",
+            "address": "aws_security_group.sg2",
+            "after": {
+              "arn": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "description": "Managed by Terraform",
+              "egress": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "ingress": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "name": "sg2",
+              "name_prefix": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "owner_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "revoke_rules_on_delete": false,
+              "tags": null,
+              "tags_all": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              },
+              "timeouts": null,
+              "vpc_id": {
+                "__unknown": true,
+                "present": true,
+                "reason": "known_after_deploy"
+              }
+            },
+            "before": null,
+            "type": "aws_security_group"
+          },
+          "tool_data": {
+            "match": "instance",
+            "tool": "terraform"
+          },
+          "type": "aws_security_group",
+          "via": [
+            "vpc_id"
+          ]
+        }
+      ],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [],
+        "arguments_that_refer_to_a_resource": [],
+        "importing": null,
+        "previous_address": null,
+        "provider_source": "registry.terraform.io/hashicorp/aws",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "aws_vpc"
+    },
+    {
+      "action": "no-op",
+      "address": "terraform_data.new",
+      "after": {
+        "id": "5a791c3a-98e1-cedd-5f66-6ce882538a7a",
+        "input": "v1",
+        "output": "v1",
+        "triggers_replace": null
+      },
+      "before": {
+        "id": "5a791c3a-98e1-cedd-5f66-6ce882538a7a",
+        "input": "v1",
+        "output": "v1",
+        "triggers_replace": null
+      },
+      "deposed": null,
+      "mode": "managed",
+      "module": null,
+      "name": "new",
+      "provider": "terraform.io/builtin/terraform",
+      "related": [],
+      "tool_data": {
+        "action_reason": null,
+        "arguments_left_out": [],
+        "arguments_that_refer_to_a_resource": [],
+        "importing": null,
+        "previous_address": "terraform_data.old",
+        "provider_source": "terraform.io/builtin/terraform",
+        "replace_paths": null,
+        "tool": "terraform"
+      },
+      "type": "terraform_data"
+    }
+  ],
+  "terraform_checks": [
+    {
+      "address": {
+        "kind": "check",
+        "name": "bucket_named",
+        "to_display": "check.bucket_named"
+      },
+      "status": "unknown"
+    }
+  ],
+  "tool_version": "1.14.0",
+  "unresolved_references": []
+}

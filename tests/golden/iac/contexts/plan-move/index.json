@@ -1,0 +1,53 @@
+{
+  "context_digest": "sha256:6c77f574f4abb5168b022f607f904812b00e38dc11cb48249218734bf1ccda9e",
+  "excluded": [
+    {
+      "id": "terraform_data.rebuilt",
+      "plan_index": 1,
+      "reason": "makes_no_outside_object"
+    },
+    {
+      "id": "terraform_data.service",
+      "plan_index": 3,
+      "reason": "makes_no_outside_object"
+    },
+    {
+      "id": "terraform_data.settings",
+      "plan_index": 4,
+      "reason": "makes_no_outside_object"
+    },
+    {
+      "id": "terraform_data.worker[\"primary\"]",
+      "plan_index": 5,
+      "reason": "makes_no_outside_object"
+    },
+    {
+      "id": "terraform_data.worker[\"secondary\"]",
+      "plan_index": 6,
+      "reason": "makes_no_outside_object"
+    }
+  ],
+  "removed": [
+    "terraform_data.kept_outside",
+    "terraform_data.retired"
+  ],
+  "resources": [
+    {
+      "action": "forget",
+      "category": null,
+      "id": "terraform_data.kept_outside",
+      "module": null,
+      "provider": "terraform",
+      "type": "terraform_data"
+    },
+    {
+      "action": "delete",
+      "category": null,
+      "id": "terraform_data.retired",
+      "module": null,
+      "provider": "terraform",
+      "type": "terraform_data"
+    }
+  ],
+  "subjects": []
+}

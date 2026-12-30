@@ -1,0 +1,54 @@
+{
+  "context_digest": "sha256:82eebac945ab900df355c47b42b4c815eacc0f8cb0ebc2c2caf28e70e4940cfa",
+  "excluded": [
+    {
+      "id": "terraform_data.new",
+      "plan_index": 4,
+      "reason": "makes_no_outside_object"
+    }
+  ],
+  "removed": [],
+  "resources": [
+    {
+      "action": "create",
+      "category": "security_group",
+      "id": "aws_security_group.sg",
+      "module": null,
+      "provider": "aws",
+      "type": "aws_security_group"
+    },
+    {
+      "action": "create",
+      "category": "security_group",
+      "id": "aws_security_group.sg2",
+      "module": null,
+      "provider": "aws",
+      "type": "aws_security_group"
+    },
+    {
+      "action": "create",
+      "category": "security_group_rule",
+      "id": "aws_security_group_rule.r",
+      "module": null,
+      "provider": "aws",
+      "type": "aws_security_group_rule"
+    },
+    {
+      "action": "create",
+      "category": {
+        "__unknown": true,
+        "reason": "resource_type_not_reviewed"
+      },
+      "id": "aws_vpc.v",
+      "module": null,
+      "provider": "aws",
+      "type": "aws_vpc"
+    }
+  ],
+  "subjects": [
+    "aws_security_group.sg",
+    "aws_security_group.sg2",
+    "aws_security_group_rule.r",
+    "aws_vpc.v"
+  ]
+}

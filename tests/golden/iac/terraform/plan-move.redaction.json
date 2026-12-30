@@ -1,0 +1,79 @@
+{
+  "exempted": [],
+  "input": {
+    "digest": "sha256:6c77f574f4abb5168b022f607f904812b00e38dc11cb48249218734bf1ccda9e",
+    "kind": "observation"
+  },
+  "policy": {
+    "digest": "sha256:8504e56c2c603044d4beaa2ff96867fc2895579bb396f98dd31901cd17a1f20f",
+    "id": "iltero.redaction",
+    "version": "1"
+  },
+  "redacted": [
+    {
+      "path": [
+        "resources",
+        4,
+        "after",
+        "input",
+        "token"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": "unchanged"
+    },
+    {
+      "path": [
+        "resources",
+        4,
+        "before",
+        "input",
+        "token"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "resources",
+        4,
+        "before",
+        "output",
+        "token"
+      ],
+      "reason": "sensitive_value_reuse",
+      "value_change": null
+    }
+  ],
+  "unknown": [
+    [
+      "resources",
+      1,
+      "after",
+      "id"
+    ],
+    [
+      "resources",
+      1,
+      "after",
+      "output"
+    ],
+    [
+      "resources",
+      4,
+      "after",
+      "output"
+    ],
+    [
+      "resources",
+      5,
+      "after",
+      "output"
+    ],
+    [
+      "resources",
+      6,
+      "after",
+      "output"
+    ]
+  ]
+}

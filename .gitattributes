@@ -1,0 +1,5 @@
+# Line endings are normalised to LF everywhere so that scripts run under Git
+# Bash on Windows and captured tool output keeps the digest it was recorded
+# with on every operating system.
+* text=auto eol=lf
+tests/fixtures/** -text

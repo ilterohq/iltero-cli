@@ -1,0 +1,1077 @@
+{
+  "exempted": [],
+  "input": {
+    "digest": "sha256:0246edd40ac7d7e4e1700ad96fa0ce1dc64b2b9eacf0ea1db3510d035330e748",
+    "kind": "artifact"
+  },
+  "policy": {
+    "digest": "sha256:8504e56c2c603044d4beaa2ff96867fc2895579bb396f98dd31901cd17a1f20f",
+    "id": "iltero.redaction",
+    "version": "1"
+  },
+  "redacted": [
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "access_key"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "region"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "secret_key"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "skip_credentials_validation"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "skip_metadata_api_check"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "skip_region_validation"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws",
+        "expressions",
+        "skip_requesting_account_id"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "access_key"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "region"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "secret_key"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "skip_credentials_validation"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "skip_metadata_api_check"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "skip_region_validation"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "aws.west",
+        "expressions",
+        "skip_requesting_account_id"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "access_key"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "region"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "secret_key"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "skip_credentials_validation"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "skip_metadata_api_check"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "skip_region_validation"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "provider_config",
+        "module.p:aws",
+        "expressions",
+        "skip_requesting_account_id"
+      ],
+      "reason": "provider_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "module_calls",
+        "m",
+        "count_expression",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "module_calls",
+        "m",
+        "module",
+        "module_calls",
+        "n",
+        "count_expression",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "module_calls",
+        "m",
+        "module",
+        "module_calls",
+        "n",
+        "module",
+        "resources",
+        0,
+        "expressions",
+        "input",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "allocated_storage",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "engine",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "identifier",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "instance_class",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "password_wo",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "password_wo_version",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "skip_final_snapshot",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        0,
+        "expressions",
+        "username",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "allocated_storage",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "engine",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "identifier",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "instance_class",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "password_wo_version",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "skip_final_snapshot",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        1,
+        "expressions",
+        "username",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        2,
+        "expressions",
+        "name",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        3,
+        "expressions",
+        "name",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        3,
+        "expressions",
+        "tags",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        4,
+        "expressions",
+        "bucket",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        4,
+        "expressions",
+        "tags",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        4,
+        "provisioners",
+        0,
+        "expressions"
+      ],
+      "reason": "provisioner_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        4,
+        "provisioners",
+        1,
+        "expressions"
+      ],
+      "reason": "provisioner_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        6,
+        "expressions",
+        "name",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        7,
+        "expressions",
+        "name",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        8,
+        "expressions",
+        "from_port",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        8,
+        "expressions",
+        "protocol",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        8,
+        "expressions",
+        "to_port",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        8,
+        "expressions",
+        "type",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        9,
+        "count_expression",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        9,
+        "expressions",
+        "name",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        9,
+        "expressions",
+        "type",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        9,
+        "expressions",
+        "value",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        10,
+        "expressions",
+        "cidr_block",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        11,
+        "expressions",
+        "cidr_block",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        12,
+        "expressions",
+        "cidr_block",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        13,
+        "expressions",
+        "service_name",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        14,
+        "expressions",
+        "input",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        14,
+        "expressions",
+        "triggers_replace",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        15,
+        "expressions",
+        "input",
+        "constant_value"
+      ],
+      "reason": "configuration_value",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "resources",
+        16,
+        "expressions",
+        "statement",
+        0,
+        "actions",
+        "constant_value"
+      ],
+      "reason": "unplanned_configuration",
+      "value_change": null
+    },
+    {
+      "path": [
+        "configuration",
+        "root_module",
+        "variables",
+        "wo",
+        "default"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    },
+    {
+      "path": [
+        "variables",
+        "wo",
+        "value"
+      ],
+      "reason": "declared_sensitive",
+      "value_change": null
+    }
+  ],
+  "unknown": [
+    [
+      "output_changes",
+      "vpc",
+      "after"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "arn"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "egress"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "id"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "ingress"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "name_prefix"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "owner_id"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "tags_all"
+    ],
+    [
+      "resource_changes",
+      0,
+      "change",
+      "after",
+      "vpc_id"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "arn"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "egress"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "id"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "ingress"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "name_prefix"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "owner_id"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "tags_all"
+    ],
+    [
+      "resource_changes",
+      1,
+      "change",
+      "after",
+      "vpc_id"
+    ],
+    [
+      "resource_changes",
+      2,
+      "change",
+      "after",
+      "id"
+    ],
+    [
+      "resource_changes",
+      2,
+      "change",
+      "after",
+      "security_group_id"
+    ],
+    [
+      "resource_changes",
+      2,
+      "change",
+      "after",
+      "security_group_rule_id"
+    ],
+    [
+      "resource_changes",
+      2,
+      "change",
+      "after",
+      "source_security_group_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "arn"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "default_network_acl_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "default_route_table_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "default_security_group_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "dhcp_options_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "enable_dns_hostnames"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "enable_network_address_usage_metrics"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "ipv6_association_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "ipv6_cidr_block"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "ipv6_cidr_block_network_border_group"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "main_route_table_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "owner_id"
+    ],
+    [
+      "resource_changes",
+      3,
+      "change",
+      "after",
+      "tags_all"
+    ]
+  ]
+}

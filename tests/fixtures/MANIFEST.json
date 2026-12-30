@@ -1,0 +1,995 @@
+{
+  "note": "Real tool output, never edited. Each entry names the file, its digest, and how it was produced.",
+  "files": {
+    "iac/scanners/checkov-pinned-plan-providers-opentofu.json": {
+      "sha256": "a811c4d7da46b51dc475000834f7b6b9c5ca6d99960177e6ee9309f607e1e2ba",
+      "tool": "checkov 3.4.3, the pinned release for darwin-aarch64 cp313, run by the CLI's pinned run: `checkov -f plan.json --framework terraform_plan -o json --skip-download`",
+      "source": "`terraform/plan-providers-opentofu.json` scanned as a plan, in the folder /private/tmp/iltero-capture/work",
+      "captured": "2026-11-20"
+    },
+    "iac/scanners/checkov-pinned-plan-providers.json": {
+      "sha256": "6c843c697ea453911a0252b238bc5feb89955802ae3908b66f825537d9f6727b",
+      "tool": "checkov 3.4.3, the pinned release for darwin-aarch64 cp313, run by the CLI's pinned run: `checkov -f plan.json --framework terraform_plan -o json --skip-download`",
+      "source": "`terraform/plan-providers.json` scanned as a plan, in the folder /private/tmp/iltero-capture/work",
+      "captured": "2026-11-20"
+    },
+    "iac/scanners/checkov-pinned-terraform-plan.json": {
+      "sha256": "46ee38989e730efcb813548e4092442b65551f5aec6a2e78f2e6e980e1a64502",
+      "tool": "checkov 3.4.3, the pinned release for darwin-aarch64 cp313, run by the CLI's pinned run: `checkov -f plan.json --framework terraform_plan -o json --skip-download`",
+      "source": "`terraform/plan-create.json` scanned as a plan, in the folder /private/tmp/iltero-capture/work",
+      "captured": "2026-11-20"
+    },
+    "iac/scanners/checkov-terraform-plan.json": {
+      "sha256": "94c7ae8d9edcdf186c9ffb7c6bf9543f4297ec2059b7951408d9ecbc6ac62f33",
+      "tool": "checkov 3.3.8: `checkov -f plan.json --framework terraform_plan -o json --compact`",
+      "source": "the same configuration's `terraform show -json` output scanned as a plan; the plan framework, which also sets resource_address",
+      "captured": "2026-09-22"
+    },
+    "iac/scanners/checkov-terraform.json": {
+      "sha256": "d03d342147a70fc01e43abd038bc01731d9017a6035e382ab9d892bdb55cde79",
+      "tool": "checkov 3.3.8: `checkov -d project --framework terraform -o json --compact`",
+      "source": "a copy of iac/terraform/plan-create/ scanned in place; 39 passed and 34 failed checks, each naming the Terraform address it was decided about",
+      "captured": "2026-09-22"
+    },
+    "iac/scanners/trivy-config.json": {
+      "sha256": "4b2b33b65a8de62dbdd7367b550eb41e35b39ceb811f3dfe1a75227f6b3d96d7",
+      "tool": "trivy 0.72.0: `trivy config --format json --include-non-failures project`",
+      "source": "the same configuration; 82 passing and 16 failing checks. A failure names the resource, a pass does not, and the quoted source lines carry terminal highlighting",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/.terraform.lock.hcl": {
+      "sha256": "4b6a35fc9b5a2686d6af7702323cd57168d6a02b81f358b5392a6343ee8ee2e5",
+      "tool": "terraform 1.14.0 `terraform init`",
+      "source": "provider lock; pins the provider builds that produced the logs",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/change.apply.ndjson": {
+      "sha256": "9d7d171cde97de6625b4799909ddebd37e09b1a091effcb7820ea755a9736c74",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform apply -json tfplan`",
+      "source": "the configuration under iac/terraform/apply/change/, applied to the state create/ left",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/change.plan.json": {
+      "sha256": "df243b8d6449680ce6271f4287ea2baa0c03f96d71c8902c0ae6392f8e40312d",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/change/, applied to the state create/ left; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/change.state.json": {
+      "sha256": "7d5fcae446483adfde5b56d6ef3bf41c883055a6405a07644562f072eedadd5d",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/change/, applied to the state create/ left; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/change/main.tf": {
+      "sha256": "04747dd102a17e8c8df8cec693a0c1fb66d78d9f9eefa922673eab9a1ea37f74",
+      "tool": "hand-written Terraform configuration applied to produce change.apply.ndjson",
+      "source": "an update, a replacement, a deletion, a moved block, a removed block that keeps the resource, an import block and a module instance removed",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/change/modules/svc/main.tf": {
+      "sha256": "2d351fff5a687f313ee51ea762314041110b72bb489a062d4dd7d15ece8971e7",
+      "tool": "hand-written Terraform configuration applied to produce change.apply.ndjson",
+      "source": "child module repeated by the root's for_each",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/change/versions.tf": {
+      "sha256": "71935da02b2f56a16316f4049178a55383026f36fb0016fcd7625c87ce1e54d2",
+      "tool": "hand-written Terraform configuration applied to produce change.apply.ndjson",
+      "source": "version pins",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/create-saved.apply.ndjson": {
+      "sha256": "5e15714da5a17a2b4a31f32accf6920eb7ed926f8747204283d6f5853edb53d8",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform apply -json tfplan`",
+      "source": "the apply of create-saved/tfplan; the configuration under iac/terraform/apply/create/, planned, re-planned, then applied in one run from an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/apply/create-saved.plan.json": {
+      "sha256": "6b3d1d7d4910a86577d0899e502501f408c4c0d2c50eb54fb6c16d272d1a1f21",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json tfplan`",
+      "source": "the plan rendered from create-saved/tfplan; the configuration under iac/terraform/apply/create/, planned, re-planned, then applied in one run from an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/apply/create-saved.replan.json": {
+      "sha256": "29333000da00048923ed871557b7065d0a2a9ef1e644b3c423b19e6b6393ee13",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=replan.bin`, `terraform show -json replan.bin`, three minutes after the saved plan and two before the apply",
+      "source": "the re-plan of the same configuration and state, made after the saved plan and before the apply; the configuration under iac/terraform/apply/create/, planned, re-planned, then applied in one run from an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/apply/create-saved.state.json": {
+      "sha256": "dcf2ef3bd97354de4a43367fd23ff909e83f8c79fa91befa5551cae661256afc",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json` after the apply",
+      "source": "the state the apply left; the configuration under iac/terraform/apply/create/, planned, re-planned, then applied in one run from an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/apply/create-saved/tfplan": {
+      "sha256": "910fe4a7e08a35714d9fd17e59c79cce037b910aab02db96e58f84b9c63b8b03",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=tfplan`",
+      "source": "the saved plan file that create-saved.plan.json renders and create-saved.apply.ndjson applies; the configuration under iac/terraform/apply/create/, planned, re-planned, then applied in one run from an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/apply/create.apply.ndjson": {
+      "sha256": "bef3905d492e5b362aeb6b6e5efc8bbfb10632d2f2ea4706ab052668e9ea3cb2",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform apply -json tfplan`",
+      "source": "the configuration under iac/terraform/apply/create/, applied to an empty state",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/create.plan.json": {
+      "sha256": "0de3c06fe6815a73576afa560a60456abeed234c53c468ffc94fab1e726672bc",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/create/, applied to an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/create.replan.json": {
+      "sha256": "a9a721441e66c6a6a5a4234c05867d6cb5cc9b11af7a692aad88fcc9db31f504",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "a re-plan of the configuration under iac/terraform/apply/create/ against an empty state, made later than create.plan.json: the same resources with the same actions",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/apply/create.state.json": {
+      "sha256": "e58e870cd88b697bca87e6b99baab91924fd155b70748840b1a0df2a1c8f7fd2",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/create/, applied to an empty state; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/create/main.tf": {
+      "sha256": "c5bb997024b63b9cdc39980fef11b5608f29058b972c728ec428c99a7e54c53b",
+      "tool": "hand-written Terraform configuration applied to produce create.apply.ndjson",
+      "source": "modules with for_each holding resources with count, a data source read during the apply, a sensitive output; local-only providers",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/create/modules/svc/main.tf": {
+      "sha256": "2d351fff5a687f313ee51ea762314041110b72bb489a062d4dd7d15ece8971e7",
+      "tool": "hand-written Terraform configuration applied to produce create.apply.ndjson",
+      "source": "child module repeated by the root's for_each",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/create/versions.tf": {
+      "sha256": "71935da02b2f56a16316f4049178a55383026f36fb0016fcd7625c87ce1e54d2",
+      "tool": "hand-written Terraform configuration applied to produce create.apply.ndjson",
+      "source": "version pins",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/deposed-cleared.apply.ndjson": {
+      "sha256": "1f59949384801e82e25947f3a00b2791dfb75afc6da1f431a3e55a434c140a20",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform apply -json tfplan`",
+      "source": "the configuration under iac/terraform/apply/deposed/, generation 3 over deposed-left's state: the tainted object is replaced and the deposed object deleted",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed-cleared.plan.json": {
+      "sha256": "342dbcff89e6132b04752b2fb2ecee6b10e9c7f91383f579fe639148894778a2",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/deposed/, generation 3 over deposed-left's state: the tainted object is replaced and the deposed object deleted",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed-cleared.state.json": {
+      "sha256": "0315bb4bbdf262d7b879abe582d9bac3e287f94526cfdb54317fc307a4cda633",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/deposed/, generation 3 over deposed-left's state: the tainted object is replaced and the deposed object deleted",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed-left.apply.ndjson": {
+      "sha256": "ceac477f43f3e78ca2ba099c2a80bee55c0b272b99564130a23cb8b988cdaabf",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform apply -json tfplan`",
+      "source": "the configuration under iac/terraform/apply/deposed/, generation 2 over generation 1: the new object's create-time step fails, so Terraform keeps the old object as a deposed object and marks the new one tainted",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed-left.plan.json": {
+      "sha256": "032a5c56e36bc3aaafa765771341612794c2e7b503de12d25a5dad527411f1a3",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/deposed/, generation 2 over generation 1: the new object's create-time step fails, so Terraform keeps the old object as a deposed object and marks the new one tainted",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed-left.state.json": {
+      "sha256": "bc896992fb181de56a4ed34177edfedaceefab31cc002b2de851671532c46bc5",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/deposed/, generation 2 over generation 1: the new object's create-time step fails, so Terraform keeps the old object as a deposed object and marks the new one tainted",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed-lone.apply.ndjson": {
+      "sha256": "6453b6592b10728b16962d5055b16a586feac3d9eafeae64ebc6adcb0c1edfcf",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform apply -json tfplan`",
+      "source": "the configuration under iac/terraform/apply/deposed/: generation 1, then generation 2 (the new object's create-time step fails, leaving a tainted object and a deposed one), then `terraform untaint`, then generation 2 again: the current object is unchanged and only the deposed object is deleted",
+      "captured": "2026-09-29"
+    },
+    "iac/terraform/apply/deposed-lone.plan.json": {
+      "sha256": "2ca88033be38cf81fbdb1210d3f6f05bf81510c5746be189add8cd721c401a31",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/deposed/: generation 1, then generation 2 (the new object's create-time step fails, leaving a tainted object and a deposed one), then `terraform untaint`, then generation 2 again: the current object is unchanged and only the deposed object is deleted",
+      "captured": "2026-09-29"
+    },
+    "iac/terraform/apply/deposed-lone.state.json": {
+      "sha256": "9b0b459eafc44849483684f0207e0ddca47bf061f4f830c1bb0a14e1fb4922f2",
+      "tool": "terraform 1.14.0 (built-in terraform_data only): `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/deposed/: generation 1, then generation 2 (the new object's create-time step fails, leaving a tainted object and a deposed one), then `terraform untaint`, then generation 2 again: the current object is unchanged and only the deposed object is deleted",
+      "captured": "2026-09-29"
+    },
+    "iac/terraform/apply/deposed/main.tf": {
+      "sha256": "4a77ba6ac51d2e36dc17ffce6479c38d5a6369c2691c547e77d7801ae164b220",
+      "tool": "hand-written Terraform configuration applied to produce deposed-left and deposed-cleared",
+      "source": "a replacement created before the old object is deleted, whose create-time step fails for generation 2",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/deposed/versions.tf": {
+      "sha256": "818d4d391a91dc7d4ab2ed0b13d5eebe5f5d6ca32c9ccfbb01a8bacb1e9135ed",
+      "tool": "hand-written Terraform configuration applied to produce deposed-left and deposed-cleared",
+      "source": "version pins",
+      "captured": "2026-09-23"
+    },
+    "iac/terraform/apply/errored.apply.ndjson": {
+      "sha256": "739f0aa45cd3c09fb1344d21bfaf36adaf5f9312854e60eff7af6178b728648c",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform apply -json tfplan`",
+      "source": "the configuration under iac/terraform/apply/errored/, applied to the state change/ left; one resource fails",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/errored.plan.json": {
+      "sha256": "05b19a583304d2520124860ab6105ccadfa8fd4e467652fb2b66c7304d860be2",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/errored/, applied to the state change/ left; one resource fails; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/errored.state.json": {
+      "sha256": "6f2a7456d3c1af9815f76b05f1b106e19b98c6ce690345c34c712528d966c3d1",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/errored/, applied to the state change/ left; one resource fails; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/errored/main.tf": {
+      "sha256": "ef73c269c156a9fbf1ae1fabd0939b93af1af0e0d1e1de8e0a5455a20606808d",
+      "tool": "hand-written Terraform configuration applied to produce errored.apply.ndjson",
+      "source": "the change/ configuration plus a file written to a path that cannot exist, a resource that depends on it, and one that does not",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/errored/modules/svc/main.tf": {
+      "sha256": "2d351fff5a687f313ee51ea762314041110b72bb489a062d4dd7d15ece8971e7",
+      "tool": "hand-written Terraform configuration applied to produce errored.apply.ndjson",
+      "source": "child module repeated by the root's for_each",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/errored/versions.tf": {
+      "sha256": "71935da02b2f56a16316f4049178a55383026f36fb0016fcd7625c87ce1e54d2",
+      "tool": "hand-written Terraform configuration applied to produce errored.apply.ndjson",
+      "source": "version pins",
+      "captured": "2026-09-22"
+    },
+    "iac/terraform/apply/interrupted.apply.ndjson": {
+      "sha256": "3d81847417933c563d35ebbd2435aeb108a176515ba07382fe94c3003a258c1e",
+      "tool": "Terraform 1.14.0 on darwin_arm64 (macOS on Apple silicon), the built-in terraform_data resource: `terraform apply -json -input=false p.tfplan`",
+      "source": "the configuration under iac/terraform/apply/interrupted/, applied to an empty state; stdout was redirected to a file; SIGINT was sent to the apply's process group 4 seconds after it started, while terraform_data.slow ran its local-exec provisioner",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/interrupted.plan.json": {
+      "sha256": "72bd644140f3b721dac6fe2763ed808599f93a90466b30a9266e490a69a81a99",
+      "tool": "Terraform 1.14.0 on darwin_arm64 (macOS on Apple silicon), the built-in terraform_data resource: `terraform plan -input=false -out=p.tfplan`, `terraform show -json p.tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/interrupted/, applied to an empty state; stdout was redirected to a file",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/interrupted.state.json": {
+      "sha256": "162f241e8eb3d170c37c1f441285ea83795161411d96ad51f0a4408058dfd0ec",
+      "tool": "Terraform 1.14.0 on darwin_arm64 (macOS on Apple silicon), the built-in terraform_data resource: `terraform show -json` after the apply stopped",
+      "source": "the state the stopped apply left: the configuration under iac/terraform/apply/interrupted/, applied to an empty state; stdout was redirected to a file; SIGINT was sent to the apply's process group 4 seconds after it started, while terraform_data.slow ran its local-exec provisioner",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/interrupted/main.tf": {
+      "sha256": "51f9e26a1e26ec5bd2cd2b8dec35694e6500bac55182574f83d7fa3fb2f3bb92",
+      "tool": "hand-written Terraform configuration applied to produce interrupted.apply.ndjson",
+      "source": "a resource that applies at once, one whose local-exec provisioner sleeps, and one that depends on the slow one",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/killed.apply.ndjson": {
+      "sha256": "8c7c1c1ee927c08d886214c9956987564297504078105c418c5502bca44012f2",
+      "tool": "Terraform 1.14.0 on darwin_arm64 (macOS on Apple silicon), the built-in terraform_data resource: `terraform apply -json -input=false p.tfplan`",
+      "source": "the configuration under iac/terraform/apply/killed/, applied to an empty state; stdout was redirected to a file; SIGKILL was sent to the terraform process alone 4 seconds after it started, while terraform_data.slow ran its local-exec provisioner, so the log ends mid-apply",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/killed.plan.json": {
+      "sha256": "53e838d14e0a1d2652316e8d812972fe35072773be4f9a6b578216454ba5d95f",
+      "tool": "Terraform 1.14.0 on darwin_arm64 (macOS on Apple silicon), the built-in terraform_data resource: `terraform plan -input=false -out=p.tfplan`, `terraform show -json p.tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/killed/, applied to an empty state; stdout was redirected to a file",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/killed.state.json": {
+      "sha256": "d0c3651268d9255543687dd497474276d61a052e6f63ac2a2c2c6b38320dc141",
+      "tool": "Terraform 1.14.0 on darwin_arm64 (macOS on Apple silicon), the built-in terraform_data resource: `terraform show -json` after the apply stopped",
+      "source": "the state the stopped apply left: the configuration under iac/terraform/apply/killed/, applied to an empty state; stdout was redirected to a file; SIGKILL was sent to the terraform process alone 4 seconds after it started, while terraform_data.slow ran its local-exec provisioner, so the log ends mid-apply",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/killed/main.tf": {
+      "sha256": "51f9e26a1e26ec5bd2cd2b8dec35694e6500bac55182574f83d7fa3fb2f3bb92",
+      "tool": "hand-written Terraform configuration applied to produce killed.apply.ndjson",
+      "source": "a resource that applies at once, one whose local-exec provisioner sleeps, and one that depends on the slow one",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/output-error.apply.ndjson": {
+      "sha256": "fdbfa05700c03c92e6436d1b1cecb287c46fc506e86b3c41cc86abfca87994a9",
+      "tool": "terraform 1.14.0 with the built-in terraform_data resource: `terraform plan -out=p.tfplan`, then `terraform apply -json -input=false p.tfplan`",
+      "source": "the configuration under iac/terraform/apply/output-error/, applied to an empty state; the resource was created and the output then failed to evaluate; captured on macOS, stdout redirected to a file",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/output-error/main.tf": {
+      "sha256": "ed34f26f0a32da44e893fbe2cbdba8d5341d916ba4e3054dda0f01a667c4bd92",
+      "tool": "hand-written Terraform configuration applied to produce output-error.apply.ndjson",
+      "source": "a resource and an output whose value cannot be converted to a number",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/read-back-saved.apply.ndjson": {
+      "sha256": "af6f9db2398ded72a9d7e0c17578e5f529c8decacaeb579026f986981e856302",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform apply -input=false -json tfplan`",
+      "source": "the apply of read-back-saved/tfplan; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/read-back-saved.plan.json": {
+      "sha256": "9b362e7491404f070c0e08535f93c57ee67f60b3b084ab38317e8c56d6c76ed2",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json tfplan`",
+      "source": "the plan rendered from the saved plan file; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/read-back-saved.refresh-1.json": {
+      "sha256": "1405b52684f9d7e6b7c6290b3a4c366e7eed73fc8d1a95c1eafdfa5a25535e7a",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -refresh-only -input=false -out=r1`, `terraform show -json r1`",
+      "source": "the first refresh-only reading after the apply, nothing changed since; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/read-back-saved.refresh-2.json": {
+      "sha256": "cb7a5220285c65822bb1cfc736f31c84c01cb43fa6f815b86ced90bd12b58c4d",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -refresh-only -input=false -out=r2`, `terraform show -json r2`",
+      "source": "the second refresh-only reading, 71 seconds after the first, nothing changed since; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/read-back-saved.replan.json": {
+      "sha256": "9c72bba7655ea396aab66697c9d9378bf6bcce335d9d0beefb127dd4d6f5b2aa",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -input=false -out=replan`, `terraform show -json replan`",
+      "source": "the re-plan made 2 minutes 50 seconds after the plan; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/read-back-saved.state.json": {
+      "sha256": "04cc1b83387868396f14c741180947f1087b54a98c93375b194e6d60e7b38481",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json` after the apply",
+      "source": "the state the apply left; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/read-back-saved/tfplan": {
+      "sha256": "2f63b006a21015b5ae4305cc73d8880def4364b2bb9139ae3ab34451b1287294",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -input=false -out=tfplan`",
+      "source": "the saved plan file; the configuration under iac/terraform/apply/create/, planned, re-planned, applied and read back twice in one run from an empty state on 2026-12-15; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-12-15"
+    },
+    "iac/terraform/apply/warning.apply.ndjson": {
+      "sha256": "0f2e1ef7a2e6df11170c5a9e2f33c831666fb14e406b6922c67260b6dd4c0ff5",
+      "tool": "terraform 1.14.0 with the built-in terraform_data resource: `terraform plan -out=p.tfplan`, then `terraform apply -json -input=false p.tfplan`",
+      "source": "the configuration under iac/terraform/apply/warning/, applied to an empty state; the apply ran to its end and reported a failed check block as a warning; captured on macOS, stdout redirected to a file",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/apply/warning/main.tf": {
+      "sha256": "86e379bf124712651fadaa394b6f69a8d323a0e7790b27bce80f09d20327b3ed",
+      "tool": "hand-written Terraform configuration applied to produce warning.apply.ndjson",
+      "source": "a resource and a check block whose assertion always fails",
+      "captured": "2026-11-12"
+    },
+    "iac/terraform/backend/http/.terraform/terraform.tfstate": {
+      "sha256": "34871a19f5dfe89380309ef32a4f920724110f5e1eae678948aa7b80aea549f9",
+      "tool": "terraform 1.14.0: `terraform init -input=false`",
+      "source": "the backend file `terraform init` writes for the configuration under iac/terraform/backend/http/: a remote backend, whose config lists the backend's credential settings, all empty",
+      "captured": "2026-10-12"
+    },
+    "iac/terraform/backend/http/main.tf": {
+      "sha256": "00b3fc86e37a6d72d636b2536cd6d77135dd546028f0692a6bdccfa829f1b6ef",
+      "tool": "hand-written Terraform configuration initialised to produce the backend file beside it",
+      "source": "a configuration with an http backend at a loopback address, served during the capture by a throwaway local server",
+      "captured": "2026-10-12"
+    },
+    "iac/terraform/backend/local/.terraform/terraform.tfstate": {
+      "sha256": "bcf6c511464d91fc0d6c37b9c3bb1169578ee7805bee1932df45af32bd65f193",
+      "tool": "terraform 1.14.0: `terraform init -input=false`",
+      "source": "the backend file `terraform init` writes for the configuration under iac/terraform/backend/local/: the local backend",
+      "captured": "2026-10-12"
+    },
+    "iac/terraform/backend/local/main.tf": {
+      "sha256": "d7cabe282d896cd690d550c5b312227b27b76462ffd691e05c67013b29417823",
+      "tool": "hand-written Terraform configuration initialised to produce the backend file beside it",
+      "source": "a configuration with an empty local backend block",
+      "captured": "2026-10-12"
+    },
+    "iac/terraform/backend/none/main.tf": {
+      "sha256": "67a3214b71e0742c72fc242a50069bac4591925245f72712ec0366663ac048ca",
+      "tool": "hand-written Terraform configuration initialised",
+      "source": "a configuration with no backend block: `terraform init` writes no backend file, and the state stays in a local file",
+      "captured": "2026-10-12"
+    },
+    "iac/terraform/checks/main.tf": {
+      "sha256": "62f4b2ad6707922753b799a40e79163b92a4ed1c8a3354b51a8f1079e98096d7",
+      "tool": "written by hand",
+      "source": "the configuration the state.json and refresh.json beside it were captured from",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/checks/refresh.json": {
+      "sha256": "24c76e30f8ddba2708d79241c651d39a2207960ef5e1e1cc38793efde1f65302",
+      "tool": "terraform 1.14.0, no provider: `terraform plan -refresh-only -out=refresh.bin`, `terraform show -json refresh.bin`",
+      "source": "a refresh-only reading over the state of `main.tf` beside it: one built-in terraform_data resource with a lifecycle postcondition, and one check block",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/checks/state.json": {
+      "sha256": "f2d9d0c45a2b4894f9872982ad595829025f5ac77ad718c33144cf3f47bc2a55",
+      "tool": "terraform 1.14.0, no provider: `terraform init`, `terraform apply -auto-approve`, `terraform show -json`",
+      "source": "the state after applying `main.tf` beside it: one built-in terraform_data resource with a lifecycle postcondition, and one check block; it holds the check results (checks)",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/plan-create.json": {
+      "sha256": "62372246774ac5e1c1622ab1d2ba32dc509fc378eefbe369a61f4a3b4148f6f4",
+      "tool": "terraform 1.14.0 with hashicorp/aws 5.100.0: `terraform init`, `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-create/, planned against no account (credential checks skipped); every value is a stand-in",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-create/.terraform.lock.hcl": {
+      "sha256": "5f753c99e33ab4c4a9de6b2096b69c61561dbe80945c43b1c5c6f2f039ffbdf1",
+      "tool": "terraform 1.14.0 `terraform init`",
+      "source": "provider lock written by `terraform init`; pins the provider build that produced the plan",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-create/main.tf": {
+      "sha256": "26ca0faaca8b1723912a4d1d250600ab686413890a077e0ee1a3291dc22e8985",
+      "tool": "hand-written Terraform configuration that produced plan-create.json",
+      "source": "root module: resources with count, for_each and a module call with for_each",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-create/modules/notify/dlq/main.tf": {
+      "sha256": "bd12729f0f523160117841cd0666fc6894a23903a6587a962217000b485e8d23",
+      "tool": "hand-written Terraform configuration that produced plan-create.json",
+      "source": "nested child module",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-create/modules/notify/main.tf": {
+      "sha256": "3614c00089b9b157e481a74c9d1b5a693648014b36aafe274e8eb4c0b29b410b",
+      "tool": "hand-written Terraform configuration that produced plan-create.json",
+      "source": "child module: a sensitive input used in a tag, and a nested module call",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-move.json": {
+      "sha256": "16333ec41c79a4d295d05c4b995fddda660b3f7ad86a71318a016d292b5ed907",
+      "tool": "terraform 1.14.0, built-in terraform_data resource only: `terraform init`, `terraform apply` of before/main.tf, then with main.tf `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-move/, planned against the local state that before/main.tf produced; every value is a stand-in",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-move/before/main.tf": {
+      "sha256": "0dd27df400cdffbcadb219e48c7acf264397a9aebd4123cb5220db3e0169e359",
+      "tool": "hand-written Terraform configuration that was applied to produce terraform.tfstate",
+      "source": "the state before the change",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-move/main.tf": {
+      "sha256": "2e5f2b446da8e2d210bd44c622d8113cf7c33f5a1502ba0367876f7238bf6b57",
+      "tool": "hand-written Terraform configuration that produced plan-move.json",
+      "source": "moved blocks (rename, count to for_each), a removed block, a deleted, an updated and a replaced resource",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-move/terraform.tfstate": {
+      "sha256": "14b7f5aa9149f3f783a2787c689a4a1c7e5966d0d7ef775e7167875491c6cbc9",
+      "tool": "terraform 1.14.0 `terraform apply` of before/main.tf",
+      "source": "the local state the plan was made against",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-providers-opentofu.json": {
+      "sha256": "4666ec0318d59127c00e18984c97423b4597b28b231725c369e5062823f90061",
+      "tool": "opentofu 1.13.9 with the same providers from registry.opentofu.org: `init`, `plan -refresh=false -out=plan.bin`, `show -json plan.bin`, with fake AWS keys in the environment and a local stand-in answering the AWS identity check",
+      "source": "the configuration under iac/terraform/providers/; every value is a stand-in",
+      "captured": "2026-11-20"
+    },
+    "iac/terraform/plan-providers.json": {
+      "sha256": "146b963489f9036484f83e2b4515f999580f5b9d4c682288ec484ada633e0b07",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.73.0, hashicorp/awscc 1.110.0, hashicorp/random 3.9.1, hashicorp/null 3.3.2: `init`, `plan -refresh=false -out=plan.bin`, `show -json plan.bin`, with fake AWS keys in the environment and a local stand-in answering the AWS identity check",
+      "source": "the configuration under iac/terraform/providers/; every value is a stand-in",
+      "captured": "2026-11-20"
+    },
+    "iac/terraform/plan-rds-skip-comment.json": {
+      "sha256": "6e0c8154ecf5aedcdf41af1e82860df130b005fdfd1b4e4e2b3fafa62e83c783",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform init`, `terraform plan -out=plan.bin`, `terraform show -json plan.bin`",
+      "source": "the configuration under iac/terraform/plan-rds-skip-comment/, planned against no account (credential checks skipped); one database whose Checkov check CKV_AWS_16 the configuration skips; the plan Checkov scanned for the contract's rds_skipped_checkov.json",
+      "captured": "2026-11-14"
+    },
+    "iac/terraform/plan-rds-skip-comment/main.tf": {
+      "sha256": "1b1de3052984fdb2648f551e013444b5053cb576ba562ba2db83916e47909e38",
+      "tool": "hand-written Terraform configuration that produced plan-rds-skip-comment.json",
+      "source": "root module: one database, with a Checkov skip comment for CKV_AWS_16",
+      "captured": "2026-11-14"
+    },
+    "iac/terraform/plan-rds-skip-comment/provider.tf": {
+      "sha256": "a288e47b487e9c15e3638fad1e837e2bac3a701281177459269aeae6e7bd9635",
+      "tool": "hand-written Terraform configuration that produced plan-rds-skip-comment.json",
+      "source": "the AWS provider, with stand-in credentials and every account check skipped",
+      "captured": "2026-11-14"
+    },
+    "iac/terraform/plan-rds-storage-encrypted-unknown.json": {
+      "sha256": "cab67cfce3bccc99429135e29e53964d99c6fc8401d8c74ce91363ecca1129f9",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform init`, `terraform plan -refresh=false -out=plan.bin`, `terraform show -json plan.bin`",
+      "source": "the configuration under iac/terraform/plan-rds-storage-encrypted-unknown/, planned against no account (credential checks skipped); one database whose storage encryption is known only once the key it uses is created, and whose backups are kept 3 days",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/plan-rds-storage-encrypted-unknown/main.tf": {
+      "sha256": "c5cbbe41a7005dc13ef159ccabbd33b2086569b9b2989fb897d2305f1c8c1a0b",
+      "tool": "hand-written Terraform configuration that produced plan-rds-storage-encrypted-unknown.json",
+      "source": "root module: a KMS key and one database whose storage_encrypted depends on that key",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/plan-rds-storage-encrypted-unknown/provider.tf": {
+      "sha256": "a288e47b487e9c15e3638fad1e837e2bac3a701281177459269aeae6e7bd9635",
+      "tool": "hand-written Terraform configuration that produced plan-rds-storage-encrypted-unknown.json",
+      "source": "the AWS provider, with stand-in credentials and every account check skipped",
+      "captured": "2026-11-25"
+    },
+    "iac/terraform/plan-shapes-targeted.json": {
+      "sha256": "c95bd6ecf436306b4202ddfd8f946d7f6006a427f79c9177c8d36e22f3cf4c4e",
+      "tool": "terraform 1.14.0 with hashicorp/aws 5.100.0 (provider from the local plugin cache): `terraform init -plugin-dir`, `terraform plan -target=aws_security_group_rule.r -target=terraform_data.new -target=terraform_data.old -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the same configuration and state planned with -target, so the plan is not complete",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes.json": {
+      "sha256": "f36e6aefedd3c7ab3a134c51860e0e7075468f85f0a89a4a9790c3f5f8bddfac",
+      "tool": "terraform 1.14.0 with hashicorp/aws 5.100.0 (provider from the local plugin cache): `terraform init -plugin-dir`, `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-shapes/, planned against the state that before/main.tf produced, credential checks skipped; every value is a stand-in",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/.terraform.lock.hcl": {
+      "sha256": "bf96662aec79ab5d1b0762981ce3ed0f4da21516855ad9c100ce691b4e7fb70d",
+      "tool": "terraform 1.14.0 `terraform init`",
+      "source": "provider lock; pins the provider build that produced the plans",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/before/main.tf": {
+      "sha256": "932acb23d4199ee1061861a9ded1552b27dde898250b33a9d7c8255294d7d6a3",
+      "tool": "hand-written Terraform configuration that was applied to produce terraform.tfstate",
+      "source": "the state before the change",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/main.tf": {
+      "sha256": "c8b9348fb10720692893c92e457225516f66bbeba039431b7607029079c3728f",
+      "tool": "hand-written Terraform configuration that produced plan-shapes.json",
+      "source": "a rename, a removed block, create_before_destroy, a module with count holding a nested module with count, a module with its own provider and an output the root uses, write-only attributes, a resource with count = 0, both sides of one rule, a local, a data source, a nested block, a dynamic block, depends_on, provisioners, a check block",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/modules/m/main.tf": {
+      "sha256": "4517972d68e8f17a82abd32b798e620ac87c76328223d4d0ab0f590ea7729dd9",
+      "tool": "hand-written Terraform configuration that produced plan-shapes.json",
+      "source": "child module repeated with count, holding a nested module repeated with count",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/modules/m/n/main.tf": {
+      "sha256": "72d7b569a3e10da13c7970bea7646219a03fe8c5883b11324dfce7dbc92aa7c7",
+      "tool": "hand-written Terraform configuration that produced plan-shapes.json",
+      "source": "nested child module",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/modules/p/main.tf": {
+      "sha256": "789b4629c4ce1f33d41117d69abba4ce891cd42b3325fafe56c05859faa838f9",
+      "tool": "hand-written Terraform configuration that produced plan-shapes.json",
+      "source": "child module with its own provider block and an output",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/terraform.tfstate": {
+      "sha256": "dc6dc530c78cac577cf845c1719f45b3d22e631da4a18f394cb6fe73cce63560",
+      "tool": "terraform 1.14.0 `terraform apply` of before/main.tf",
+      "source": "the local state the plans were made against",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-shapes/versions.tf": {
+      "sha256": "7a925c44076adc690d2ad35c73c27f4c696745748e414e52494e79594259c50e",
+      "tool": "hand-written Terraform configuration that produced plan-shapes.json",
+      "source": "version pins and two provider blocks (one aliased)",
+      "captured": "2026-09-21"
+    },
+    "iac/terraform/plan-update-sensitive.json": {
+      "sha256": "fd34622a1f1ffcfbbf6765d0f54b1749b20cd47d81edd1d48549ecbde854eb6f",
+      "tool": "terraform 1.14.0, built-in terraform_data resource only: `terraform init`, `terraform apply` of before/main.tf, then with main.tf `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-update-sensitive/, planned against the local state that before/main.tf produced: one resource updated in place, whose two sensitive values are hidden before and after, one rotated and one kept; every value is a stand-in",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/plan-update-sensitive/before/main.tf": {
+      "sha256": "aa3e1ea16edd34a7efdd9dcd2c4162da06af6acfd126e7983ddf201c5b1c9029",
+      "tool": "terraform 1.14.0, built-in terraform_data resource only: `terraform init`, `terraform apply` of before/main.tf, then with main.tf `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-update-sensitive/, planned against the local state that before/main.tf produced: one resource updated in place, whose two sensitive values are hidden before and after, one rotated and one kept; every value is a stand-in",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/plan-update-sensitive/main.tf": {
+      "sha256": "99704edc480fa7f7ee4f110f96abda43e8bb12663a8ddf465827b7324b902ebb",
+      "tool": "terraform 1.14.0, built-in terraform_data resource only: `terraform init`, `terraform apply` of before/main.tf, then with main.tf `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-update-sensitive/, planned against the local state that before/main.tf produced: one resource updated in place, whose two sensitive values are hidden before and after, one rotated and one kept; every value is a stand-in",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/plan-update-sensitive/terraform.tfstate": {
+      "sha256": "7f29d0a21b2d313165938504bbd11758186864e2333cf8d27e8dfb0bbb196e4f",
+      "tool": "terraform 1.14.0, built-in terraform_data resource only: `terraform init`, `terraform apply` of before/main.tf, then with main.tf `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the configuration under iac/terraform/plan-update-sensitive/, planned against the local state that before/main.tf produced: one resource updated in place, whose two sensitive values are hidden before and after, one rotated and one kept; every value is a stand-in",
+      "captured": "2026-11-24"
+    },
+    "iac/terraform/providers/main.tf": {
+      "sha256": "86a808183d24321d0601a9167e6d002450a29f69b941546c8137da3000eddef0",
+      "tool": "hand-written Terraform configuration planned to produce plan-providers.json and plan-providers-opentofu.json",
+      "source": "aws and awscc buckets, a random_password, a random_id, a null_resource with and one without a provisioner, and a removed block with a destroy-time provisioner; plans only, never applied",
+      "captured": "2026-11-20"
+    },
+    "iac/terraform/refresh-tags/apply.ndjson": {
+      "sha256": "5795d260e29704f8c89c19e34f4970c65341cedbb724ec7ab453ae1294db2898",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform apply -json tfplan`",
+      "source": "the apply of plan.json: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/main.tf": {
+      "sha256": "be23a05b9ee0cb5c81f0fff14bb175134a5a6cc9426de40755acb97164e2e0fe",
+      "tool": "written by hand",
+      "source": "the configuration the files beside it were captured from: one unattached policy that only denies",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/plan.json": {
+      "sha256": "ae67fb5e06ed56b409bbb334373e59bb599677538ae5e4decfdabc1ba5306772",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/state.json": {
+      "sha256": "0bc81e60af17ade8304b2f513d5ca4c395ba32cceb3ad03f2e10438ca4ad23c5",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform show -json`",
+      "source": "the state the apply left: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/tagged-by-hand.refresh-1.json": {
+      "sha256": "7f0775b5157c935f7d524eaf6dbbaefa9bdf056a78db1da9d7b02143e63fd89d",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform plan -refresh-only -out=r3`, `terraform show -json r3`",
+      "source": "a refresh-only reading after a tag was added outside Terraform: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/tagged-by-hand.refresh-2.json": {
+      "sha256": "0e5055ee15206d63ffc59c368e912dcd3d7b8ec97e06407e9d9262c1309cc69c",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform plan -refresh-only -out=r4`, `terraform show -json r4`",
+      "source": "the second refresh-only reading after the tag was added, 79 seconds after the first: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/untagged.refresh-1.json": {
+      "sha256": "6be3e77d4bff6557df06f1c5caab90fd758e995f29b6af7363067ea4a110aa70",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform plan -refresh-only -out=r1`, `terraform show -json r1`",
+      "source": "the first refresh-only reading after the apply, nothing changed since: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh-tags/untagged.refresh-2.json": {
+      "sha256": "861058916b53a85727dc62b31debaf5f7c733bd870707b657b5fd94cf28a65e0",
+      "tool": "terraform 1.14.0 with hashicorp/aws 6.69.1: `terraform plan -refresh-only -out=r2`, `terraform show -json r2`",
+      "source": "the second refresh-only reading, 74 seconds after the first, nothing changed since: one aws_iam_policy without tags, from the configuration in main.tf beside it; from an account of the project's own, whose number, the policy's id and the partition in each resource name are replaced by stand-ins; captured on 2026-12-28 and nothing else edited",
+      "captured": "2026-12-28"
+    },
+    "iac/terraform/refresh/drifted.refresh-1.json": {
+      "sha256": "e8c3b0e6abbf6e3a0308754b8fc3ccd4cbb0ffa33f8333c21e0b30de5d9fb8d6",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -refresh-only -out=r3`, `terraform show -json r3`",
+      "source": "a refresh-only reading after manifest.txt was edited by hand, so local_file.manifest no longer matches: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-10-28"
+    },
+    "iac/terraform/refresh/drifted.refresh-2.json": {
+      "sha256": "bdc015cf71b408b45daf16eb0de12f59ad7b09078c7d79c575eff281d6bdc3c0",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -refresh-only -out=r4`, `terraform show -json r4`",
+      "source": "the second refresh-only reading after the edit, 62 seconds after the first: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-10-28"
+    },
+    "iac/terraform/refresh/verified.apply.ndjson": {
+      "sha256": "3cce2dc850afd5849cf0737ac0f9d155fb13d4f84795a4bc88174fb03dc4097b",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform apply -json tfplan`",
+      "source": "the apply of verified.plan.json: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory",
+      "captured": "2026-10-28"
+    },
+    "iac/terraform/refresh/verified.plan.json": {
+      "sha256": "7e581a532228696a194bacc7004741a65b5006475cb271eff6a056260488c47a",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -out=tfplan`, `terraform show -json tfplan`",
+      "source": "the plan that was applied: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-10-28"
+    },
+    "iac/terraform/refresh/verified.refresh-1.json": {
+      "sha256": "e8e58cdc606f0ec3dbc7bd21d881cadb53b30fc0d5065c5682bc92c27b8cf523",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -refresh-only -out=r1`, `terraform show -json r1`",
+      "source": "the first refresh-only reading after the apply, nothing changed since: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-10-28"
+    },
+    "iac/terraform/refresh/verified.refresh-2.json": {
+      "sha256": "d98b9f9af846447646c8fe94b710373dafc4b092ac96dd81e3cc20b28faac7f6",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform plan -refresh-only -out=r2`, `terraform show -json r2`",
+      "source": "the second refresh-only reading, 62 seconds after the first, nothing changed since: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-10-28"
+    },
+    "iac/terraform/refresh/verified.state.json": {
+      "sha256": "01bcde5f4e2f6b9f5a19bd60a9fba28d2b394110d1179e2096984d2cbc640101",
+      "tool": "terraform 1.14.0 with hashicorp/random 3.7.2 and hashicorp/local 2.5.3: `terraform show -json` after the apply",
+      "source": "the state the apply left: the configuration under iac/terraform/apply/create/, applied to an empty state in a fresh directory; the random_password result and its hashes are throwaway values generated for the capture",
+      "captured": "2026-10-28"
+    },
+    "image/build/attestation-image-git-context-attested.sigstore.json": {
+      "sha256": "f3b78ff1f409f38b1e63984c609d50577fe0ae9e9e7c1832887513f7a6684d65",
+      "tool": "cosign v3.1.4 with the network denied, a throwaway key from `cosign generate-key-pair` and a signing config with no services (`cosign signing-config create`), so nothing was uploaded to a transparency log: `cosign attest-blob --key cosign.key --predicate predicate.json --type slsaprovenance02 --new-bundle-format --bundle BUNDLE --signing-config signing-config.json image-index-git-context-attested.json`",
+      "source": "A Sigstore bundle (v0.3). Its in-toto statement's subject is image-index-git-context-attested.json, so its digest is the image digest. The predicate is the provenance Buildx wrote in buildx-metadata-git-context-attested.json, with two differences. The list of secret ids (invocation.parameters.secrets) was removed before signing. Cosign left out the empty builder id.",
+      "captured": "2026-11-25"
+    },
+    "image/build/attestation-image-git-context-secret-ids.sigstore.json": {
+      "sha256": "4405263ea390da06edc60bc4662056c560ab6aba1f04d4bf14b340e63c10a61f",
+      "tool": "cosign v3.1.4 with the network denied, a throwaway key from `cosign generate-key-pair` and a signing config with no services (`cosign signing-config create`), so nothing was uploaded to a transparency log: `cosign attest-blob --key cosign.key --predicate predicate.json --type slsaprovenance02 --new-bundle-format --bundle BUNDLE --signing-config signing-config.json image-index-git-context-attested.json`",
+      "source": "a Sigstore bundle (v0.3) whose in-toto statement's subject is image-index-git-context-attested.json, so its digest is the image digest; the predicate is the provenance Buildx wrote in buildx-metadata-git-context-attested.json, with its list of secret ids (invocation.parameters.secrets); cosign left out the empty builder id",
+      "captured": "2026-11-25"
+    },
+    "image/build/attestation-image.sigstore.json": {
+      "sha256": "06f84548fc882c577579f4ad05006a46d169e191149bcece7545f84a2db56d8c",
+      "tool": "cosign v3.1.4 with a throwaway key from `cosign generate-key-pair` and a signing config with no services (`cosign signing-config create`), so nothing was uploaded to a transparency log: `cosign attest-blob --key cosign.key --predicate predicate.json --type slsaprovenance02 --new-bundle-format --bundle BUNDLE --signing-config signing-config.json image-index.json`",
+      "source": "a Sigstore bundle (v0.3) whose in-toto statement's subject is image-index.json, so its digest is the image digest; the predicate is the linux/amd64 provenance Buildx wrote in buildx-metadata-index.json",
+      "captured": "2026-11-02"
+    },
+    "image/build/attestation.sigstore.json": {
+      "sha256": "0a3bdd7182bf880f5ed3c6226ea520323f6e25347450d3cc474a74a44318ff3f",
+      "tool": "gh 2.102.0: `gh attestation download gh_2.62.0_linux_386.tar.gz -R cli/cli`",
+      "source": "the Sigstore bundle (media type application/vnd.dev.sigstore.bundle.v0.3+json) GitHub stores for a public release file of the GitHub CLI; one bundle on one line, as gh wrote it; it is about another artifact than the image fixtures",
+      "captured": "2026-11-02"
+    },
+    "image/build/buildx-metadata-git-context-attested.json": {
+      "sha256": "96f93fb5e11020b4054e07e291afb02860e9afeeb28ffd218902ff6801bb870b",
+      "tool": "docker buildx 0.33.0: `docker buildx build --platform linux/amd64 --provenance=mode=max --metadata-file ... --push` of https://github.com/docker-library/hello-world.git#master:amd64",
+      "source": "the metadata file of a build of a public Git repository's folder for one platform, with its provenance attached, pushed to a throwaway local registry (registry:2) at 127.0.0.1:5000; its provenance names the commit it was built from",
+      "captured": "2026-11-25"
+    },
+    "image/build/buildx-metadata-git-context-max.json": {
+      "sha256": "25d0c0638e92cf206a2f7fb873d04c5c2f2ad8a8d299f3abd6d26c43beeea656",
+      "tool": "docker 29.4.3, buildx with BuildKit v0.29.0 (docker-container driver): `docker buildx build --platform linux/amd64 --provenance=mode=max -t 127.0.0.1:5000/acme/hello:max --metadata-file metadata.json --push \"https://github.com/docker-library/hello-world.git#master:amd64\"`",
+      "source": "the metadata file of a build of a public Git repository's folder, pushed to a throwaway local registry (registry:2) at 127.0.0.1:5000; its provenance names the commit it was built from",
+      "captured": "2026-11-02"
+    },
+    "image/build/buildx-metadata-git-context-min.json": {
+      "sha256": "37b1831c8f8839acded3ce3a638dfe7602d5d81ac90915dfc78fa39826d50366",
+      "tool": "docker 29.4.3, buildx with BuildKit v0.29.0 (docker-container driver): `docker buildx build --platform linux/amd64 --provenance=mode=min -t 127.0.0.1:5000/acme/hello:min --metadata-file metadata.json --push \"https://github.com/docker-library/hello-world.git#master:amd64\"`",
+      "source": "the metadata file of a build of a public Git repository's folder, pushed to a throwaway local registry (registry:2) at 127.0.0.1:5000; its provenance names the commit it was built from",
+      "captured": "2026-11-02"
+    },
+    "image/build/buildx-metadata-index.json": {
+      "sha256": "f8ed6ff4fd72d87daef596a8dbe731a9b1e3788cc0da5a34563c8b7df7a78112",
+      "tool": "docker 29.4.3, buildx with BuildKit v0.29.0 (docker-container driver): `docker buildx build --platform linux/amd64,linux/arm64 --provenance=mode=min -t 127.0.0.1:5000/acme/api:1.4.2 -t 127.0.0.1:5000/acme/api:latest --metadata-file metadata.json --push`",
+      "source": "the metadata file of a two-line Dockerfile (`FROM alpine:3.18.0`, one COPY) built for linux/amd64 and linux/arm64 with `--provenance=mode=min`, tagged 127.0.0.1:5000/acme/api:1.4.2 and :latest, pushed to a throwaway local registry (registry:2) at 127.0.0.1:5000; its image is an index",
+      "captured": "2026-11-02"
+    },
+    "image/build/buildx-metadata-single.json": {
+      "sha256": "7271cf42a27e85766dcd1cfa32e469a4ae26918e9bacc55b8f1c3e5630517841",
+      "tool": "docker 29.4.3, buildx with BuildKit v0.29.0 (docker-container driver): `docker buildx build --platform linux/amd64 --provenance=false -t 127.0.0.1:5000/acme/worker:2.0.0 --metadata-file metadata.json --push`",
+      "source": "the metadata file of the same Dockerfile built for linux/amd64 only and pushed as a single manifest; its digest is also the amd64 image of the index above",
+      "captured": "2026-11-02"
+    },
+    "image/build/image-index-git-context-attested.json": {
+      "sha256": "ce6e14d85925a3af1a69a1ad71b2add0e89c28c79aacc70e7d4a966e31e0bd6e",
+      "tool": "docker buildx 0.33.0: `docker buildx imagetools inspect --raw` of the image buildx-metadata-git-context-attested.json names",
+      "source": "the index the registry holds for that build: the linux/amd64 image and the attestation manifest of its provenance",
+      "captured": "2026-11-25"
+    },
+    "image/build/image-index.json": {
+      "sha256": "6478fc1f518b0440598919a02f9f9aa093ea340511f1326095f70b904d030f8d",
+      "tool": "curl with `Accept: application/vnd.oci.image.index.v1+json` against the local registry's `/v2/acme/api/manifests/<digest>`",
+      "source": "the raw index of a two-line Dockerfile (`FROM alpine:3.18.0`, one COPY) built for linux/amd64 and linux/arm64 with `--provenance=mode=min`, tagged 127.0.0.1:5000/acme/api:1.4.2 and :latest, pushed to a throwaway local registry (registry:2) at 127.0.0.1:5000; its sha256 is the image digest; two platform manifests and two attestation manifests",
+      "captured": "2026-11-02"
+    },
+    "image/build/junit-mixed.xml": {
+      "sha256": "9da4f1f3be9bdbbf70c8eef7a5c7c73ad0569f17404aabd7bcfa27e17b6fdec7",
+      "tool": "pytest 8.3.3 on python:3.13-slim: `pytest --junitxml=junit.xml test_service.py`",
+      "source": "five sample tests: one passes, two fail, one is skipped, one errors in its fixture; run in a container with hostname ci-runner",
+      "captured": "2026-11-02"
+    },
+    "image/build/junit-passing.xml": {
+      "sha256": "4db3491b61baf1f30c4719688c6a5043300abb6f717e17e5e038a8345f332d6e",
+      "tool": "pytest 8.3.3 on python:3.13-slim: `pytest --junitxml=junit.xml test_passing.py`",
+      "source": "two sample tests that pass; run in a container with hostname ci-runner",
+      "captured": "2026-11-02"
+    },
+    "image/build/signature-image.sigstore.json": {
+      "sha256": "88cfd9929b5dd9c806505ba32d390f280a1e84b357e6c618f40ae8524a8e4408",
+      "tool": "cosign v3.1.4 with a throwaway key from `cosign generate-key-pair` and a signing config with no services (`cosign signing-config create`), so nothing was uploaded to a transparency log: `cosign sign-blob --key cosign.key --new-bundle-format --bundle BUNDLE --signing-config signing-config.json image-index.json`",
+      "source": "a Sigstore bundle (v0.3) that signs the digest of image-index.json, the image digest, with no statement",
+      "captured": "2026-11-02"
+    },
+    "image/build/wolfi-base-scans/amd64/grype.json": {
+      "sha256": "139739eda4c6a7f4a4f509fd4ef71077815d6bf301eddc893313fea0f0d6e3f2",
+      "tool": "grype 0.122.1 (pinned, `iltero scanners install`), run as in the command reference section \"Vulnerability scans in a local run\", with $GRYPE_DATABASE_FOLDER a neutral folder holding the database built 2026-12-02T06:27:14Z and TZ=UTC: `GRYPE_ALERTS_ENABLE_EOL_DISTRO_WARNINGS=true GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false GRYPE_DB_CACHE_DIR=\"$GRYPE_DATABASE_FOLDER\" GRYPE_DB_REQUIRE_UPDATE_CHECK=false GRYPE_DB_VALIDATE_AGE=false GRYPE_DB_VALIDATE_BY_HASH_ON_START=true GRYPE_EXTERNAL_SOURCES_ENABLE=false grype layout --from oci-dir --by-cve -o json -o cyclonedx-json=packages.json -c empty-grype-config.yaml > grype.json`",
+      "source": "the Grype report of the amd64 platform image of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709, from a layout holding that platform image alone, written to standard output",
+      "captured": "2026-12-03"
+    },
+    "image/build/wolfi-base-scans/amd64/packages.json": {
+      "sha256": "b1486d3e0671d1609723c3b67945c8b47224fee8f6ce94526356555d0c8bdc5c",
+      "tool": "grype 0.122.1 (pinned, `iltero scanners install`), run as in the command reference section \"Vulnerability scans in a local run\", with $GRYPE_DATABASE_FOLDER a neutral folder holding the database built 2026-12-02T06:27:14Z and TZ=UTC: `GRYPE_ALERTS_ENABLE_EOL_DISTRO_WARNINGS=true GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false GRYPE_DB_CACHE_DIR=\"$GRYPE_DATABASE_FOLDER\" GRYPE_DB_REQUIRE_UPDATE_CHECK=false GRYPE_DB_VALIDATE_AGE=false GRYPE_DB_VALIDATE_BY_HASH_ON_START=true GRYPE_EXTERNAL_SOURCES_ENABLE=false grype layout --from oci-dir --by-cve -o json -o cyclonedx-json=packages.json -c empty-grype-config.yaml > grype.json` (this file is the second output, `packages.json`)",
+      "source": "the CycloneDX package list Grype wrote beside the amd64 report",
+      "captured": "2026-12-03"
+    },
+    "image/build/wolfi-base-scans/amd64/trivy.json": {
+      "sha256": "852c554ad105c89b4f8a8066995d35c8ad13773a577048a5751896e89e4e709c",
+      "tool": "trivy 0.76.2 (pinned, `iltero scanners install`), run as in the command reference section \"Vulnerability scans in a local run\", with $TRIVY_DATABASE_FOLDER the folder holding the databases: `trivy image --input layout --format json --scanners vuln --list-all-pkgs --show-suppressed --skip-db-update --skip-java-db-update --offline-scan --skip-version-check --disable-telemetry --cache-backend memory --no-progress --cache-dir \"$TRIVY_DATABASE_FOLDER\" --config empty-trivy-config.yaml --ignorefile empty-ignore > trivy.json`",
+      "source": "the Trivy report of the amd64 platform image of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709, from a layout holding that platform image alone",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/arm64/grype.json": {
+      "sha256": "fc97002cdcbe408331dce62eb79e674911a6c7beed7aab585cb9ac8e8353eb7d",
+      "tool": "grype 0.122.1 (pinned, `iltero scanners install`), run as in the command reference section \"Vulnerability scans in a local run\", with $GRYPE_DATABASE_FOLDER a neutral folder holding the database built 2026-12-02T06:27:14Z and TZ=UTC: `GRYPE_ALERTS_ENABLE_EOL_DISTRO_WARNINGS=true GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false GRYPE_DB_CACHE_DIR=\"$GRYPE_DATABASE_FOLDER\" GRYPE_DB_REQUIRE_UPDATE_CHECK=false GRYPE_DB_VALIDATE_AGE=false GRYPE_DB_VALIDATE_BY_HASH_ON_START=true GRYPE_EXTERNAL_SOURCES_ENABLE=false grype layout --from oci-dir --by-cve -o json -o cyclonedx-json=packages.json -c empty-grype-config.yaml > grype.json`",
+      "source": "the Grype report of the arm64 platform image of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709, from a layout holding that platform image alone, written to standard output",
+      "captured": "2026-12-03"
+    },
+    "image/build/wolfi-base-scans/arm64/packages.json": {
+      "sha256": "ee7113d0b471294caa1728b02adb6601c45c713f218f0decfeec5f6a5b06b61a",
+      "tool": "grype 0.122.1 (pinned, `iltero scanners install`), run as in the command reference section \"Vulnerability scans in a local run\", with $GRYPE_DATABASE_FOLDER a neutral folder holding the database built 2026-12-02T06:27:14Z and TZ=UTC: `GRYPE_ALERTS_ENABLE_EOL_DISTRO_WARNINGS=true GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false GRYPE_DB_CACHE_DIR=\"$GRYPE_DATABASE_FOLDER\" GRYPE_DB_REQUIRE_UPDATE_CHECK=false GRYPE_DB_VALIDATE_AGE=false GRYPE_DB_VALIDATE_BY_HASH_ON_START=true GRYPE_EXTERNAL_SOURCES_ENABLE=false grype layout --from oci-dir --by-cve -o json -o cyclonedx-json=packages.json -c empty-grype-config.yaml > grype.json` (this file is the second output, `packages.json`)",
+      "source": "the CycloneDX package list Grype wrote beside the arm64 report",
+      "captured": "2026-12-03"
+    },
+    "image/build/wolfi-base-scans/arm64/trivy.json": {
+      "sha256": "4f368140d71b0b696e046ef8ec81fffdc8cfb84bfb7b17d3523f3ee40c40cacf",
+      "tool": "trivy 0.76.2 (pinned, `iltero scanners install`), run as in the command reference section \"Vulnerability scans in a local run\", with $TRIVY_DATABASE_FOLDER the folder holding the databases: `trivy image --input layout --format json --scanners vuln --list-all-pkgs --show-suppressed --skip-db-update --skip-java-db-update --offline-scan --skip-version-check --disable-telemetry --cache-backend memory --no-progress --cache-dir \"$TRIVY_DATABASE_FOLDER\" --config empty-trivy-config.yaml --ignorefile empty-ignore > trivy.json`",
+      "source": "the Trivy report of the arm64 platform image of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709, from a layout holding that platform image alone",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/blobs/sha256/37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709": {
+      "sha256": "37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/blobs/sha256/7b069e8c173c0d31de8678856ecfdc2fa36765a82982e0b7ce7f7f952511df8c": {
+      "sha256": "7b069e8c173c0d31de8678856ecfdc2fa36765a82982e0b7ce7f7f952511df8c",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "7b069e8c173c0d31de8678856ecfdc2fa36765a82982e0b7ce7f7f952511df8c of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/blobs/sha256/7efbe3d1995013bd704af9a966f825e6a8dd93637c3c73a45f57d4bde8163a61": {
+      "sha256": "7efbe3d1995013bd704af9a966f825e6a8dd93637c3c73a45f57d4bde8163a61",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "7efbe3d1995013bd704af9a966f825e6a8dd93637c3c73a45f57d4bde8163a61 of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/blobs/sha256/ef944aa884b4900ec7b032618c1743fb4f8e5be1b7338865ed2c9aed165e62d5": {
+      "sha256": "ef944aa884b4900ec7b032618c1743fb4f8e5be1b7338865ed2c9aed165e62d5",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "ef944aa884b4900ec7b032618c1743fb4f8e5be1b7338865ed2c9aed165e62d5 of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/blobs/sha256/fe8264b4e6be1d0dfae0c51852b2200c663034b18812268e2a4178a22a3e3b3b": {
+      "sha256": "fe8264b4e6be1d0dfae0c51852b2200c663034b18812268e2a4178a22a3e3b3b",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "fe8264b4e6be1d0dfae0c51852b2200c663034b18812268e2a4178a22a3e3b3b of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/index.json": {
+      "sha256": "a0c75f90faf70d2e2c47adbbe15377592ebdeddf96d9972268d88c0a3b710020",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "index.json of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/layout/oci-layout": {
+      "sha256": "18f0797eab35a4597c1e9624aa4f15fd91f6254e5538c1e0d193b2a95dd4acc6",
+      "tool": "skopeo `copy --all --preserve-digests docker://cgr.dev/chainguard/wolfi-base@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 oci:layout`, keeping only the files a local check reads (the layers are left out)",
+      "source": "oci-layout of the OCI image layout of cgr.dev/chainguard/wolfi-base, index sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/trivy-db/db/metadata.json": {
+      "sha256": "8b6875106a31de97656f1391154abfa6f65d3c38a16a266e13cafc0790f85998",
+      "tool": "trivy 0.76.2 (pinned, `iltero scanners install`): `trivy image --download-db-only`",
+      "source": "db/metadata.json of the Trivy vulnerability database the reports above used",
+      "captured": "2026-12-02"
+    },
+    "image/build/wolfi-base-scans/trivy-db/java-db/metadata.json": {
+      "sha256": "9f75db16839374a407224b9d473fc34a8d96c093596b44195d4e182e33f8ec82",
+      "tool": "trivy 0.76.2 (pinned, `iltero scanners install`): `trivy image --download-java-db-only`",
+      "source": "java-db/metadata.json of the Trivy Java database the reports above used",
+      "captured": "2026-12-02"
+    },
+    "image/deploy/kubernetes/daemon-set-rolled-out/pods.json": {
+      "sha256": "4b4e5c473d37502c512fcfbac6950948a6ae095c50a297360b817d0ee5013ff2",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "DaemonSet payments/agent on the cluster's one node, rolled out; this file is pods",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/daemon-set-rolled-out/workload-after-pods-listing.json": {
+      "sha256": "a4e323e345eb636dbc0715177ac7c686c95b4cb5fea097b6ae09f4edd0954137",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "DaemonSet payments/agent on the cluster's one node, rolled out; this file is workload-after-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/daemon-set-rolled-out/workload-before-pods-listing.json": {
+      "sha256": "a4e323e345eb636dbc0715177ac7c686c95b4cb5fea097b6ae09f4edd0954137",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "DaemonSet payments/agent on the cluster's one node, rolled out; this file is workload-before-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-paused/pod-owners.json": {
+      "sha256": "b641cef61bc9e6b11551ba90721e20239ecdeb62cc6dbb44fbbe4fce1f449225",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment after `kubectl rollout pause` and `kubectl set image` to another digest: the template names the new image, and the pods still run the old one; this file is pod-owners",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-paused/pods.json": {
+      "sha256": "c64f32ee3514ddf1354e482bc14c4112b9d2bed24880a1d61411607a0cd553a9",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment after `kubectl rollout pause` and `kubectl set image` to another digest: the template names the new image, and the pods still run the old one; this file is pods",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-paused/workload-after-pods-listing.json": {
+      "sha256": "159c4930103a35483880796292bbd39efdc17a15e214b8edc4f7549739b18bd4",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment after `kubectl rollout pause` and `kubectl set image` to another digest: the template names the new image, and the pods still run the old one; this file is workload-after-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-paused/workload-before-pods-listing.json": {
+      "sha256": "159c4930103a35483880796292bbd39efdc17a15e214b8edc4f7549739b18bd4",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment after `kubectl rollout pause` and `kubectl set image` to another digest: the template names the new image, and the pods still run the old one; this file is workload-before-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolled-out/pod-owners.json": {
+      "sha256": "4f4c4a9b48a35725600f94595e174d7da7ca1b2a1941820c17ea8062ac2fcd80",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "Deployment payments/api with 2 replicas, rolled out: an app container named by its digest with one environment value, an init container and a sidecar (an init container with restartPolicy Always); applied with kubectl apply, so it keeps the last-applied-configuration annotation; this file is pod-owners",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolled-out/pods.json": {
+      "sha256": "712c18c40c1a04ba4d78f9409673216daa41d686f37dc63fed09522f8e74eb80",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "Deployment payments/api with 2 replicas, rolled out: an app container named by its digest with one environment value, an init container and a sidecar (an init container with restartPolicy Always); applied with kubectl apply, so it keeps the last-applied-configuration annotation; this file is pods",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolled-out/workload-after-pods-listing.json": {
+      "sha256": "0967cbca7679bf50110dac3d42ee035a38f67446aebd24a7833e3eddcdd2bba8",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "Deployment payments/api with 2 replicas, rolled out: an app container named by its digest with one environment value, an init container and a sidecar (an init container with restartPolicy Always); applied with kubectl apply, so it keeps the last-applied-configuration annotation; this file is workload-after-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolled-out/workload-before-pods-listing.json": {
+      "sha256": "0967cbca7679bf50110dac3d42ee035a38f67446aebd24a7833e3eddcdd2bba8",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "Deployment payments/api with 2 replicas, rolled out: an app container named by its digest with one environment value, an init container and a sidecar (an init container with restartPolicy Always); applied with kubectl apply, so it keeps the last-applied-configuration annotation; this file is workload-before-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolling/pod-owners.json": {
+      "sha256": "48a6a59873e02cf83b5ba2acf516e2721ccd3d43e18702939822ee95a0b677e1",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment one second after `kubectl rollout resume`: two pods of the old ReplicaSet run, and one pod of the new one is Pending with no image id yet; this file is pod-owners",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolling/pods.json": {
+      "sha256": "508deac7c8c484058110808571af1d8af01287e44a9cae08d7ff3f5b2859e6e6",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment one second after `kubectl rollout resume`: two pods of the old ReplicaSet run, and one pod of the new one is Pending with no image id yet; this file is pods",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolling/workload-after-pods-listing.json": {
+      "sha256": "f5743c7cd214f577835eeb0bcc0968d7e98165d77d2910301ab08a44228cc9b7",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment one second after `kubectl rollout resume`: two pods of the old ReplicaSet run, and one pod of the new one is Pending with no image id yet; this file is workload-after-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/deployment-rolling/workload-before-pods-listing.json": {
+      "sha256": "f5743c7cd214f577835eeb0bcc0968d7e98165d77d2910301ab08a44228cc9b7",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "the same Deployment one second after `kubectl rollout resume`: two pods of the old ReplicaSet run, and one pod of the new one is Pending with no image id yet; this file is workload-before-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/stateful-set-rolled-out/pods.json": {
+      "sha256": "dcf37e3647628efaf92e1b7798c2772f29d18e99e3b0c125aff8612af69166b9",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "StatefulSet payments/db with 1 replica, rolled out; this file is pods",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/stateful-set-rolled-out/workload-after-pods-listing.json": {
+      "sha256": "712ef7fa6acd05d4eb9d0128e2d9cbd7b2b49bee6312b7d3445ca41853f4f16f",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "StatefulSet payments/db with 1 replica, rolled out; this file is workload-after-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "image/deploy/kubernetes/stateful-set-rolled-out/workload-before-pods-listing.json": {
+      "sha256": "712ef7fa6acd05d4eb9d0128e2d9cbd7b2b49bee6312b7d3445ca41853f4f16f",
+      "tool": "kubectl v1.34 against a throwaway minikube v1.34.0 cluster (containerd 1.7.27); each file read with `kubectl get --raw` from the API path, in this order: the workload, its pods by label selector, a Deployment's ReplicaSets by label selector, then the workload again",
+      "source": "StatefulSet payments/db with 1 replica, rolled out; this file is workload-before-pods-listing",
+      "captured": "2026-11-04"
+    },
+    "rego/acme/bucket_naming.rego": {
+      "sha256": "dccf1e626061245b46cd31e26ef1060631ebd91bc21118d66196917c96a070b2",
+      "tool": "hand-written Rego, the kind a custom policy source holds",
+      "source": "compares a bucket's name to its owner tag — two values the assertion language cannot compare to each other; answers pass, fail and unknown",
+      "captured": "2026-11-14"
+    },
+    "rego/acme/manifest.yaml": {
+      "sha256": "d85260fddbb6cdc904b20ad79d808b2751ce962423a91f1a2e934dfad338d1e5",
+      "tool": "hand-written policy source manifest",
+      "source": "declares one policy: what it claims, which assertion it decides, at which stage, about which resources, and the file it is written in",
+      "captured": "2026-11-14"
+    }
+  }
+}
