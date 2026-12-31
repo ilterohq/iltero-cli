@@ -428,7 +428,9 @@ def test_an_out_folder_with_a_file_is_usage_and_nothing_in_it_is_touched(
     assert [p.name for p in (tmp_path / "out").iterdir()] == ["mine"]
 
 
-@pytest.mark.parametrize(("data", "expected"), [(record_with_a_wrong_verdict(), 9), (b"{}", 5)])
+@pytest.mark.parametrize(
+    ("data", "expected"), [(record_with_a_wrong_verdict(), 9), (b"{}", 5)], ids=["wrong verdict", "empty document"]
+)
 def test_a_refused_record_reads_nothing_and_makes_no_folder(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
