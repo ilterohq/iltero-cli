@@ -27,8 +27,8 @@ env:
   PDM_VERSION: "2.26.2"
   PDM_NO_CACHE: "1"
   PDM_CHECK_UPDATE: "false"
-  # The Python versions the tests run on. Linux runs all of them. macOS and Windows are billed at a higher
-  # rate, so a pull request tests them on the newest version only, and a manual run tests every version.
+  # The Python versions the tests run on. Linux runs all of them. macOS and Windows are slower,
+  # so a pull request tests them on the newest version only, and a manual run tests every version.
   TEST_PYTHON_VERSIONS: "3.11 3.12 3.13"
   NEWEST_PYTHON_VERSION: "3.13"
 

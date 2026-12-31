@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import pytest
@@ -289,8 +289,10 @@ def test_a_record_path_with_a_space_is_quoted_in_the_command() -> None:
 def test_a_record_path_is_quoted_only_when_it_needs_it_and_as_the_platform_s_shell_reads_it(
     monkeypatch: pytest.MonkeyPatch, system: str, path: str, typed: str
 ) -> None:
-    monkeypatch.setattr(result.os, "name", system)
-    assert result.typed(Path(path) if system == "posix" else path) == typed  # type: ignore[arg-type]
+    with monkeypatch.context() as patched:  # undone before pytest itself reads the system's name
+        patched.setattr(result.os, "name", system)
+        shown = result.typed(PurePosixPath(path) if system == "posix" else path)  # type: ignore[arg-type]
+    assert shown == typed
 
 
 @pytest.mark.parametrize(

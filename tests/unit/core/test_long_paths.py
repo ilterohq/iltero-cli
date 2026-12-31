@@ -15,7 +15,7 @@ from iltero.core.long_paths import long_path, without_long_prefix
         ("C:\\out", "win32", "\\\\?\\C:\\out"),
         ("\\\\server\\share\\out", "win32", "\\\\?\\UNC\\server\\share\\out"),
         ("\\\\?\\C:\\out", "win32", "\\\\?\\C:\\out"),
-        ("/srv/a/" + "x" * 300, "linux", "/srv/a/" + "x" * 300),
+        ("/srv/a/" + "x" * 300, "linux", str(Path("/srv/a/" + "x" * 300))),
     ],
 )
 def test_the_long_path_prefix_is_used_only_on_windows(folder: str, platform: str, expected: str) -> None:

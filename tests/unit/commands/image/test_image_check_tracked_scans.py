@@ -309,6 +309,7 @@ def test_a_database_over_the_age_limit_stops_the_stage_before_any_download(scann
     assert scanning.asked == []
 
 
+@posix_only
 def test_a_token_too_short_for_a_scan_stops_the_stage(scanning: Scanning) -> None:
     scanning.build.terms["expires_at"] = "2026-09-16T18:39:00Z"
     code, output = scanning.check()

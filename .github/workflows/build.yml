@@ -13,8 +13,7 @@ on:
     inputs:
       published:
         description: >-
-          Release mode: every distribution must be fit to publish, and the
-          install smoke also runs on the platforms kept for a release.
+          Release mode: every distribution must be fit to publish.
         type: boolean
         required: true
     outputs:
@@ -48,32 +47,7 @@ jobs:
       contents: read
     outputs:
       checksums: ${{ steps.checksums.outputs.checksums }}
-      smoke-targets: ${{ steps.smoke-targets.outputs.matrix }}
-    # Every platform the install smoke tries a distribution on. The Intel macOS runner is the slowest and
-    # among the most expensive, so it runs only for a release (release_only).
-    env:
-      SMOKE_TARGETS: |
-        [
-          {"name": "manylinux x86_64", "os": "ubuntu-24.04", "wheel": "manylinux_2_17_x86_64", "expect_ready": "true"},
-          {"name": "manylinux aarch64", "os": "ubuntu-24.04-arm", "wheel": "manylinux_2_17_aarch64", "expect_ready": "true"},
-          {"name": "musllinux x86_64", "os": "ubuntu-24.04", "image": "python:3.11-alpine@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e", "wheel": "musllinux_1_2_x86_64", "expect_ready": "true"},
-          {"name": "musllinux aarch64", "os": "ubuntu-24.04-arm", "image": "python:3.11-alpine@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e", "wheel": "musllinux_1_2_aarch64", "expect_ready": "true"},
-          {"name": "macOS arm64", "os": "macos-15", "wheel": "macosx_13_0_arm64", "expect_ready": "true"},
-          {"name": "macOS x86_64", "os": "macos-15-intel", "wheel": "macosx_13_0_x86_64", "expect_ready": "true", "release_only": true},
-          {"name": "Windows x86_64", "os": "windows-2025", "wheel": "win_amd64", "expect_ready": "true"},
-          {"name": "pure Python", "os": "ubuntu-24.04", "wheel": "none-any", "expect_ready": "false"}
-        ]
     steps:
-      - id: smoke-targets
-        name: Choose the install smoke platforms
-        working-directory: ${{ github.workspace }}
-        env:
-          PUBLISHED: ${{ inputs.published }}
-        run: |
-          matrix=$(jq -c --argjson release "$PUBLISHED" \
-            '{include: [.[] | select($release or (.release_only != true)) | del(.release_only)]}' <<< "$SMOKE_TARGETS")
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          echo "install smoke: $matrix"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: iltero-cli
@@ -155,7 +129,42 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.build.outputs.smoke-targets) }}
+      matrix:
+        include:
+          - name: manylinux x86_64
+            os: ubuntu-24.04
+            wheel: manylinux_2_17_x86_64
+            expect_ready: "true"
+          - name: manylinux aarch64
+            os: ubuntu-24.04-arm
+            wheel: manylinux_2_17_aarch64
+            expect_ready: "true"
+          - name: musllinux x86_64
+            os: ubuntu-24.04
+            image: python:3.11-alpine@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e
+            wheel: musllinux_1_2_x86_64
+            expect_ready: "true"
+          - name: musllinux aarch64
+            os: ubuntu-24.04-arm
+            image: python:3.11-alpine@sha256:0495f5559318affa673172ec7e35cd0a5213e4aaf4c76d0a66554c0af97b157e
+            wheel: musllinux_1_2_aarch64
+            expect_ready: "true"
+          - name: macOS arm64
+            os: macos-15
+            wheel: macosx_13_0_arm64
+            expect_ready: "true"
+          - name: macOS x86_64
+            os: macos-15-intel
+            wheel: macosx_13_0_x86_64
+            expect_ready: "true"
+          - name: Windows x86_64
+            os: windows-2025
+            wheel: win_amd64
+            expect_ready: "true"
+          - name: pure Python
+            os: ubuntu-24.04
+            wheel: none-any
+            expect_ready: "false"
     # A musl wheel is tried in the pinned Alpine image, started with `docker run`: GitHub's JavaScript
     # actions (checkout, download-artifact) cannot run inside an Alpine container on an Arm runner.
     steps:
