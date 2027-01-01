@@ -20,6 +20,8 @@ from pydantic.json_schema import models_json_schema
 
 from iltero.cloud.bundles import GET_BUNDLE
 from iltero.cloud.cited_scan_file import GET_CITED_SCAN_FILE
+from iltero.cloud.iac.applied_identities import GET_APPLIED_IDENTITIES
+from iltero.cloud.iac.runtime_routes import GET_RUNTIME_RECORD_ANSWER, UPLOAD_RUNTIME_FILE, UPLOAD_RUNTIME_RECORD
 from iltero.cloud.multipart import BODY_MEDIA_TYPE
 from iltero.cloud.record_files import RECORD_PART
 from iltero.cloud.reply import GET_REPLY
@@ -35,11 +37,15 @@ ROUTES: Final[tuple[Route[Any, Any, Any, Any], ...]] = (
     RUN_TOKEN,
     GET_BUNDLE,
     GET_SCANNER_CHECK_MAPPING,
+    GET_APPLIED_IDENTITIES,
     GET_REPLY,
     GET_CITED_SCAN_FILE,
     UPLOAD_EVENTS,
     UPLOAD_RESOURCE_IDENTITIES,
     UPLOAD_RECORD,
+    UPLOAD_RUNTIME_FILE,
+    UPLOAD_RUNTIME_RECORD,
+    GET_RUNTIME_RECORD_ANSWER,
     CLOSE_RUN,
     GET_RUN_STATEMENT,
     GET_SIGNING_KEYS,

@@ -224,13 +224,14 @@ def project_units(config: LoadedConfig | None) -> ProjectUnits:
     return ProjectUnits(tuple(Unit(e.name, tuple(e.depends_on), e.working_directory) for e in entries), digest)
 
 
-def check_unit(config: LoadedConfig | None, unit: str) -> None:
-    """Refuse a unit the project's units file does not list; a project without the file takes any unit."""
+def check_unit(config: LoadedConfig | None, unit: str, *, named_by: str = "--unit") -> None:
+    """Refuse a unit the project's units file does not list; a project without the file takes any unit.
+    ``named_by`` is the option the user named the unit with."""
     if _units_path(config) is None:
         return
     names = [listed.name for listed in project_units(config).units]
     if unit not in names:
         raise UsageError(
             f"{CONFIG_DIR}/{UNITS_FILE} lists this project's units, and {unit!r} is not one of them. "
-            f"Pass --unit with one of: {', '.join(names)}."
+            f"Pass {named_by} with one of: {', '.join(names)}."
         )

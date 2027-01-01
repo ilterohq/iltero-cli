@@ -20,7 +20,7 @@ from iltero_schemas.models.image.build_secrets import (
     check_build_secret_ids,
     is_buildkit_provenance_v0_2,
 )
-from iltero_schemas.models.image.buildx import build_metadata_of
+from iltero_schemas.models.image.buildx import MAX_METADATA_BYTES, build_metadata_of
 from iltero_schemas.models.image.naming import INDEX_MEDIA_TYPES
 from iltero_schemas.redaction.common.paths import PathPattern
 from iltero_schemas.redaction.common.policy import ExemptPaths
@@ -38,6 +38,8 @@ _NAME_SEPARATOR: Final = ","
 _SECRET_IDS: Final = PathPattern('["buildx.build.provenance"].invocation.parameters.secrets', METADATA_SECRET_IDS_KEYS)
 # Where a build's attestation lists them, in its decoded statement of the same provenance.
 _STATEMENT_SECRET_IDS: Final = PathPattern(".".join(STATEMENT_SECRET_IDS_KEYS), STATEMENT_SECRET_IDS_KEYS)
+# The contract's name for where a build record's commit was read from: the provenance in the metadata file.
+_COMMIT_READ_FROM: Final = "buildx_provenance"
 _WHY_THE_ID_LIST_IS_LET_THROUGH: Final = "Buildx lists the id of each secret the build was given"
 
 
@@ -47,6 +49,7 @@ class Buildx:
     name: str = "buildx"
     display_name: str = "Docker Buildx"
     metadata_command: str = "docker buildx build --push --metadata-file METADATA.json ..."
+    max_metadata_bytes: int = MAX_METADATA_BYTES
 
     def read_metadata(self, data: bytes, path: Path) -> PushedImage:
         """The digest, the names and the commit Buildx says it pushed and built from. Refuse a file it did not write."""
@@ -64,6 +67,7 @@ class Buildx:
             names=tuple(name.strip() for name in named.image_names if name.strip()),
             pushed_index=None if not isinstance(media_type, str) else media_type in INDEX_MEDIA_TYPES,
             commit=named.commit,
+            commit_read_from=None if named.commit is None else _COMMIT_READ_FROM,
         )
 
     def secret_id_lists_in_metadata(self, document: Any) -> ExemptPaths:

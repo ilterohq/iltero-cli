@@ -36,21 +36,22 @@ class Prowler:
     def input_kind(self) -> InputKind:
         return "deployed_resources"
 
-    def load(self, path: Path, known: list[str]) -> LoadedReport:
+    def load(self, path: Path, known: list[str], *, named: str | None = None) -> LoadedReport:
         """The report at ``path``, cut to what a stage keeps.
 
         ``known`` is the checks named in the scanner check mapping.
         """
-        data = read_capped(path, MAX_GIVEN_BYTES)
+        what = named or str(path)
+        data = read_capped(path, MAX_GIVEN_BYTES, named=named)
         try:
             given = read_given_prowler_report(data)
             # A report the pipeline gave may not carry the keys the redaction writes to say a value was hidden.
-            check_shape(given, str(path), markers_allowed=False)
+            check_shape(given, what, markers_allowed=False)
             # The kept form drops what some refusals are about, so the whole report is checked before it is kept.
             findings_of(given, known)
             kept = kept_report(TOOL, given, known)
         except ReportError as exc:
-            raise InvalidInputError(f"{path}: {exc}") from exc
+            raise InvalidInputError(f"{what}: {exc}") from exc
         return LoadedReport(TOOL, kept, source_digest=digest(data))
 
     def read(self, kept: object, known: list[str], source: Source) -> ScannerObservations:

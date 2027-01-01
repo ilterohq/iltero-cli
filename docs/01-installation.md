@@ -38,6 +38,18 @@ Macs. It has known vulnerabilities in features the CLI does not use, so a depend
 On any other platform, `pip` installs the pure-Python wheel, which has no evaluator.
 [Supply your own evaluator](#supply-your-own-evaluator) on those platforms.
 
+## Install a release candidate
+
+A release candidate is published for testing before the final version. `pip install iltero-cli` installs the latest
+final version and never a candidate. To install a candidate, name its exact version:
+
+```bash
+pip install iltero-cli==X.Y.ZrcN
+```
+
+The [releases page](https://github.com/ilterohq/iltero-cli/releases) marks each candidate as a pre-release. A
+candidate's tag is `vX.Y.Z-rc.N`. Its version on PyPI and in its file names is `X.Y.ZrcN`.
+
 ## Install from source
 
 Each GitHub release attaches its source archive. Download it from the release page, or with the GitHub CLI:
@@ -112,5 +124,9 @@ signed for the Intel Mac wheel, which installs an older version of `cryptography
 ```bash
 pip install --upgrade iltero-cli
 ```
+
+This command installs the latest final version. If a release candidate is installed, the command keeps it until a newer
+final version is published. To move to a newer release candidate, [name its exact
+version](#install-a-release-candidate).
 
 The pinned evaluator changes only with a new CLI release. The release notes name each change of the pin.

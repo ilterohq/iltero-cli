@@ -26,6 +26,7 @@ from iltero.commands import config as config_command
 from iltero.commands._params import RootOptions
 from iltero.commands.iac import check as iac
 from iltero.commands.iac import evidence, identity, state
+from iltero.commands.iac import runtime as iac_runtime
 from iltero.commands.image import check as image
 from iltero.commands.platform import run as platform_run
 from iltero.core.console import (
@@ -83,6 +84,7 @@ app.add_typer(
     units.app, name="units", help="List the project's units, the parts it deploys separately, in deploy order."
 )
 # The iac, image and evidence groups keep their help with the group itself.
+iac.app.add_typer(iac_runtime.app, name="runtime")
 app.add_typer(iac.app, name="iac")
 app.add_typer(image.app, name="image")
 app.add_typer(evidence.app, name="evidence")

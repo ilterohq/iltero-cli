@@ -8,10 +8,12 @@ from pathlib import Path
 
 import typer
 from iltero_schemas.models.image.scanner_tools import IMAGE_SCANNER_TOOLS
+from iltero_schemas.models.image.served_databases import SCANNER_WORDS
 from iltero_schemas.models.image.vulnerability_scans import MAX_VULNERABILITY_DATABASE_AGE_LIMIT_DAYS
 
 from iltero.assurance.image.build.build_tools import BUILD_TOOLS, DEFAULT_BUILD_TOOL
 from iltero.assurance.image.build.reports import DEFAULT_TEST_REPORT_FORMAT, TEST_REPORT_FORMATS
+from iltero.assurance.image.vulnerability_scanners.registry import DATABASE_METADATA_TOOL, PACKAGE_LIST_TOOL
 from iltero.commands._params import Format, validated
 from iltero.config.schema import validate_environment_name
 from iltero.core.validation import validate_uid, validate_unit_name
@@ -19,6 +21,9 @@ from iltero.core.validation import validate_uid, validate_unit_name
 # The build tool whose metadata file the command reads, and the format of a test report. The help names them.
 BUILD_TOOL = BUILD_TOOLS[DEFAULT_BUILD_TOOL]
 TEST_REPORT_FORMAT = TEST_REPORT_FORMATS[DEFAULT_TEST_REPORT_FORMAT]
+# The scanner that writes a package list, and the one whose database metadata is given, as the help names them.
+_LISTING_SCANNER = SCANNER_WORDS[PACKAGE_LIST_TOOL]
+_METADATA_SCANNER = SCANNER_WORDS[DATABASE_METADATA_TOOL]
 
 STAGE = typer.Option(
     "--stage",
@@ -109,18 +114,20 @@ SCANNER_REPORT = typer.Option(
 )
 SCANNER_PACKAGE_LIST = typer.Option(
     "--scanner-package-list",
-    help="In a local run only, at the plan stage: the CycloneDX package list Grype wrote beside a Grype report. "
-    "Repeatable.",
+    help=f"In a local run only, at the plan stage: the CycloneDX package list {_LISTING_SCANNER} wrote beside a "
+    f"{_LISTING_SCANNER} report. Repeatable.",
     readable=False,
 )
 VULNERABILITY_DATABASE_METADATA = typer.Option(
     "--vulnerability-database-metadata",
-    help="In a local run only, at the plan stage: the metadata.json of the Trivy vulnerability database the scan used.",
+    help=f"In a local run only, at the plan stage: the metadata.json of the {_METADATA_SCANNER} vulnerability database "
+    "the scan used.",
     readable=False,
 )
 JAVA_DATABASE_METADATA = typer.Option(
     "--java-database-metadata",
-    help="In a local run only, at the plan stage: the metadata.json of the Trivy Java database the scan used.",
+    help=f"In a local run only, at the plan stage: the metadata.json of the {_METADATA_SCANNER} Java database the scan "
+    "used.",
     readable=False,
 )
 VULNERABILITY_DATABASE_AGE_LIMIT_DAYS = typer.Option(

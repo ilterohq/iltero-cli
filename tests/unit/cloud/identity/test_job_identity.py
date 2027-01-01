@@ -11,7 +11,7 @@ from iltero.cloud.identity import job_identity as source_module
 from iltero.cloud.identity.github import GITHUB_ACTIONS
 from iltero.cloud.identity.job_identity import job_identity, runs_audience
 from iltero.cloud.identity.protocol import IdTokenSource
-from iltero.cloud.identity.registry import ID_TOKEN_SOURCES
+from iltero.cloud.identity.registry import ID_TOKEN_SOURCES, PERMISSION_ADVICE
 from iltero.core.ci import CI_PROVIDERS
 from iltero.core.exceptions import UsageError
 from tests.unit.cloud.conftest import JOB_ID, identity_token_with
@@ -23,6 +23,10 @@ _GITHUB_JOB = {"GITHUB_ACTIONS": "true"}
 def test_every_source_satisfies_the_interface_and_names_a_ci_system() -> None:
     assert all(isinstance(source, IdTokenSource) for source in ID_TOKEN_SOURCES.values())
     assert all(name == source.name for name, source in ID_TOKEN_SOURCES.items())
+    assert all(
+        source.permission_advice and source.permission_advice in PERMISSION_ADVICE
+        for source in ID_TOKEN_SOURCES.values()
+    )
     assert set(ID_TOKEN_SOURCES) <= set(CI_PROVIDERS)
 
 

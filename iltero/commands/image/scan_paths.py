@@ -47,5 +47,5 @@ def scan_file_paths(
     if java_database_metadata is not None:
         database_metadata[JAVA_DATABASE] = java_database_metadata
     return ScanFilePaths(
-        reports=reports, package_lists=tuple(scanner_package_list), trivy_database_metadata=database_metadata
+        reports=reports, package_lists=tuple(scanner_package_list), database_metadata=database_metadata
     )

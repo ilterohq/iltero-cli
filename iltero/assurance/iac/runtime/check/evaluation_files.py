@@ -1,6 +1,6 @@
 """The files that hold the evaluations of a runtime check, written beside its record.
 
-A runtime check on a developer's machine can name a very large number of evaluations. The record does not list them
+A runtime check can name a very large number of evaluations. The record does not list them
 as events. It keeps them in numbered files, a row for each check and the first evaluations that did not pass. This
 module cuts the evaluations into files with the contract's own writer, writes each file in the stage's folder, and
 returns the record's register line for each.
@@ -39,18 +39,27 @@ EVALUATIONS_FOLDER = "evaluations"
 # The most bytes all the files a record cites may hold together: what ``record verify`` reads, less room for the record
 # itself, and what the contract allows a runtime record.
 MAX_KEPT_BYTES = min(MAX_GIVEN_BYTES, MAX_CITED_FILES_BYTES)
+# What the user does when a record would be too large, in a run whose assertions the project chose.
+CHECK_FEWER = "Check fewer assertions."
 # What is said when the cited files together would pass that limit.
 _TOO_LARGE = (
     "The files the record would cite hold more than {limit} bytes, and a record may cite at most {limit} bytes. "
-    "Check fewer assertions."
+    "{next_step}"
 )
 
 
 def facts_of(
-    *, run_id: str, unit: str, reading_digest: str, executor: Executor, observed_at: str, source_commit: str
+    *,
+    run_id: str,
+    unit: str,
+    reading_digest: str,
+    executor: Executor,
+    observed_at: str,
+    source_commit: str,
+    identities_digests: list[str],
 ) -> RecordFacts:
-    """What the record says once, and every evaluation must agree with. A local run resolves no resource, so it is
-    given no applied identities document."""
+    """What the record says once, and every evaluation must agree with. ``identities_digests`` are the digests of the
+    applied identities documents the run was served. A local run is served none."""
     return RecordFacts(
         run=run_id,
         unit=unit,
@@ -58,7 +67,7 @@ def facts_of(
         executor=executor,
         observed_at=observed_at,
         source_commit=source_commit,
-        identities_digests=[],
+        identities_digests=sorted(identities_digests),
     )
 
 
@@ -131,7 +140,7 @@ class MeasuredFiles:
         return sum(self.sizes)
 
 
-def measure_evaluation_files(writer: EvaluationFileWriter) -> MeasuredFiles:
+def measure_evaluation_files(writer: EvaluationFileWriter, next_step: str = CHECK_FEWER) -> MeasuredFiles:
     """Go through every file the writer gives, keeping only each one's size and digest.
 
     The pass stops, and the check is refused, as soon as the files alone pass the most a record may cite. When it
@@ -145,17 +154,17 @@ def measure_evaluation_files(writer: EvaluationFileWriter) -> MeasuredFiles:
         for data in writer.files():
             total += len(data)
             if total > MAX_KEPT_BYTES:
-                raise InvalidInputError(_TOO_LARGE.format(limit=MAX_KEPT_BYTES))
+                raise InvalidInputError(_TOO_LARGE.format(limit=MAX_KEPT_BYTES, next_step=next_step))
             sizes.append(len(data))
             digests.append(hashlib.sha256(data).hexdigest())
     return MeasuredFiles(sizes, digests)
 
 
-def refuse_files_too_large(others: list[EvidenceEntry], measured: MeasuredFiles) -> None:
+def refuse_files_too_large(others: list[EvidenceEntry], measured: MeasuredFiles, next_step: str = CHECK_FEWER) -> None:
     """Refuse a record whose cited files would hold more than ``record verify`` reads, before any evaluation file is
     written. ``others`` are the register lines of the other files, counted each time they appear."""
     if sum(entry.size_bytes for entry in others) + measured.total_bytes > MAX_KEPT_BYTES:
-        raise InvalidInputError(_TOO_LARGE.format(limit=MAX_KEPT_BYTES))
+        raise InvalidInputError(_TOO_LARGE.format(limit=MAX_KEPT_BYTES, next_step=next_step))
 
 
 def _same_as_measured(measured: MeasuredFiles, number: int, data: bytes) -> None:

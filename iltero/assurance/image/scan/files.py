@@ -99,7 +99,7 @@ def _check_options(options: ScanOptions) -> None:
     scans = options.scans
     check_file_names({"--image-index": options.image_index})
     given = [options.image_index, *(path for _, path in scans.reports), *scans.package_lists]
-    given.extend(scans.trivy_database_metadata.values())
+    given.extend(scans.database_metadata.values())
     if (
         sum(path.stat().st_size for path in given if path is not None and path.is_file())
         > record_package.MAX_GIVEN_BYTES
@@ -113,7 +113,7 @@ def _check_options(options: ScanOptions) -> None:
 def _check_distinct(index: GivenFile, scans: GivenScanFiles) -> None:
     """Refuse a scan file that has the content of the index. Each file is given once."""
     every = [report.file for report in scans.reports] + list(scans.package_lists)
-    for given in every + list(scans.trivy_database_metadata.values()):
+    for given in every + list(scans.database_metadata.values()):
         if given.digest == index.digest:
             raise UsageError(f"{given.path} and {index.path} have the same content. Give each file once.")
 

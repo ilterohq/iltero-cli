@@ -27,6 +27,11 @@ class IdTokenSource(Protocol):
         """The CI system's name, the same as its ``CiProvider``'s."""
         ...
 
+    @property
+    def permission_advice(self) -> str:
+        """A sentence that says how a job on this CI system gets the permission to ask for an identity token."""
+        ...
+
     def available(self, environ: Mapping[str, str]) -> bool:
         """Whether this job may ask for an identity token. A job without the permission to ask may not."""
         ...

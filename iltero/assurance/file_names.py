@@ -21,13 +21,16 @@ _FILE_NAME = TypeAdapter(FileName)
 _VALUE_ERROR = "Value error, "
 
 
-def recorded_file_name(path: Path, label: str) -> str:
-    """The name the record gives the file at ``path``. ``label`` says which file it is, for the message."""
+def recorded_file_name(path: Path, label: str, *, named: str | None = None) -> str:
+    """The name the record gives the file at ``path``. ``label`` says which file it is, for the message. ``named``
+    is what the message calls the file in place of the label and its path."""
     try:
         return _FILE_NAME.validate_python(path.name)
     except ValidationError as exc:
         problem = exc.errors(include_url=False, include_input=False)[0]["msg"].removeprefix(_VALUE_ERROR)
-        raise UsageError(f"{label} {path}: A record cannot name this file ({problem}). Rename the file.") from None
+        raise UsageError(
+            f"{named or f'{label} {path}'}: A record cannot name this file ({problem}). Rename the file."
+        ) from None
 
 
 def check_file_names(files: Mapping[str, Path | None]) -> None:

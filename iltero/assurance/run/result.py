@@ -30,11 +30,14 @@ from iltero.assurance.car.report.display import verdict_sentence, verdict_word
 from iltero.assurance.car.report.words import CHECK_ENDED, STAGE_NAMES
 from iltero.assurance.run.enforcement import ADVISORY, blocking_checks
 from iltero.assurance.run.explain import inferred_sentence, plural, sentence
+from iltero.core.exit_codes import ExitCode
 
 # The worded outcome of a step, as the summary keeps it. It joins the stage's verdict to what the process did with it.
 CHECKS_MET: Final = "checks_met"
 CHECKS_MET_WITH_GAPS: Final = "checks_met_with_gaps"
 NOTHING_REQUIRED: Final = "nothing_required"
+# A unit that passed without running a check, because it has no resource that a check selects.
+NOTHING_TO_CHECK: Final = "nothing_to_check"
 PROBLEM_AFTER_RECORDING: Final = "problem_after_recording"
 CHECKS_NOT_MET: Final = "checks_not_met"
 CHECKS_NOT_MET_NOT_ENFORCED: Final = "checks_not_met_not_enforced"
@@ -49,6 +52,7 @@ OUTCOMES: Final = frozenset(
         CHECKS_MET,
         CHECKS_MET_WITH_GAPS,
         NOTHING_REQUIRED,
+        NOTHING_TO_CHECK,
         PROBLEM_AFTER_RECORDING,
         CHECKS_NOT_MET,
         CHECKS_NOT_MET_NOT_ENFORCED,
@@ -66,6 +70,7 @@ CONSEQUENCES: Final = {
     CHECKS_MET: "The step passes.",
     CHECKS_MET_WITH_GAPS: "The step passes, but the evidence has gaps.",
     NOTHING_REQUIRED: "No assertion was required at this stage, so the step fails.",
+    NOTHING_TO_CHECK: "The unit has no resource that a check selects.",
     PROBLEM_AFTER_RECORDING: (
         "The step fails because of a problem the CLI found after it recorded the stage. "
         "The error message says what it is."
@@ -131,6 +136,9 @@ ONLY_A_RUN_A_SERVER_OPENED_DECIDES: Final = (
     "at this stage."
 )
 NOT_SUPPLIED_BY_THE_SERVER: Final = "not_supplied_by_the_server"
+# Said of a unit whose run does not exit 0, in place of what its own outcome means for the step. The run's reasons
+# follow it.
+RUN_FAILS: Final = "The step fails, because the checks of the whole run did not pass."
 # The mark before the outcome, by the verdict, and the one a terminal without symbols shows.
 MARKS: Final = {"met": ("✓", "OK"), "not_met": ("✗", "FAIL"), "undecided": ("?", "?"), "incomplete": ("!", "!")}
 # The evidence reasons that mean a required check was not run.
@@ -141,7 +149,8 @@ ADVISORY_BLOCKED: Final = (
     "Advisory mode does not waive the checks the stage lists in checks_enforced_in_advisory_mode, so they fail the "
     "step: {checks}."
 )
-REPORT_COMMAND: Final = "For the full results, run: iltero record report {record}"
+RECORD_REPORT_COMMAND: Final = "iltero record report {record}"
+REPORT_COMMAND: Final = f"For the full results, run: {RECORD_REPORT_COMMAND}"
 INDENT: Final = 2
 
 
@@ -190,7 +199,12 @@ def result_lines(summary: dict[str, Any], record: Path, *, symbols: bool) -> lis
     verdict = summary["verdict"]
     outcome = summary["outcome"]
     lines = [ResultLine(f"{STAGE_NAMES[Stage(summary['stage'])]} stage of unit {summary['unit']}", "bold")]
-    lines.append(_outcome_line(verdict, outcome, symbols))
+    # Only a stage that is one part of a run's single step gives the run's exit code. Elsewhere the unit's own decides.
+    run_code = summary.get("run_exit_code", ExitCode.OK)
+    run_fails = None
+    if run_code != ExitCode.OK:
+        run_fails = " ".join([RUN_FAILS, *summary.get("run_reasons", [])])
+    lines.append(_outcome_line(verdict, outcome, symbols, run_fails))
     if summary["waived"] is not None:
         lines.append(ResultLine(summary["waived"], indent=INDENT))
     lines.append(ResultLine(_counts(summary), indent=INDENT))
@@ -232,21 +246,26 @@ def result_lines(summary: dict[str, Any], record: Path, *, symbols: bool) -> lis
     return lines
 
 
-def _outcome_line(verdict: dict[str, Any], outcome: str, symbols: bool) -> ResultLine:
-    consequence = CONSEQUENCES[outcome]
-    # A met stage that checked nothing, or whose step a problem fails, is not marked as a pass.
-    flagged = outcome in {NOTHING_REQUIRED, PROBLEM_AFTER_RECORDING}
+def _outcome_line(verdict: dict[str, Any], outcome: str, symbols: bool, run_fails: str | None) -> ResultLine:
+    """The verdict and what it means for the step. ``run_fails`` says why the run fails, when it does."""
+    consequence = run_fails or CONSEQUENCES[outcome]
+    # A met stage that checked nothing, or whose step fails all the same, is not marked as a pass.
+    flagged = outcome in {NOTHING_REQUIRED, NOTHING_TO_CHECK, PROBLEM_AFTER_RECORDING} or (
+        run_fails is not None and verdict["value"] == "met"
+    )
     mark = MARKS["incomplete" if flagged else verdict["value"]][0 if symbols else 1]
     meaning = (
         sentence(NOTHING_CHECKED)
-        if outcome == NOTHING_REQUIRED
+        if outcome in {NOTHING_REQUIRED, NOTHING_TO_CHECK}
         else verdict_sentence(verdict["value"], verdict["reason"])
     )
     text = f"{mark} {sentence(verdict_word(verdict['value']))} {meaning} {consequence}"
-    # Green only for a step that passes with every check met on whole evidence.
+    if run_fails is not None:
+        return ResultLine(text, "bold red")
+    # Green only for a step that passes with every check met on whole evidence. A unit with nothing to check passes.
     if outcome == CHECKS_MET:
         return ResultLine(text, "bold green")
-    return ResultLine(text, "bold" if outcome == CHECKS_MET_WITH_GAPS else "bold red")
+    return ResultLine(text, "bold" if outcome in {CHECKS_MET_WITH_GAPS, NOTHING_TO_CHECK} else "bold red")
 
 
 def _gap_line(gap: dict[str, Any], summary: dict[str, Any]) -> str:
@@ -296,13 +315,14 @@ def _next(
     exceptions_apply: bool,
     blocked: list[str],
 ) -> list[ResultLine]:
-    """What to do next. A step that passes with every check met on whole evidence needs nothing.
+    """What to do next. A step that passes with every check met on whole evidence needs nothing,
+    and neither does a unit with nothing to check.
 
     ``missed`` is whether a required check was not run. A failed check does not hide it. It fails the step on its own,
     even in an advisory run, so its advice follows the failure's. ``blocked`` names the checks that kept an advisory
     run from waiving the stage.
     """
-    if outcome == CHECKS_MET:
+    if outcome in {CHECKS_MET, NOTHING_TO_CHECK}:
         return []
     lines = [ResultLine(""), ResultLine("Next:", "bold")]
     if outcome == NOTHING_REQUIRED and opened_by_server:

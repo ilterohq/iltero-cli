@@ -24,7 +24,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal, Protocol
+from typing import Literal, Protocol, TypeAlias
 
 from iltero_schemas.change_types import evaluates_assertion, evaluates_assertion_at
 from iltero_schemas.change_types.common.activity import Activity
@@ -61,6 +61,9 @@ from iltero.core.exceptions import IntegrityError, SourceNotIdentifiedError, Usa
 
 # How a record counts the assertions a stage expects: fixed by the server, or derived from the project's files.
 AssertionsOrigin = Literal["server_pinned", "project_files"]
+# How the server knows which units of a stack are current: from the applied identities documents it holds and nothing
+# else, or from the project's units file.
+CurrentUnitsKnownFrom: TypeAlias = Literal["applied_documents_only", "units_file"]
 # The name a bundle's assertion is read under: what the record names it by.
 _SERVED_NAME = "{id}@{version}.yaml"
 # How many assertions of another change type an error names before it counts the rest, so the message stays short.

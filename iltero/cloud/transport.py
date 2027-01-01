@@ -20,6 +20,10 @@
   here. It is sent again when the server answers ``429`` or ``503`` with ``Retry-After``, after that wait and a little
   more at random, or when the connection failed before the request went out. If the connection fails after the request
   went out, it is sent again at most once. A ``429`` or ``503`` without ``Retry-After`` is final.
+- A repeatable request still answered ``503`` or ``429`` with ``Retry-After`` on its last attempt, or asked to wait
+  longer than the CLI waits, raises ``ServerBusyError``, so a caller with its own time limit may send it again.
+- A request that went out and may have been acted on raises ``OutcomeUnknownError``. Any failure that follows an
+  attempt which got no answer carries ``an_earlier_attempt_may_have_arrived``.
 - The CLI never sends a CI identity token twice, so a request sent with one is never sent again here. When the
   server asks to try later, ``RetryLaterError`` says how long to wait, and the caller may send the request again
   with a new identity token.
@@ -27,10 +31,8 @@
 
 from __future__ import annotations
 
-import random
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from http import HTTPStatus
 from typing import Any, Final, Generic
 from urllib.parse import urlparse
 
@@ -53,21 +55,21 @@ from iltero.cloud.network import (
 )
 from iltero.cloud.request_size import check_request_size
 from iltero.cloud.retry_after import retry_after_seconds
-from iltero.cloud.route import (
-    CLIENT_DEFECTS,
-    REFUSED,
-    TOO_LARGE,
-    TOO_MANY,
-    AnswerT,
-    CredentialT,
-    OtherT,
-    RequestT,
-    Route,
-)
+from iltero.cloud.route import TOO_MANY, AnswerT, CredentialT, OtherT, RequestT, Route
 from iltero.cloud.route_url import route_url
-from iltero.cloud.transport_errors import NotStoredError, RefusedError, RetryLaterError, ServerDefectError
+from iltero.cloud.status_answers import wait_or_raise
+from iltero.cloud.transport_errors import (
+    DeadlinePassedError,
+    NotStoredError,
+    OutcomeUnknownError,
+    RetryLaterError,
+    ServerBusyError,
+    ServerDefectError,
+    UnavailableError,
+    UnreadableAnswerError,
+)
 from iltero.config.schema import PlatformConfig
-from iltero.core.exceptions import InvalidInputError, UsageError
+from iltero.core.exceptions import IlteroError, UsageError
 from iltero.core.net import enforce_https_only
 from iltero.version import __version__
 
@@ -79,10 +81,6 @@ API_URL_VARIABLE: Final = "ILTERO_API_URL"
 _HTTPS_PORT: Final = 443
 # How many times a request that may be repeated is sent in all.
 MAX_ATTEMPTS: Final = 4
-# The longest wait the CLI accepts from a ``Retry-After``, before the jitter is added. A longer one is not waited for.
-MAX_RETRY_WAIT_SECONDS: Final = 60.0
-# The most the CLI adds, at random, to a wait the server asks for.
-RETRY_JITTER_SECONDS: Final = 1.0
 # The first wait after a connection failure. It doubles on each further attempt.
 FIRST_BACKOFF_SECONDS: Final = 1.0
 # The media type of a body that is a file's exact bytes, whatever the file holds.
@@ -313,48 +311,63 @@ class Transport:
             check_request_size(route.purpose, content, route.request_cap)
             headers["Content-Type"] = _FILE
         resent_after_sending = False
-        for attempt in range(1, MAX_ATTEMPTS + 1):
-            last = attempt == MAX_ATTEMPTS or not route.repeatable
-            server_asked_wait = False
-            if anonymous:
-                # A cookie an earlier attempt set is not sent back.
-                self._client.cookies.clear()
-            try:
-                with self._client.stream(
-                    route.method, url, params=params, content=content, headers=headers
-                ) as response:
-                    if response.status_code == route.success:
-                        return content or b"", _success(route, response, answer_model)
-                    other = route.other_answers.get(response.status_code)
-                    if other is not None:
-                        return content or b"", _other(route, response, other)
-                    wait, server_asked_wait = _wait(route, response), True
-            except _NOT_SENT as exc:
-                if last:
-                    raise NotStoredError(
+        try:
+            for attempt in range(1, MAX_ATTEMPTS + 1):
+                last = attempt == MAX_ATTEMPTS or not route.repeatable
+                backoff = FIRST_BACKOFF_SECONDS * 2 ** (attempt - 1)
+                lost = False
+                failure: NotStoredError
+                if anonymous:
+                    # A cookie an earlier attempt set is not sent back.
+                    self._client.cookies.clear()
+                try:
+                    with self._client.stream(
+                        route.method, url, params=params, content=content, headers=headers
+                    ) as response:
+                        other = route.other_answers.get(response.status_code)
+                        if response.status_code == route.success or other is not None:
+                            try:
+                                if other is None:
+                                    return content or b"", _success(route, response, answer_model)
+                                return content or b"", _other(route, response, other)
+                            except ServerDefectError as exc:
+                                raise UnreadableAnswerError(exc.message) from None
+                        wait = wait_or_raise(route, response.status_code, response.headers.get("Retry-After"))
+                        busy = response.status_code in (_UNAVAILABLE, TOO_MANY)
+                    if not route.repeatable:
+                        raise RetryLaterError(
+                            f"While {route.purpose}, {route.peer} asked the CLI to try again in {wait:.0f} seconds.",
+                            wait,
+                        )
+                    message = (
+                        f"While {route.purpose}, {route.peer} was busy. "
+                        f"The CLI sent the request {plural(attempt, 'time', 'times')}."
+                    )
+                    failure = ServerBusyError(message, wait) if busy else NotStoredError(message)
+                except _NOT_SENT as exc:
+                    wait = backoff
+                    failure = UnavailableError(
                         f"While {route.purpose}, {route.peer} could not be reached ({type(exc).__name__})."
-                    ) from None
-                wait = FIRST_BACKOFF_SECONDS * 2 ** (attempt - 1)
-            except httpx.TimeoutException:
-                if last or resent_after_sending:
-                    raise NotStoredError(f"While {route.purpose}, {route.peer} did not answer in time.") from None
-                resent_after_sending, wait = True, FIRST_BACKOFF_SECONDS * 2 ** (attempt - 1)
-            except httpx.TransportError as exc:
-                if last or resent_after_sending:
-                    raise NotStoredError(
+                    )
+                except httpx.TimeoutException:
+                    wait, lost = backoff, True
+                    failure = OutcomeUnknownError(f"While {route.purpose}, {route.peer} did not answer in time.")
+                except httpx.TransportError as exc:
+                    wait, lost = backoff, True
+                    failure = OutcomeUnknownError(
                         f"While {route.purpose}, the connection failed ({type(exc).__name__})."
-                    ) from None
-                resent_after_sending, wait = True, FIRST_BACKOFF_SECONDS * 2 ** (attempt - 1)
-            if server_asked_wait and not route.repeatable:
-                raise RetryLaterError(
-                    f"While {route.purpose}, {route.peer} asked the CLI to try again in {wait:.0f} seconds.", wait
-                )
-            if last:
-                raise NotStoredError(
-                    f"While {route.purpose}, {route.peer} was busy. "
-                    f"The CLI sent the request {plural(attempt, 'time', 'times')}."
-                )
-            self._sleep(wait)
+                    )
+                # A request whose outcome is unknown is sent again at most once.
+                if last or (lost and resent_after_sending):
+                    raise failure
+                resent_after_sending = resent_after_sending or lost
+                try:
+                    self._sleep(wait)
+                except DeadlinePassedError as exc:
+                    raise DeadlinePassedError(exc.ended, failure.message) from None
+        except IlteroError as exc:
+            exc.an_earlier_attempt_may_have_arrived = resent_after_sending
+            raise
         raise AssertionError("unreachable: the last attempt always returns or raises")
 
 
@@ -380,44 +393,3 @@ def _other(route: Route[Any, Any, Any, OtherT], response: httpx.Response, model:
     return Answered(
         response.status_code, None, None, answer, document, retry_after_seconds(response.headers.get("Retry-After"))
     )
-
-
-def _wait(route: Route[Any, Any, Any, Any], response: httpx.Response) -> float:
-    """How long to wait before sending again, or the error the status means."""
-    status = response.status_code
-    if status not in route.statuses:
-        raise NotStoredError(
-            f"While {route.purpose}, {route.peer} answered with status {status}, which the CLI does not handle."
-        )
-    said = route.status_errors.get(status)
-    if said is not None and status in (REFUSED, HTTPStatus.FORBIDDEN):
-        raise RefusedError(f"While {route.purpose}, {route.peer} {said}")
-    if said is not None and status not in (TOO_MANY, _UNAVAILABLE):
-        raise NotStoredError(f"While {route.purpose}, {route.peer} {said}")
-    if status == TOO_LARGE:
-        raise InvalidInputError(
-            f"While {route.purpose}, {route.peer} answered that the request is larger than it accepts."
-        )
-    if status in CLIENT_DEFECTS:
-        raise ServerDefectError(f"While {route.purpose}, {route.peer} could not read the request (status {status}).")
-    if status == REFUSED:
-        advice = "" if route.refusal_advice is None else f" {route.refusal_advice}"
-        raise RefusedError(
-            f"While {route.purpose}, {route.peer} refused the request (status {status}). "
-            f"The credential may have expired, or may not permit this request.{advice}"
-        )
-    if status not in (TOO_MANY, _UNAVAILABLE):
-        raise NotStoredError(f"While {route.purpose}, {route.peer} answered with status {status}.")
-    asked = retry_after_seconds(response.headers.get("Retry-After"))
-    if said is not None and (asked is None or asked > MAX_RETRY_WAIT_SECONDS):
-        raise NotStoredError(f"While {route.purpose}, {route.peer} {said}")
-    if asked is None and status == TOO_MANY:
-        raise NotStoredError(
-            f"While {route.purpose}, {route.peer} accepts no more requests for this run (status {status})."
-        )
-    if asked is None:
-        raise NotStoredError(f"While {route.purpose}, {route.peer} is unavailable (status {status}).")
-    if asked > MAX_RETRY_WAIT_SECONDS:
-        raise NotStoredError(f"While {route.purpose}, {route.peer} asked the CLI to wait {asked:.0f} seconds.")
-    # A little more than asked, at random, so jobs refused together do not all come back at once.
-    return asked + random.uniform(0, RETRY_JITTER_SECONDS)  # noqa: S311 - spreading retries, not a secret

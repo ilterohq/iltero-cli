@@ -455,39 +455,38 @@ def exclusive(path: Path) -> Iterator[None]:
         lock.unlink(missing_ok=True)
 
 
-def open_ro(path: Path) -> BinaryIO:
+def open_ro(path: Path, *, named: str | None = None) -> BinaryIO:
     """Open an input file for reading, refusing links and non-regular files.
 
     The final component is never followed if it is a link (``O_NOFOLLOW`` on POSIX, a reparse-point check on Windows),
     and the file that was opened is confirmed to be the file that was checked. Ownership is not a condition: inputs are
-    routinely produced by another user (a container step), and their integrity rests on their digest, not on who wrote
-    them.
+    often produced by another user (a container step), and their integrity rests on their digest. A refusal names the
+    file as ``named``, or by its path when that is ``None``.
     """
+    what = named or str(path)
     try:
         before = os.lstat(path)
         if is_link(before):
-            raise InvalidInputError(f"{path} is a link, so the CLI does not read it.")
+            raise InvalidInputError(f"{what} is a link, so the CLI does not read it.")
         if not stat.S_ISREG(before.st_mode):
-            raise InvalidInputError(f"{path} is not a regular file.")
+            raise InvalidInputError(f"{what} is not a regular file.")
         fd = os.open(path, _FILE_FLAGS)
     except OSError as exc:
-        raise InvalidInputError(f"The CLI cannot open {path}: {exc.strerror}.") from exc
+        said = f"The CLI cannot open {path}" if named is None else f"{named}: The CLI cannot open it"
+        raise InvalidInputError(f"{said}: {exc.strerror}.") from exc
     after = os.fstat(fd)
     if not stat.S_ISREG(after.st_mode) or (before.st_dev, before.st_ino) != (after.st_dev, after.st_ino):
         os.close(fd)
-        raise InvalidInputError(f"{path} is not a regular file.")
+        raise InvalidInputError(f"{what} is not a regular file.")
     return os.fdopen(fd, "rb")
 
 
-def read_capped(path: Path, cap: int) -> bytes:
-    """The whole file, or an input error: an input past its cap is refused, never read in part.
-
-    Reading one byte past the cap tells the two apart. A file of exactly the cap is read whole.
-    """
-    with open_ro(path) as handle:
+def read_capped(path: Path, cap: int, *, named: str | None = None) -> bytes:
+    """The whole file. An input past its cap is refused, never read in part; a file of exactly the cap is read."""
+    with open_ro(path, named=named) as handle:
         data = handle.read(cap + 1)
     if len(data) > cap:
-        raise InvalidInputError(f"{path}: The file is larger than {cap} bytes.")
+        raise InvalidInputError(f"{named or path}: The file is larger than {cap} bytes.")
     return data
 
 

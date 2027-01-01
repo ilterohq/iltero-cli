@@ -149,3 +149,66 @@ NOT_STORED_REFUSALS: Final[dict[str, tuple[str, str]]] = {
         "Run the job again later.",
     ),
 }
+
+# The refusals of a runtime check's record that the tables above do not hold. The first say what was sent does not
+# match what the run holds, and stop as an integrity failure (exit 9).
+RUNTIME_INTEGRITY_REFUSALS: Final[dict[str, str]] = {
+    "kept_files_do_not_match": (
+        "The record and the files sent for it do not match, or one of the files holds a value that must be hidden."
+    ),
+    "scanner_documents_for_an_empty_reading": (
+        "A scan report was sent for this unit, but its record says the scanner wrote none."
+    ),
+    "applied_identities_differ": (
+        "The record's applied identities documents differ from the ones the server sent this run."
+    ),
+    "unresolved_resources_differ": (
+        "The record's list of resources that belong to no unit differs from the list in the other records of this run."
+    ),
+    "reading_of_an_account_not_expected": (
+        "The scan report covers a cloud account that the environment does not expect."
+    ),
+}
+# The others exit 7, as they do for a change run. Each has why and what to do. What to do is empty when the CLI has no
+# advice.
+_RERUN: Final = "Re-run all jobs, including the scan job."
+_REPORT: Final = "Report it to whoever runs the server."
+_OF_OTHER_UPLOADS: Final = ("The server gave a reason that belongs to other kinds of upload.", _REPORT)
+RUNTIME_NOT_STORED_REFUSALS: Final[dict[str, tuple[str, str]]] = {
+    "scanner_report_refused": (
+        "The server refused the scan report.",
+        "Re-run all jobs, including the scan job, so that the scanner reads the resources again.",
+    ),
+    "run_mismatch": (
+        "The record does not belong to the run as it is now. A newer attempt of the job may have replaced this one.",
+        _RERUN,
+    ),
+    "stage_mismatch": ("The record holds a stage that a runtime check does not have.", _REPORT),
+    "expected_stages_differ_from_run": ("The record expects different stages from the run.", _REPORT),
+    "run_settings_mismatch": (
+        "The record was made with a different assertion bundle or scanner check mapping from the run's.",
+        _RERUN,
+    ),
+    "required_checks_differ_from_run": ("The record states different required checks from the run's.", _REPORT),
+    "bundle_not_in_run_settings": ("A result in the record names a bundle that is not the run's.", _REPORT),
+    "assertion_not_in_required_set": ("A result in the record is of an assertion the run does not require.", _REPORT),
+    "assertion_version_mismatch": (
+        "A result in the record is for a different version of an assertion from the run's.",
+        _REPORT,
+    ),
+    "unit_limit_reached": ("The run already holds as many units as it may.", ""),
+    "repository_differs_from_run": ("The record names a different repository from the run's.", ""),
+    "environment_differs_from_run": ("The record names a different environment from the run's.", ""),
+    "project_directory_differs_from_stack": ("The record names a different project directory from the stack's.", ""),
+    "project_directory_differs_from_run": ("The record names a different project directory from the run's.", ""),
+    "commit_differs_from_run": ("The record names a different commit from the run's.", ""),
+    "project_tree_differs_from_run": ("The project's files in the record differ from the run's.", ""),
+    "enforcement_mode_differs_from_run": ("The record's enforcement mode differs from the run's.", ""),
+    # A runtime check's answer may name any reason the contract lists, so these have words too.
+    "another_deployment_began": _OF_OTHER_UPLOADS,
+    "deployment_not_recorded": _OF_OTHER_UPLOADS,
+    "event_limit_reached": _OF_OTHER_UPLOADS,
+    "post_verify_window_closed": _OF_OTHER_UPLOADS,
+    "stage_not_allowed": _OF_OTHER_UPLOADS,
+    "state_not_read_after_apply": _OF_OTHER_UPLOADS,
+}

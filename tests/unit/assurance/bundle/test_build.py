@@ -13,7 +13,14 @@ from iltero_schemas.opa import CAPABILITIES, CAPABILITIES_DIGEST
 
 from iltero.assurance.assertions.loader import load_assertions
 from iltero.assurance.bundle import build as mod
-from iltero.assurance.bundle.build import BUNDLE_DIR, MANIFEST_FILE, TARBALL, build_bundle_of, build_local_bundle
+from iltero.assurance.bundle.build import (
+    BUNDLE_DIR,
+    MANIFEST_FILE,
+    TARBALL,
+    EvaluatorBundle,
+    build_bundle_of,
+    build_local_bundle,
+)
 from iltero.assurance.bundle.manifest import synthesize
 from iltero.assurance.evaluation.compile import CompiledSet, compile_all
 from iltero.assurance.evaluation.opa_binary import OpaBinary
@@ -111,3 +118,17 @@ def test_a_bundle_of_more_assertions_than_the_contract_allows_is_refused(
     ):
         build_bundle_of(modules, BINARY, work_dir=state / "run", base=state)
     assert "argv" not in spawn
+
+
+def test_the_stage_block_names_the_bundle_its_allowed_functions_and_its_signing_keys_file(tmp_path: Path) -> None:
+    bundle = EvaluatorBundle(
+        tmp_path / "bundle.tar.gz", "sha256:a", "sha256:b", "server", "sha256:c", "key", "sha256:d"
+    )
+    assert bundle.stage_block() == {
+        "kind": "server",
+        "tarball_digest": "sha256:a",
+        "content_digest": "sha256:c",
+        "key_id": "key",
+        "capabilities_digest": "sha256:b",
+        "signing_keys_file_digest": "sha256:d",
+    }

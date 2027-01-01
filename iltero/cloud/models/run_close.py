@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from itertools import pairwise
-from typing import Annotated, Final, Literal
+from typing import Annotated, Any, Final, Literal
 
 from iltero_schemas.models.common.base import StrictModel
 from iltero_schemas.models.common.fields import (
@@ -23,7 +23,7 @@ from iltero_schemas.models.common.fields import (
 )
 from iltero_schemas.models.common.run_statement_gaps import MAX_UPLOADS_REFUSED_OR_NOT_CHECKED, RecordNotCheckedReason
 from iltero_schemas.models.common.units_file import MAX_UNITS
-from pydantic import Field, model_validator
+from pydantic import ConfigDict, Discriminator, Field, RootModel, Tag, model_validator
 
 from iltero.cloud.models.run_settings import ApplicationKey, check_names_what_a_run_is_for
 
@@ -233,6 +233,41 @@ class RunCloseResponse(StrictModel):
                 f"stage_gaps lists at most {MAX_UPLOADS_REFUSED_OR_NOT_CHECKED} refusals and records not checked"
             )
         return self
+
+
+class RuntimeCheckRunCloseResponse(RunCloseResponse):
+    """The server's answer to closing a runtime check run. ``type`` tells it from the answer for any other run."""
+
+    type: Literal["runtime_check"]
+
+    @model_validator(mode="after")
+    def _lists_the_runtime_stage_only(self) -> RuntimeCheckRunCloseResponse:
+        stages = {check.stage for check in self.not_evaluated}
+        stages |= {document.stage for document in self.missing_documents}
+        stages |= {gap.stage for gap in self.stage_gaps}
+        if self.upload_budget_exceeded is not None:
+            stages.add(self.upload_budget_exceeded.stage)
+        if stages - {"runtime"}:
+            raise ValueError("the answer for a runtime check run lists the runtime stage only")
+        return self
+
+
+def _form_of(answer: Any) -> str:
+    """Which form ``answer`` is read as: only the answer for a runtime check run has a ``type``. So a malformed answer
+    is reported against its own form alone."""
+    typed = "type" in answer if isinstance(answer, dict) else isinstance(answer, RuntimeCheckRunCloseResponse)
+    return "runtime_check_run" if typed else "other_run"
+
+
+class RunCloseAnswer(RootModel[RunCloseResponse | RuntimeCheckRunCloseResponse]):
+    """The server's answer to a request to close a run: of a runtime check run, or of any other run."""
+
+    model_config = ConfigDict(frozen=True)
+    root: Annotated[
+        Annotated[RunCloseResponse, Tag("other_run")]
+        | Annotated[RuntimeCheckRunCloseResponse, Tag("runtime_check_run")],
+        Discriminator(_form_of),
+    ]
 
 
 class RunCloseNotStated(StrictModel):

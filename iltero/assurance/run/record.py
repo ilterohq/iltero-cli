@@ -85,6 +85,9 @@ class RunRecord(_Strict):
     out_of_scope: list[OutOfScope]
     started_at: Timestamp
     exit_codes: dict[Identifier, int]
+    # Every unit the run covers. Only a runtime check of a run the server opened writes it, from its first unit on, so a
+    # run that stopped halfway shows which units are missing. Every other run file leaves the field out.
+    units_due: list[Identifier] | None = None
 
 
 def units_file_record(project: ProjectUnits) -> dict[str, Any] | None:

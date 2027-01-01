@@ -1,10 +1,11 @@
 """Getting a run token for a stage of the tracked run of this job's pipeline run.
 
 Every stage of a check asks for a token for its own stage, and sends the job's
-own CI identity token. A stage of a run of a stack names the stack and the
-environment. A build names its application. A stage of an image deployment
-names the application and the environment. The server finds the run of the
-job's pipeline run for them, or opens one when there is none, and answers with
+own CI identity token. A stage of a change run of a stack names the stack and
+the environment. A runtime check names the same. A build names its application.
+A stage of an image deployment names the application and the environment. The
+server finds the run of the job's pipeline run for them, or opens one when there
+is none, and answers with
 the run's terms and a run token. The first job to ask opens the run. The CLI
 checks that the answer is for what it asked. When the organization has reached
 a limit of its Iltero plan, the server opens no run and says which limit.
@@ -27,6 +28,7 @@ from iltero.cloud.models.runs import (
     ChangeRunTokenRequest,
     DeployRunTokenRequest,
     DeployStage,
+    RuntimeCheckRunTokenRequest,
     RunTokenAnswer,
     RunTokenRequest,
     RunTokenResponse,
@@ -74,7 +76,20 @@ def token_request(*, stack_id: str, environment: str, unit: str, stage: RunStage
     before any token."""
     try:
         return RunTokenRequest(
-            ChangeRunTokenRequest(stack_id=stack_id, environment_key=environment, unit=unit, stage=stage)
+            ChangeRunTokenRequest.model_validate(
+                {"stack_id": stack_id, "environment_key": environment, "unit": unit, "stage": stage}
+            )
+        )
+    except ValidationError as exc:
+        raise UsageError(f"The CLI cannot request the run token: {contract_problems(exc)}") from exc
+
+
+def runtime_token_request(*, stack_id: str, environment: str, unit: str) -> RunTokenRequest:
+    """The request for a run token for the runtime check of ``unit``. A value the server cannot accept is a usage
+    error, found before any token."""
+    try:
+        return RunTokenRequest(
+            RuntimeCheckRunTokenRequest(stack_id=stack_id, environment_key=environment, unit=unit, stage="runtime")
         )
     except ValidationError as exc:
         raise UsageError(f"The CLI cannot request the run token: {contract_problems(exc)}") from exc
@@ -163,7 +178,10 @@ def ask_for_run_token(
     get_sensitive_filter().add_value(answer.run_token)
     settings = answer.run_settings
     answered = (answer.stage, settings.stack_id, settings.environment_key, settings.application_key)
-    if (request.root.stage, *request.names()) != answered:
+    asked_for_a_runtime_check = isinstance(request.root, RuntimeCheckRunTokenRequest)
+    if (request.root.stage, *request.names()) != answered or asked_for_a_runtime_check != (
+        settings.type == "runtime_check"
+    ):
         raise IntegrityError("The server answered for a different run or stage from the one the CLI asked for.")
     if answer.stage not in settings.expected_stages:
         raise IntegrityError(

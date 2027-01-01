@@ -212,9 +212,11 @@ OFFLINE: dict[str, list[list[str]]] = {
         ["record", "replay", "--help"],
     ],
 }
-# Commands that use the network: three talk to the server, one downloads the pinned scanners, and one reads the
+# Commands that use the network: four talk to the server, one downloads the pinned scanners, and one reads the
 # organization's own storage.
-NETWORK: frozenset[str] = frozenset({"run close", "scanners install", "image statement", "storage fetch", "keys fetch"})
+NETWORK: frozenset[str] = frozenset(
+    {"run close", "iac runtime check", "scanners install", "image statement", "storage fetch", "keys fetch"}
+)
 CREDENTIALS = ("ILTERO_TOKEN", "ILTERO_ID_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN")
 # What an offline command may exit with here: a verdict over the sample plan (0, 1, 3), a gap when no
 # evaluator is available on this checkout (6), the evaluator's own problem (4).

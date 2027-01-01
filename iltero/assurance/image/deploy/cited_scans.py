@@ -24,12 +24,13 @@ from iltero_schemas.models.image.deploy import AcceptedBuild
 from iltero_schemas.models.image.package_counts import read_package_counts
 from iltero_schemas.models.image.platform_manifest import read_platform_manifest
 from iltero_schemas.models.image.scan_outcome import ToolScan
-from iltero_schemas.models.image.scanner_reports.grype import GrypeReport
 from iltero_schemas.models.image.scanner_reports.readers import read_kept_image_report
 from iltero_schemas.models.image.vulnerability_scans import BuildTimeNotStated
 from iltero_schemas.redaction.common.policy import RedactionPolicy
 
 from iltero.assurance.given import GivenFile
+from iltero.assurance.image.vulnerability_scanners.registry import details_of
+from iltero.assurance.image.vulnerability_scanners.report import StatedDatabase
 from iltero.assurance.image.vulnerability_scans.placement import KeptScanFile
 from iltero.core.exceptions import IntegrityError, InvalidInputError
 
@@ -121,7 +122,8 @@ class _Reader:
             raise IntegrityError(
                 f"The accepted build cites {named['report'].words}. That report is from another scanner."
             )
-        if isinstance(report, GrypeReport) and not _names_its_database(scan, report):
+        stated = details_of(report).database
+        if stated is not None and not _names_its_database(scan, stated):
             raise IntegrityError(
                 f"The accepted build cites {named['report'].words}. That report was made with a different "
                 "vulnerability database from the one the build names."
@@ -161,12 +163,12 @@ class _Reader:
         self.kept[ref_id] = KeptScanFile(ref_id, data, file.media_type, source, given)
 
 
-def _names_its_database(scan: CitedScan, report: GrypeReport) -> bool:
-    """Whether the database the build names for a Grype scan is the one the report says it matched against."""
+def _names_its_database(scan: CitedScan, stated: StatedDatabase) -> bool:
+    """Whether the database the build names for a scan is the one its report says it matched against."""
     return all(
-        database.schema_version == report.database.schema_version
+        database.schema_version == stated.schema_version
         and not isinstance(database.built, BuildTimeNotStated)
         and database.built is not None
-        and same_time(database.built, report.database.built)
+        and same_time(database.built, stated.built)
         for database in scan.databases
     )

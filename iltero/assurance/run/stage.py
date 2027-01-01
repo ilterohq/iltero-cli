@@ -12,7 +12,7 @@ what the process exits with.
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -176,11 +176,7 @@ def evaluate(
     )
     ran = {
         "evaluator": {"engine": "opa", "version": binary.version, "digest": binary.digest},
-        "bundle": {
-            **bundle.reference(),
-            "capabilities_digest": bundle.capabilities_digest,
-            "signing_keys_file_digest": bundle.signing_keys_file_digest,
-        },
+        "bundle": bundle.stage_block(),
         "reason": None,
         "detail": None,
     }
@@ -428,6 +424,7 @@ def finish(
     problem: StageProblem | None,
     waiver: str | None,
     checks_only_a_server_decides: Sequence[CheckOnlyAServerDecides],
+    also_say: Mapping[str, Any] | None = None,
 ) -> AssureOutcome:
     """Write the summary and return what the process exits with: the stage's own verdict, waived only where allowed.
 
@@ -440,7 +437,8 @@ def finish(
     whose exit code is a failed check. ``checks_only_a_server_decides`` are the ones a local plan stage left open.
 
     The summary keeps the stage's own verdict and evidence status as the record holds them. Beside them it gives the
-    step's worded outcome and the code the process exits with, before any store or upload that follows.
+    step's worded outcome and the code the process exits with, before any store or upload that follows. ``also_say``
+    adds what only the caller knows, or replaces a value, before the summary is first written.
     """
     verdict = outcome_exit_code(outcome)
     exit_code = waived_code(
@@ -494,6 +492,7 @@ def finish(
         "findings": [finding.as_dict() for finding in findings],
         "problem": None if problem is None else problem.message,
         "waived": waived,
+        **(also_say or {}),
     }
     summary_file = layout.summary_file(files.stage)
     write_summary(layout, files.stage, written)

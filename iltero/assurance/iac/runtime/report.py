@@ -194,8 +194,14 @@ class IacRuntimeCheckReport:
                 f"nothing. {CANNOT_TELL_FILTERED_SENTENCE}"
             )
         else:
-            text = "The check read the resources deployed in the environment and changed nothing."
-        text += " Resources that resolve to no unit are kept once for the run, in its unresolved resources document."
+            text = (
+                "The pipeline supplied the scanner's report of the resources deployed in the environment. The check "
+                f"read that report and changed nothing. {CANNOT_TELL_FILTERED_SENTENCE}"
+            )
+        text += (
+            " The unresolved resources document lists the resources of the run that resolve to no unit. Each unit's "
+            "record keeps a copy."
+        )
         if _runtime_check(car).drift_check is not None:
             text += f" {NOT_TIED_TO_A_CHANGE} {NOT_SEEN}"
         if local:

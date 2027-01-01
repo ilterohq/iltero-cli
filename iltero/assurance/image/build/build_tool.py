@@ -28,6 +28,8 @@ class PushedImage:
     # The commit the tool's own provenance says it built from; ``None`` when it names none, as for a build of a local
     # folder rather than a Git repository.
     commit: str | None
+    # Where the tool wrote the commit, as the contract names the place; ``None`` when it names no commit.
+    commit_read_from: str | None
 
 
 class BuildTool(Protocol):
@@ -39,6 +41,8 @@ class BuildTool(Protocol):
     display_name: str
     # The command that writes the metadata file, as a person types it, with an uppercase word for the file.
     metadata_command: str
+    # The largest metadata file of the tool the contract reads.
+    max_metadata_bytes: int
 
     def read_metadata(self, data: bytes, path: Path) -> PushedImage:
         """What the metadata file ``data``, read from ``path``, says was pushed. A file the tool did not write raises

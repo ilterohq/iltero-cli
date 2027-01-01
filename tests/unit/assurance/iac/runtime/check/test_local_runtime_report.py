@@ -49,7 +49,7 @@ def test_a_local_report_says_the_pipeline_supplied_the_report_and_the_user_named
     _, text = _written(tmp_path, RAW_REPORT)
     assert "read a report that the pipeline supplied, for the environment the user named" in text
     assert "cannot tell whether the scan was filtered or incomplete" in text
-    assert "read the resources deployed in the environment" not in text
+    assert "The pipeline supplied the scanner's report" not in text
 
 
 def test_a_local_report_says_no_resource_could_be_tied_to_the_unit(tmp_path: Path) -> None:

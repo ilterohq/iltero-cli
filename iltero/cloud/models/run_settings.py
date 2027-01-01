@@ -3,12 +3,14 @@
 When the server opens a run, it fixes the run settings: what the run is about,
 the bundle, the checks the run owes, the policy and the oldest tool version
 allowed. A change run changes one environment, under the environment's
-policy. It is either a run of a stack or an image deploy run. A run of a stack
-changes a stack in that environment. An image deploy run deploys an
+policy. It is either a change run of a stack or an image deploy run. A change
+run of a stack changes a stack in that environment. An image deploy run deploys an
 application's image to it and has no stack. A build run is about an
 application, the software whose image it builds, under the organization's
-build policy. It has no environment. The settings are the server's message. The CLI keeps this copy of it
-and holds every stage to it, and the record does not carry it.
+build policy. It has no environment. A runtime check run reads what a stack
+deployed in one environment and changes nothing. The settings are the server's
+message. The CLI keeps this copy of it and holds every stage to it, and the
+record does not carry it.
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ from __future__ import annotations
 from typing import Annotated, Final, Literal
 
 from iltero_schemas.canonical.common.assertion_set import required_assertion_digest
-from iltero_schemas.change_types import IAC_CHANGE, IMAGE_BUILD, IMAGE_DEPLOY
+from iltero_schemas.change_types import IAC_CHANGE, IAC_RUNTIME_CHECK, IMAGE_BUILD, IMAGE_DEPLOY
 from iltero_schemas.change_types.common.activity import Activity
 from iltero_schemas.models.common.assertion import (
     ID_MAX_LENGTH,
@@ -27,7 +29,11 @@ from iltero_schemas.models.common.assertion import (
 )
 from iltero_schemas.models.common.base import StrictModel, sorted_unique
 from iltero_schemas.models.common.bundle import MAX_BUNDLE_ASSERTIONS
-from iltero_schemas.models.common.cloud_accounts import MAX_CLOUD_PROVIDERS, ExpectedAccounts
+from iltero_schemas.models.common.cloud_accounts import (
+    MAX_CLOUD_PROVIDERS,
+    ExpectedAccounts,
+    check_one_entry_per_provider,
+)
 from iltero_schemas.models.common.fields import (
     AssertionId,
     AssertionRef,
@@ -47,7 +53,7 @@ from iltero_schemas.models.common.scanners import (
     check_requirement_groups,
 )
 from iltero_schemas.models.common.units_file import MAX_UNITS
-from iltero_schemas.models.iac.applied_identities import AppliedIdentitiesList
+from iltero_schemas.models.iac.applied_identities import AppliedIdentitiesList, check_applied_identities
 from iltero_schemas.models.image.served_databases import (
     MAX_SERVED_VULNERABILITY_DATABASES,
     ServedVulnerabilityDatabase,
@@ -101,8 +107,8 @@ def named(stack_id: str | None, environment_key: str | None, application_key: st
 
 
 def activity_of_a_run(stack_id: str | None, environment_key: str | None, application_key: str | None) -> Activity:
-    """The activity of a run, by what it names: an IaC change for a run of a stack, an image build for a build run,
-    and an image deployment for an image deploy run. Raise ``ValueError`` for a run that names anything else."""
+    """The activity of a run, by what it names: an IaC change for a change run of a stack, an image build for a build
+    run, and an image deployment for an image deploy run. Raise ``ValueError`` for a run that names anything else."""
     activities = {RUN_OF_A_STACK: IAC_CHANGE, BUILD_RUN: IMAGE_BUILD, IMAGE_DEPLOY_RUN: IMAGE_DEPLOY}
     activity = activities.get(named(stack_id, environment_key, application_key))
     if activity is None:
@@ -160,11 +166,12 @@ class RunSettings(StrictModel):
     """What the run was opened under."""
 
     # What kind of run it is. A change run records a change in one environment: to a unit of a stack, or to the image
-    # an application runs. A build run records the image an application's build pushed.
-    type: Literal["change", "build"]
-    # The stack of a run of a stack; null for a build run and an image deploy run.
+    # an application runs. A build run records the image an application's build pushed. A runtime check run records
+    # what a stack deployed in one environment.
+    type: Literal["change", "build", "runtime_check"]
+    # The stack of a run of a stack (a change run or a runtime check run); null for a build run and an image deploy run.
     stack_id: Uuid | None
-    # The environment a change run changes; null for a build run.
+    # The environment a change run changes or a runtime check run reads; null for a build run.
     environment_key: EnvironmentKey | None
     # The application a build run builds or an image deploy run deploys; null for a run of a stack.
     application_key: ApplicationKey | None
@@ -199,7 +206,7 @@ class RunSettings(StrictModel):
         list[VulnerabilityDatabaseNotServed], Field(max_length=MAX_SERVED_VULNERABILITY_DATABASES)
     ]
     # The digest of the scanner pin the run was opened with: the exact scanner releases, and how each is run. Set for a
-    # run of a stack and for a build run the server gives databases, and null for every other run. A build run stops
+    # change of a stack and for a build run the server gives databases, and null for every other run. A build run stops
     # before its scans when this CLI's pin is another one.
     scanner_pin_digest: Digest | None
     # The scanner check mapping the run's stages read scanner reports with. Set for a run of a stack, and null for a
@@ -209,29 +216,50 @@ class RunSettings(StrictModel):
     # the run's activity enforces whatever the mode.
     checks_enforced_in_advisory_mode: Annotated[list[AssertionId], Field(max_length=MAX_BUNDLE_ASSERTIONS)]
     # What to do with a served exception approved by the person who started the run: ``recorded`` or ``refused``. Null
-    # exactly when the run's activity applies no served exception, as an image build. When it is ``refused``, the CLI
-    # refuses an answer that holds an exception whose approver is the run's starter, or whom the server could not tell
-    # from the run's starter. The verifier also checks the record against it.
+    # exactly when the run's activity applies no served exception, as an image build or a runtime check. When it is
+    # ``refused``, the CLI refuses an answer that holds an exception whose approver is the run's starter, or whom the
+    # server could not tell from the run's starter. The verifier also checks the record against it.
     exceptions_approved_by_the_run_starter: ExceptionsApprovedByTheRunStarter | None
     # What to do with an approval by an author of the change: ``not_counted`` or ``counted_by_policy``. Null exactly
     # when the run's pre-deploy stage reads no approvals. When it is ``not_counted``, the CLI refuses an answer that
     # holds an approval by an author of the change that the policy permits.
     change_author_approvals: ChangeAuthorApprovals | None
-    # The next four fields describe a runtime check run, which reads what a stack deployed. As on the server, only a
-    # runtime check run sets them, and every other run leaves them empty or null.
+    # The next four fields describe a runtime check run, which reads what a stack deployed. Only a runtime check run
+    # sets them, and every other run leaves them empty or null.
     # The cloud accounts a runtime check run's environment expects its reading to cover.
-    expected_cloud_accounts: Annotated[list[ExpectedAccounts], Field(max_length=MAX_CLOUD_PROVIDERS)]
+    # Left out of the model's text form, which must not show account numbers or resource addresses.
+    expected_cloud_accounts: Annotated[list[ExpectedAccounts], Field(max_length=MAX_CLOUD_PROVIDERS, repr=False)]
     # The applied identities document of each unit a runtime check run was served.
-    applied_identities: AppliedIdentitiesList
+    applied_identities: Annotated[AppliedIdentitiesList, Field(repr=False)]
     # The record whose units file decided which units were current when a runtime check run opened.
     current_units_record_digest: Digest | None
-    # The units that have an applied identities document and are no longer current.
+    # The units the server holds an applied identities document for that the units file no longer lists. The run is
+    # not served their documents.
     units_no_longer_current: Annotated[list[UnitName], Field(max_length=MAX_UNITS)]
+
+    @property
+    def activity(self) -> Activity:
+        """The run's activity. A runtime check run and a change run of a stack both name a stack and an environment,
+        so the type is read first."""
+        if self.type == "runtime_check":
+            return IAC_RUNTIME_CHECK
+        return activity_of_a_run(self.stack_id, self.environment_key, self.application_key)
 
     @model_validator(mode="after")
     def _only_a_runtime_check_run_names_its_fields(self) -> RunSettings:
-        # The run types this model reads are a change run and a build run, so none of them may set the fields.
-        if (
+        if self.type == "runtime_check":
+            check_one_entry_per_provider(self.expected_cloud_accounts, "the expected cloud accounts")
+            check_applied_identities(self.applied_identities)
+            gone = self.units_no_longer_current
+            if not sorted_unique(gone) or set(gone) & {entry.unit for entry in self.applied_identities}:
+                raise ValueError(
+                    "units_no_longer_current is sorted, each once, and names no unit whose document the run is served"
+                )
+            if gone and self.current_units_record_digest is None:
+                raise ValueError("units are no longer current only when a units file decided the current units")
+            if self.scanner_requirements:
+                raise ValueError("a runtime check run names no scanner requirements")
+        elif (
             self.expected_cloud_accounts
             or self.applied_identities
             or self.current_units_record_digest is not None
@@ -250,7 +278,14 @@ class RunSettings(StrictModel):
 
     @model_validator(mode="after")
     def _fields_match_the_type(self) -> RunSettings:
-        if self.type == "change":
+        if self.type == "runtime_check":
+            kind = named(self.stack_id, self.environment_key, self.application_key)
+            if kind != RUN_OF_A_STACK or self.policy.is_production is None:
+                raise ValueError(
+                    "a runtime check run names its stack, its environment and whether that environment is "
+                    "production, and no application"
+                )
+        elif self.type == "change":
             if self.environment_key is None or self.policy.is_production is None:
                 raise ValueError("a change run names its environment and whether that environment is production")
             if (self.stack_id is None) == (self.application_key is None):
@@ -283,16 +318,20 @@ class RunSettings(StrictModel):
                 "vulnerability_database_age_limit is set for an image deploy run and for a build run that names "
                 "vulnerability databases, and null for every other run"
             )
-        if (self.scanner_pin_digest is not None) != (scans or kind == RUN_OF_A_STACK):
+        changes_a_stack = kind == RUN_OF_A_STACK and self.type != "runtime_check"
+        if (self.scanner_pin_digest is not None) != (scans or changes_a_stack):
             raise ValueError(
-                "scanner_pin_digest is set for a run of a stack and for a build run that names vulnerability "
+                "scanner_pin_digest is set for a change of a stack and for a build run that names vulnerability "
                 "databases, and null for every other run"
             )
         return self
 
     @model_validator(mode="after")
     def _expected_stages_are_allowed(self) -> RunSettings:
-        if self.type == "build":
+        if self.type == "runtime_check":
+            if self.expected_stages != [Stage.RUNTIME.value]:
+                raise ValueError("a runtime check run expects only the runtime stage")
+        elif self.type == "build":
             if self.expected_stages != list(BUILD_STAGES):
                 raise ValueError(f"a build run expects only these stages: {', '.join(BUILD_STAGES)}")
         elif self.stack_id is None:
@@ -319,7 +358,7 @@ class RunSettings(StrictModel):
     def _checks_enforced_in_advisory_mode_hold_the_activitys_own(self) -> RunSettings:
         if not sorted_unique(self.checks_enforced_in_advisory_mode):
             raise ValueError("checks_enforced_in_advisory_mode must be sorted by id with no id twice")
-        activity = activity_of_a_run(self.stack_id, self.environment_key, self.application_key)
+        activity = self.activity
         missing = activity.enforced_in_advisory_mode - set(self.checks_enforced_in_advisory_mode)
         if missing:
             raise ValueError(
@@ -330,7 +369,7 @@ class RunSettings(StrictModel):
 
     @model_validator(mode="after")
     def _exception_setting_named_exactly_when_exceptions_apply(self) -> RunSettings:
-        activity = activity_of_a_run(self.stack_id, self.environment_key, self.application_key)
+        activity = self.activity
         applies_exceptions = activity.stage_that_applies_served_exceptions is not None
         if applies_exceptions != (self.exceptions_approved_by_the_run_starter is not None):
             raise ValueError(
@@ -341,8 +380,7 @@ class RunSettings(StrictModel):
 
     @model_validator(mode="after")
     def _author_approval_setting_named_exactly_when_approvals_are_read(self) -> RunSettings:
-        activity = activity_of_a_run(self.stack_id, self.environment_key, self.application_key)
-        reads_approvals = reads_part(activity.name, Stage.PRE_DEPLOY, "approvals")
+        reads_approvals = reads_part(self.activity.name, Stage.PRE_DEPLOY, "approvals")
         if reads_approvals != (self.change_author_approvals is not None):
             raise ValueError(
                 "change_author_approvals is set exactly when the run's pre-deploy stage reads approvals, and null "

@@ -337,8 +337,8 @@ def test_a_differing_file_followed_by_the_size_limit_says_both(
     assert f"{len(keys)} files: 1 differs, not written; {rest} not fetched, size limit reached." in flat
     assert "1 file in storage is not the file the input names." in flat
     note = (
-        "The size limit of 1 byte was reached, so the remaining files were not looked at. Exit 5 does not rule out "
-        "files that differ."
+        "The size limit of 1 byte was reached, so the remaining files were not looked at. Files that differ "
+        "may be among them."
     )
     assert note in flat
     argv = _argv(tmp_path, "--record", str(_record(tmp_path)), "--format", "json", f"--out={tmp_path / 'again'}")

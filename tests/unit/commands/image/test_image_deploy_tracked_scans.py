@@ -284,8 +284,11 @@ def test_a_report_of_the_other_scanner_stops_the_stage_with_9(scanned: ScannedBu
     scanned.refused(ExitCode.INTEGRITY_FAILED, "trivy scan of platform image", "That report is from another scanner.")
 
 
-def test_a_grype_report_of_another_database_stops_the_stage_with_9(scanned: ScannedBuild) -> None:
-    scanned.grype["databases"][0]["built"] = "2026-11-24T06:22:21Z"
+@pytest.mark.parametrize(("field", "value"), [("built", "2026-11-24T06:22:21Z"), ("schema_version", "v6.0.0")])
+def test_a_grype_report_of_another_database_stops_the_stage_with_9(
+    scanned: ScannedBuild, field: str, value: str
+) -> None:
+    scanned.grype["databases"][0][field] = value
     scanned.refused(
         ExitCode.INTEGRITY_FAILED, "made with a different vulnerability database from the one the build names", "grype"
     )

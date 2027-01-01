@@ -199,7 +199,7 @@ def another_image_note(*, scanner: str, platform: str, scanned_digest: str, plat
 def another_configuration_note(
     *, scanner: str, platform: str, scanned_configuration_digest: str, platform_configuration_digest: str
 ) -> str:
-    """A Trivy scan whose report names another image configuration than its platform image's."""
+    """A scan whose report names another image configuration than its platform image's."""
     values = {
         "scanner": scanner,
         "platform": platform,

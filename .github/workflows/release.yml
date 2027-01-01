@@ -1,6 +1,6 @@
 name: Release to PyPI
 
-# Pushing a tag vX.Y.Z is the release. Every job starts with no permissions;
+# Pushing a tag vX.Y.Z is the release, and vX.Y.Z-rc.N is a release candidate. Every job starts with no permissions;
 # what is published is the exact set of bytes that was built, smoked and
 # attested: each job re-checks the distribution digests the build recorded.
 
@@ -35,13 +35,15 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      # Python writes the version of a release candidate as 0.9.0rc1, and its tag is v0.9.0-rc.1.
       - name: The tag names the project version and sits on main
         env:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(grep -E '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
-          if [[ "v$version" != "$TAG" ]]; then
-            echo "::error::tag $TAG does not match project version $version"
+          expected="v$(sed -E 's/^([0-9]+\.[0-9]+\.[0-9]+)rc([0-9]+)$/\1-rc.\2/' <<< "$version")"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ || "$expected" != "$TAG" ]]; then
+            echo "::error::tag $TAG does not match project version $version, whose tag is $expected"
             exit 1
           fi
           git fetch --no-tags origin main
@@ -64,9 +66,15 @@ jobs:
             fi
           done
       - name: The shared contract is one exact published version
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
           if ! grep -Eq '^\s*"iltero-schemas==[0-9]' pyproject.toml || grep -q 'iltero-schemas @ ' pdm.lock; then
             echo "::error::iltero-schemas must be pinned to one exact published version in pyproject.toml and pdm.lock"
+            exit 1
+          fi
+          if [[ "$TAG" != *-rc.* ]] && ! grep -Eq '^\s*"iltero-schemas==[0-9]+\.[0-9]+\.[0-9]+"' pyproject.toml; then
+            echo "::error::only a release candidate may depend on a candidate of iltero-schemas"
             exit 1
           fi
       - name: The changelog has this version's section and nothing left unreleased
@@ -284,5 +292,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+          candidate=()
+          if [[ "$TAG" == *-rc.* ]]; then
+            candidate=(--prerelease)
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag "${candidate[@]}" \
             --title "Release $TAG" --notes-file "$RUNNER_TEMP/release-notes.md" dist/*

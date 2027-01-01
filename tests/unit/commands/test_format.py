@@ -40,6 +40,7 @@ FORMATS = {
     "units list": ["text", "json"],
     "config show": ["text", "json"],
     "iac check": ["text", "json"],
+    "iac runtime check": ["text", "json"],
     "image check": ["text", "json"],
     "image scan": ["text", "json"],
     "run close": ["text", "json"],

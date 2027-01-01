@@ -64,9 +64,11 @@ SHARED_MODULES_THAT_IMPORT_A_CHANGE_TYPE = {
         "commands.iac.check",
         "commands.iac.evidence",
         "commands.iac.identity",
+        "commands.iac.runtime",
         "commands.iac.state",
         "commands.image.check",
     },
+    "cloud/routes.py": {"cloud.iac.applied_identities", "cloud.iac.runtime_routes"},
     "cloud/submit.py": {"assurance.iac.identity_extract"},
 }
 

@@ -48,6 +48,7 @@ class GithubActionsIdTokens:
     """The identity tokens of a GitHub Actions job."""
 
     name: str = "github_actions"
+    permission_advice: str = "On GitHub Actions, give the job the `id-token: write` permission."
 
     def available(self, environ: Mapping[str, str]) -> bool:
         """Whether the job has the ``id-token: write`` permission: the runner then sets both variables."""

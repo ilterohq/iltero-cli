@@ -250,7 +250,7 @@ def test_a_folder_a_check_finished_in_meanwhile_is_refused_under_the_locks(
     assure_runtime_check(stage_inputs(tmp_path, FULL))
     car_file = tmp_path / "out" / "units" / "database" / "car.json"
     finished = car_file.read_bytes()
-    real = stage_module._refuse_a_folder_in_use
+    real = stage_module.refuse_a_folder_in_use
     calls: list[int] = []
 
     def blind_the_first_time(layout: OutLayout) -> None:
@@ -258,7 +258,7 @@ def test_a_folder_a_check_finished_in_meanwhile_is_refused_under_the_locks(
         if len(calls) > 1:
             real(layout)
 
-    monkeypatch.setattr(stage_module, "_refuse_a_folder_in_use", blind_the_first_time)
+    monkeypatch.setattr(stage_module, "refuse_a_folder_in_use", blind_the_first_time)
     with pytest.raises(UsageError, match="Give a new folder with --out"):
         assure_runtime_check(stage_inputs(tmp_path, EMPTY))
     assert len(calls) == 2 and car_file.read_bytes() == finished

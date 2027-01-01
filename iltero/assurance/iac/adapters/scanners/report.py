@@ -55,10 +55,11 @@ class ScannerReader(Protocol):
         """
         ...
 
-    def load(self, path: Path, known: list[str]) -> LoadedReport:
+    def load(self, path: Path, known: list[str], *, named: str | None = None) -> LoadedReport:
         """Load the report at ``path``. Every problem names the file and the key, never a value it holds.
 
-        ``known`` is what the report is read against, as in ``read``. A reader of the plan ignores it.
+        ``known`` is what the report is read against, as in ``read``. A reader of the plan ignores it. ``named`` is
+        what a problem calls the file in place of its path. A reader of the plan is never given one.
         """
         ...
 

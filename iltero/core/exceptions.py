@@ -109,6 +109,8 @@ class IlteroError(Exception):
         self.code = code
         # What the user does next, each printed on a line of its own, so the message's length limit never cuts it.
         self.next_steps: tuple[str, ...] = ()
+        # Set by the server client on a failure of a request whose earlier attempt went out and got no answer.
+        self.an_earlier_attempt_may_have_arrived = False
         super().__init__(self.message)
 
 

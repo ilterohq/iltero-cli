@@ -24,7 +24,7 @@ from typing import Final
 from urllib.parse import urlparse
 
 from iltero.cloud.credentials import IdentityToken
-from iltero.cloud.identity.registry import ID_TOKEN_SOURCES
+from iltero.cloud.identity.registry import ID_TOKEN_SOURCES, PERMISSION_ADVICE
 from iltero.core.ci import detect_provider
 from iltero.core.exceptions import UsageError
 
@@ -73,5 +73,5 @@ def job_identity(environ: Mapping[str, str], api_url: str, *, sleep: Callable[[f
         return JobIdentity(IdentityToken.from_text(given), fetched=False, job_id=None)
     raise UsageError(
         "The CLI has no CI identity token. Run it in a CI job that may ask for one, or set "
-        f"{ID_TOKEN_VARIABLE}. On GitHub Actions, give the job the `id-token: write` permission."
+        f"{ID_TOKEN_VARIABLE}. {PERMISSION_ADVICE}"
     )

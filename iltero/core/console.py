@@ -98,6 +98,11 @@ def _silence(stream: Any) -> None:
         os.close(null)
 
 
+def silence_stdout() -> None:
+    """Stop writing to a stdout that cannot be written."""
+    _silence(sys.stdout)
+
+
 def silence_stderr() -> None:
     """Stop writing to a stderr that closed. Diagnostics are best-effort, so the exit code stays as it was."""
     _silence(sys.stderr)

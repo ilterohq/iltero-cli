@@ -316,7 +316,7 @@ def test_close_without_an_identity_token_sends_nothing(job: Path, monkeypatch: p
 def test_close_is_sent_again_with_a_new_identity_token_when_asked_to_wait(
     job: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("iltero.cloud.transport.random.uniform", lambda low, high: 0.0)
+    monkeypatch.setattr("iltero.cloud.status_answers.random.uniform", lambda low, high: 0.0)
     recorder = Recorder(json_response(503, {}, {"Retry-After": "0"}), json_response(200, close_answer()))
 
     def transport_for(api_url: str, environ: object, *, sleep: object) -> Transport:

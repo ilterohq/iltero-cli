@@ -29,7 +29,7 @@ def written_json(tmp_path: Path, name: str, document: Any) -> Path:
     return path
 
 
-NO_SCANS = ScanFilePaths(reports=(), package_lists=(), trivy_database_metadata={})
+NO_SCANS = ScanFilePaths(reports=(), package_lists=(), database_metadata={})
 
 
 def build_file_paths(**changes: Any) -> BuildFilePaths:

@@ -10,14 +10,15 @@ days, and credit you publicly if you wish.
 
 ## Supported versions
 
-Only the latest release receives security updates while the project is
+Only the latest final release receives security updates while the project is
 pre-1.0.
 
 ## How the CLI is built to be safe
 
 - **Offline unless linked.** Every command runs with no network, no token and no keyring, except `iltero run close`,
-  `iltero scanners install` and a check in a project linked to Iltero Platform. No option accepts a token. The CLI
-  masks credentials in every log and error message.
+  `iltero image statement`, `iltero keys fetch`, `iltero scanners install`, `iltero storage fetch` and a check in a
+  project linked to Iltero Platform. No option accepts a token. The CLI masks credentials in every log and error
+  message.
 - **Pinned, digest-checked programs.** The Open Policy Agent evaluator ships inside the platform wheel. The scanners
   that `iltero scanners install` downloads are pinned. The CLI checks each program against its SHA-256 digest
   and refuses one that does not match.

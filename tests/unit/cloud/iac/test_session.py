@@ -361,7 +361,7 @@ def test_a_job_without_an_identity_token_is_refused_before_any_request(monkeypat
 def test_the_stage_token_is_asked_again_with_a_new_identity_token_when_asked_to_wait(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("iltero.cloud.transport.random.uniform", lambda low, high: 0.0)
+    monkeypatch.setattr("iltero.cloud.status_answers.random.uniform", lambda low, high: 0.0)
     terms = _terms()
     server = _serve(monkeypatch, terms)
     answers = iter([json_response(429, {}, {"Retry-After": "0"})])

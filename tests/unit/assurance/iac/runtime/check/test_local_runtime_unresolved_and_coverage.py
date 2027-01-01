@@ -55,7 +55,7 @@ def test_the_unresolved_resources_are_byte_for_byte_the_contract_s(tmp_path: Pat
 def test_every_resource_resolves_to_no_unit_because_no_applied_identities_were_served(tmp_path: Path) -> None:
     reading = reading_of(tmp_path, FULL)
     document = unresolved_resources_of(reading, sample_run_id(reading))
-    assert [each.identity.value for each in document.resources] == list(reading.resource_arns)
+    assert [each.identity.value for each in document.resources] == list(reading.resource_names)
     assert {each.resolution.reason for each in document.resources} == {"no_applied_identities_served"}
     assert UnresolvedResources.model_validate(document.model_dump(mode="json", by_alias=True)) == document
 

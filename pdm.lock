@@ -5,7 +5,7 @@
 groups = ["default", "aws", "dev", "smoke"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.0"
-content_hash = "sha256:331bbe364d8757e63999a6c27609e4753c7155bf8dc76f65bde0247a9a102ee6"
+content_hash = "sha256:7183328d0b6553f34f45e36f596d523ecf120d154c44df7aa4fdfcfac2bbef86"
 
 [[metadata.targets]]
 requires_python = ">=3.11"
@@ -982,7 +982,7 @@ files = [
 
 [[package]]
 name = "iltero-schemas"
-version = "0.1.0"
+version = "0.2.0rc1"
 requires_python = ">=3.11"
 summary = "Shared contract for Iltero: schemas, canonicalization, assertion compiler and the pinned OPA evaluator"
 groups = ["default"]
@@ -993,8 +993,8 @@ dependencies = [
     "rfc8785>=0.1.4",
 ]
 files = [
-    {file = "iltero_schemas-0.1.0-py3-none-any.whl", hash = "sha256:82baf9d9432e5fe14b2bcf5d99dfa15e855b2c5837f9091abe821a3f28fe7609"},
-    {file = "iltero_schemas-0.1.0.tar.gz", hash = "sha256:fef68162d5fa16e8e485285172e39504bcf2b64cc54c45ced9f5e926e3da01c3"},
+    {file = "iltero_schemas-0.2.0rc1-py3-none-any.whl", hash = "sha256:671c6ca229bfd68cf135943645fb4141e12b38f709ef89d8084c63df59571f89"},
+    {file = "iltero_schemas-0.2.0rc1.tar.gz", hash = "sha256:f27faca32044e46c1fdc0815654671aa7eeef7f91eb0384b7bbea2a5d1d93741"},
 ]
 
 [[package]]

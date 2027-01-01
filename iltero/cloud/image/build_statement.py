@@ -25,7 +25,8 @@ from iltero.cloud.models.runs import RunStatementNotMade, RunStatementPending
 from iltero.cloud.runs.identity_call import with_job_identity
 from iltero.cloud.runs.statement import GET_RUN_STATEMENT
 from iltero.cloud.signing_keys_file import signing_keys_for_a_statement
-from iltero.cloud.transport import MAX_RETRY_WAIT_SECONDS, SERVER, Answered, Transport, linked_server_url
+from iltero.cloud.status_answers import MAX_RETRY_WAIT_SECONDS
+from iltero.cloud.transport import SERVER, Answered, Transport, linked_server_url
 from iltero.cloud.transport_errors import NotStoredError, RefusedError, ServerDefectError
 from iltero.config.schema import PlatformConfig
 from iltero.core.exceptions import InvalidInputError
