@@ -15,6 +15,7 @@ from iltero.assurance.scanners.pinned import PINNED_SCANNERS, PinnedScanner, pin
 from iltero.assurance.scanners.pinned.checkov import locked_wheels
 from iltero.assurance.scanners.pinned.registry import SIGNED_PROGRAM_SETTINGS, _signed_program, contract_lock_text
 from iltero.core.exceptions import EvaluatorError
+from iltero.core.subprocess import PINNED_PROGRAM_NAMES
 from tests.unit.assurance.scanners.pinned.fakes import signed_program_archive, signed_program_release
 
 
@@ -31,6 +32,11 @@ def test_every_signed_program_the_pin_holds_has_its_settings() -> None:
     """A signed program the pin gains is registered with no code change, so each one the contract names has settings."""
     assert set(SCANNER_PIN.programs) <= set(SIGNED_PROGRAM_SETTINGS)
     assert set(SIGNED_PROGRAM_SETTINGS) <= set(SCANNER_TOOLS)
+
+
+def test_the_programs_the_cli_may_start_are_the_signed_scanners() -> None:
+    """The list of programs is fixed in code, so a scanner registered alone never widens what the CLI may start."""
+    assert PINNED_PROGRAM_NAMES == frozenset(SIGNED_PROGRAM_SETTINGS)
 
 
 @pytest.mark.parametrize("tool", ["tfsec"], ids=["a scanner the contract does not name"])

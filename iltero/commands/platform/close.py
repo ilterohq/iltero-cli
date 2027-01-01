@@ -3,9 +3,13 @@
 Run it once, from a job that runs after every other job of the pipeline, and
 only when they succeeded. The CLI gets the job's own identity token from the
 CI system. The server closes the run of the job's pipeline run for the
-project's stack and the environment given, for the application a build run is
-about, or for the application and the environment of an image deploy run. A
-failed pipeline stays open, so its failed jobs can be re-run.
+project's stack and the environment given (its runtime check run with
+``--runtime-check``), for the application a build run is about, or for the
+application and the environment of an image deploy run. A failed pipeline
+stays open, so its failed jobs can be re-run.
+
+A runtime check's run is also closed after a failed check, but not while a
+record has no answer.
 """
 
 from __future__ import annotations
@@ -62,7 +66,7 @@ CLOSE_FILE: Final = "close.json"
 
 _ENVIRONMENT = typer.Option(
     "--environment",
-    help="The environment a run of the stack, or an image deploy run, deploys to.",
+    help="The environment of the run: the one a stack or an image is deployed to, or the one a runtime check read.",
     show_default=False,
     callback=validated(validate_environment_name, "--environment"),
 )
@@ -70,6 +74,11 @@ _APPLICATION = typer.Option(
     "--application",
     help="The name of the application, for a build run or an image deploy run.",
     show_default=False,
+)
+_RUNTIME_CHECK = typer.Option(
+    "--runtime-check",
+    help="Close the run of `iltero iac runtime check` for the stack in --environment. Without this option, the "
+    "command closes the run that deploys the stack.",
 )
 _OUT = typer.Option("--out", help="Keep the server's answer in this folder, as close.json.")
 
@@ -79,11 +88,13 @@ def close_command(
     application: Annotated[str | None, _APPLICATION] = None,
     config: Annotated[Path | None, CONFIG] = None,
     out: Annotated[Path | None, _OUT] = None,
+    runtime_check: Annotated[bool, _RUNTIME_CHECK] = False,
     output_format: Annotated[Format, FORMAT] = Format.TEXT,
 ) -> None:
     """Close a tracked run, which is a run the server opened, and list what each unit lacks.
 
-    Run it as the last job of the pipeline.
+    Run it as the last job of the pipeline. After `iltero iac runtime check`, add --runtime-check.
+    A runtime check's run is also closed after a failed check, but not while a record has no answer.
 
     The list holds each required assertion with no accepted result at a stage, and each required document never
     accepted. It also holds each stage the server accepted no record for, with what the server refused or could not
@@ -95,7 +106,9 @@ def close_command(
     stack_id = link.stack_id
     # The CLI creates the folder before it asks the server, so a folder it cannot write to stops the command first.
     out_dir = ensure_output_dir(out.expanduser().resolve(strict=False)) if out is not None else None
-    request = close_request(stack_id=stack_id, environment=environment, application=application)
+    request = close_request(
+        stack_id=stack_id, environment=environment, application=application, runtime_check=runtime_check
+    )
     url = api_url(link)
     with Transport(url, os.environ, sleep=time.sleep) as transport:
         answer, _ = with_job_identity(

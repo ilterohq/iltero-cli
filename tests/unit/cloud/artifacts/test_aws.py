@@ -25,7 +25,7 @@ from iltero.cloud.artifacts import aws
 from iltero.cloud.artifacts.aws import S3Storage
 from iltero.cloud.artifacts.protocol import ArtifactFile, StorageProvider, Stored
 from iltero.cloud.artifacts.registry import STORAGE_PROVIDERS
-from iltero.cloud.models.artifact_store import S3ArtifactStore
+from iltero.cloud.models.aws_artifact_store import S3ArtifactStore
 from iltero.core.exceptions import RecordNotSavedError, UsageError
 from tests.unit.cloud.conftest import RUN_ID, artifact_store
 

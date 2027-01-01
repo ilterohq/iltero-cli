@@ -65,6 +65,7 @@ def _facts(reading: KeptReading) -> RecordFacts:
         executor=provenance.executor,
         observed_at=provenance.observed_at,
         source_commit=provenance.source_commit,
+        identities_digests=[],
     )
 
 
@@ -97,7 +98,7 @@ def test_every_event_is_not_evaluated_and_names_no_policy_engine(tmp_path: Path)
 def test_a_resource_is_known_by_its_cloud_identifier_alone(tmp_path: Path) -> None:
     reading = reading_of(tmp_path, FULL)
     events = local_runtime_run(compiled_rds(), reading, provenance_for(reading)).events
-    assert sorted(event["subject"]["identities"][0]["value"] for event in events) == list(reading.resource_arns)
+    assert sorted(event["subject"]["identities"][0]["value"] for event in events) == list(reading.resource_names)
     assert {(item["scheme"], item["scope"]) for event in events for item in event["subject"]["identities"]} == {
         ("aws_arn", None)
     }
@@ -108,7 +109,7 @@ def test_an_assertion_that_selects_none_of_the_named_resources_gets_one_event_wi
     tmp_path: Path,
 ) -> None:
     reading = reading_of(tmp_path, NAMING_NO_SELECTED_CATEGORY)
-    assert reading.resource_arns
+    assert reading.resource_names
     events = local_runtime_run(compiled_rds(), reading, provenance_for(reading)).events
     assert [event["subject"] for event in events] == [{"kind": "resource", "key": None, "identities": []}]
 
@@ -135,7 +136,7 @@ def test_a_runtime_event_s_checked_content_names_the_deployed_resources(tmp_path
 def test_a_hidden_account_leaves_no_resource_to_name_and_reaches_no_event(tmp_path: Path) -> None:
     hiding = Redaction(policy_from_config(None), (ACCOUNT,), TOOL_RUN_DIGESTS)
     reading = reading_of(tmp_path, FULL, redaction=hiding)
-    assert ACCOUNT in json.dumps(RAW_REPORT) and reading.resource_arns == ()
+    assert ACCOUNT in json.dumps(RAW_REPORT) and reading.resource_names == ()
     run = local_runtime_run(compiled_rds(), reading, provenance_for(reading))
     assert [event["subject"]["key"] for event in run.events] == [None]
     assert ACCOUNT not in json.dumps(run.events)
@@ -166,7 +167,8 @@ def _reading_naming(tmp_path: Path, count: int) -> KeptReading:
     arns = [
         ":".join(("arn", "aws", "rds", "us-east-1", ACCOUNT, "db", f"database-{number:06d}")) for number in range(count)
     ]
-    return dataclasses.replace(base, contract_reading=base.contract_reading.model_copy(update={"resource_arns": arns}))
+    contract_reading = base.contract_reading.model_copy(update={"resource_identifiers": arns})
+    return dataclasses.replace(base, contract_reading=contract_reading)
 
 
 # The limit counts every evaluation: one for each resource an assertion selects, and one without a subject for an
@@ -268,7 +270,9 @@ def test_a_hidden_resource_beside_visible_ones_leaves_one_event_less(tmp_path: P
 def test_an_account_hidden_by_a_policy_path_leaves_no_resource_to_name(tmp_path: Path) -> None:
     policy = policy_from_config(RedactionConfig(additional_paths=["cloud.account.uid"], exempt_paths=[]))
     reading = reading_of(tmp_path, FULL, redaction=Redaction(policy, (), TOOL_RUN_DIGESTS))
-    assert reading.resource_arns == () and reading.scan is not None and reading.scan.observations.malformed_results == 3
+    assert (
+        reading.resource_names == () and reading.scan is not None and reading.scan.observations.malformed_results == 3
+    )
     run = local_runtime_run(compiled_rds(), reading, provenance_for(reading))
     assert [event["subject"]["key"] for event in run.events] == [None]
     assert ACCOUNT not in json.dumps(run.events)

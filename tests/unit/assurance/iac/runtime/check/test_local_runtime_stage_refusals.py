@@ -17,7 +17,7 @@ from iltero.assurance.car.records_to_compare import NO_RECORDS_TO_COMPARE
 from iltero.assurance.car.verified import verify_record
 from iltero.assurance.iac.runtime.check import evaluation_files as files_module
 from iltero.assurance.iac.runtime.check import events as events_module
-from iltero.assurance.iac.runtime.check import stage as stage_module
+from iltero.assurance.iac.runtime.check import record as record_module
 from iltero.assurance.iac.runtime.check.stage import RuntimeCheckInputs, assure_runtime_check
 from iltero.core.exceptions import EvaluatorError, InvalidInputError, UsageError
 from tests.signing_keys_helper import signing_keys_source
@@ -162,14 +162,14 @@ def test_a_record_over_the_size_record_verify_reads_is_refused_and_one_at_the_si
     first.mkdir()
     assure_runtime_check(stage_inputs(first, FULL))
     size = len((first / "out" / "units" / "database" / "car.json").read_bytes())
-    monkeypatch.setattr(stage_module, "MAX_MEMBER_BYTES", size - 1)
+    monkeypatch.setattr(record_module, "MAX_MEMBER_BYTES", size - 1)
     over = tmp_path / "over"
     over.mkdir()
     with pytest.raises(InvalidInputError, match="reads at most"):
         assure_runtime_check(stage_inputs(over, FULL))
     assert not (over / "out" / "units" / "database" / "car.json").exists()
     assert not (over / "out" / "run.json").exists()
-    monkeypatch.setattr(stage_module, "MAX_MEMBER_BYTES", size)
+    monkeypatch.setattr(record_module, "MAX_MEMBER_BYTES", size)
     exact = tmp_path / "exact"
     exact.mkdir()
     assure_runtime_check(stage_inputs(exact, FULL))

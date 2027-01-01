@@ -28,7 +28,7 @@ from iltero_schemas.scanner_check_mappings.iac.shipped import SHIPPED_MAPPING
 from iltero.assurance.iac.run.kept_scans import Redaction
 from iltero.assurance.iac.run.scanner_check_mappings import project_scanner_check_mapping
 from iltero.assurance.iac.runtime.check import reading as reading_module
-from iltero.assurance.iac.runtime.check.reading import KeptReading, keep_reading
+from iltero.assurance.iac.runtime.check.reading import KeptReading, check_reading, keep_reading, write_reading
 from iltero.assurance.redaction.policy import policy_from_config
 from iltero.assurance.run.digest_rule import TOOL_RUN_DIGESTS
 from iltero.assurance.run.layout import OutLayout
@@ -146,7 +146,7 @@ def test_the_empty_reading_is_byte_for_byte_the_contract_s_and_names_no_source(t
     assert kept.is_empty and kept.report_digest == EMPTY_READING_DIGEST and kept.report.source is None
     assert kept.kept_report == [] and (tmp_path / "out" / kept.report.path).read_bytes() == canonical_bytes([])
     assert kept.scan is None
-    assert (kept.read_at, kept.reading_covers, kept.resource_arns, kept.tool_version) == (None, (), (), None)
+    assert (kept.read_at, kept.reading_covers, kept.resource_names, kept.tool_version) == (None, (), (), None)
 
 
 def test_a_report_the_pipeline_gave_names_its_file_and_no_digest_in_a_local_run(tmp_path: Path) -> None:
@@ -180,10 +180,10 @@ def test_observations_and_the_reading_are_the_ones_the_kept_copy_gives(tmp_path:
     assert read_prowler(on_disk, mapped, source) == kept.scan.observations
     assert kept.kept_report == on_disk
     reading = prowler_reading(on_disk, mapped)
-    assert (kept.read_at, kept.reading_covers, kept.resource_arns) == (
+    assert (kept.read_at, kept.reading_covers, kept.resource_names) == (
         reading.read_at,
         (reading.covers,),
-        tuple(reading.resource_arns),
+        tuple(reading.resource_identifiers),
     )
     written = json.loads((tmp_path / "out" / str(kept.scan.observations_path)).read_bytes())
     assert written == kept.scan.observations.model_dump(mode="json", by_alias=True)
@@ -197,7 +197,7 @@ def test_a_hidden_account_reaches_no_file_and_no_value_of_the_result(tmp_path: P
     assert (
         ACCOUNT not in repr(kept) and ACCOUNT not in json.dumps(kept.kept_report) and ACCOUNT not in str(kept.redaction)
     )
-    assert kept.reading_covers == () and kept.resource_arns == ()
+    assert kept.reading_covers == () and kept.resource_names == ()
     assert kept.scan.redacted_values and sum(kept.scan.redacted_values.values()) > 0
     assert ACCOUNT not in kept.scan.observations.model_dump_json()
 
@@ -214,7 +214,7 @@ def test_an_account_field_and_resource_names_the_project_policy_hides_reach_no_f
     findings: list[dict[str, Any]] = kept.kept_report
     assert all(is_redaction_marker(finding["cloud"]["account"]["uid"]) for finding in findings)
     assert all(is_redaction_marker(finding["resources"][0]["uid"]) for finding in findings)
-    assert kept.reading_covers == () and kept.resource_arns == ()
+    assert kept.reading_covers == () and kept.resource_names == ()
     assert not any(ACCOUNT.encode() in data for data in _written(tmp_path).values())
     for shown in (
         repr(kept),
@@ -294,7 +294,7 @@ def test_a_scanner_version_the_mapping_does_not_allow_is_kept_and_decides_nothin
     kept = _keep(tmp_path, report)
     assert kept.tool_version == "5.54.0"
     checks = ScannerChecks.model_validate(_prowler_check(SHIPPED_MAPPING))
-    identity = read_identity_named("aws", kept.resource_arns[0])
+    identity = read_identity_named("aws", kept.resource_names[0])
     verdicts = deployed_resource_verdicts(checks, kept.scan.observations, [identity])
     assert {verdict.status_reason for verdict in verdicts.values()} == {"scanner_version_not_allowed"}
     assert {verdict.status for verdict in verdicts.values()} == {"not_evaluated"}
@@ -442,4 +442,34 @@ def test_mappings_that_name_no_check_of_the_scanner_are_refused(
     monkeypatch.setattr(reading_module, "checks_to_run", none)
     with pytest.raises(InvalidInputError, match="No scanner check mapping"):
         keep_reading(_files(tmp_path), tool="prowler", report=None, project_mapping=None, redaction=NO_SECRETS)
+    assert _nothing_written(tmp_path)
+
+
+@pytest.mark.parametrize("given", [True, False], ids=["a report", "the empty reading"])
+def test_checking_a_reading_writes_no_file(tmp_path: Path, given: bool) -> None:
+    report = _given(tmp_path, RAW_REPORT) if given else None
+    check_reading(
+        _files(tmp_path), tool="prowler", report=report, project_mapping=None, redaction=NO_SECRETS, served_mapping=None
+    )
+    assert _nothing_written(tmp_path)
+
+
+def test_writing_a_checked_reading_no_longer_reads_the_report_file(tmp_path: Path) -> None:
+    path = _given(tmp_path, RAW_REPORT)
+    checked = check_reading(
+        _files(tmp_path), tool="prowler", report=path, project_mapping=None, redaction=NO_SECRETS, served_mapping=None
+    )
+    path.unlink()
+    kept = write_reading(_files(tmp_path), checked)
+    assert (tmp_path / "out" / kept.report.path).is_file()
+    assert kept.kept_report == checked.kept_report
+
+
+def test_a_checked_reading_is_not_written_at_another_stage(tmp_path: Path) -> None:
+    checked = check_reading(
+        _files(tmp_path), tool="prowler", report=None, project_mapping=None, redaction=NO_SECRETS, served_mapping=None
+    )
+    plan = StageFiles(OutLayout(tmp_path / "out", "database"), Stage.PLAN, OBSERVED_AT)
+    with pytest.raises(EvaluatorError, match="runtime stage"):
+        write_reading(plan, checked)
     assert _nothing_written(tmp_path)

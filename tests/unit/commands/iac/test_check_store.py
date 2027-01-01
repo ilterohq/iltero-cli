@@ -21,7 +21,8 @@ from iltero.cloud.artifacts import aws
 from iltero.cloud.artifacts.aws import AWS_S3
 from iltero.cloud.artifacts.protocol import ArtifactFile, Stored
 from iltero.cloud.artifacts.store import NO_STORE, UPLOAD_SKIPPED, store_stage, upload_may_follow
-from iltero.cloud.models.artifact_store import ArtifactStore, S3ArtifactStore
+from iltero.cloud.models.artifact_store import ArtifactStore
+from iltero.cloud.models.aws_artifact_store import S3ArtifactStore
 from iltero.cloud.submit import UploadReport
 from iltero.commands._check_output import CheckOutput
 from iltero.commands._params import Format

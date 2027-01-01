@@ -59,6 +59,7 @@ from iltero.cloud.models.ingest import (
     document_digest,
 )
 from iltero.cloud.multipart import MultipartBody
+from iltero.cloud.receipts import RECEIPTS_DIR, keep_answer
 from iltero.cloud.record_files import (
     ListedFile,
     check_file_answers,
@@ -79,10 +80,8 @@ from iltero.cloud.upload_routes import (
 )
 from iltero.core.exceptions import IlteroError, IntegrityError, RecordNotSavedError, contract_problems
 from iltero.core.exit_codes import ExitCode, highest
-from iltero.core.fs import atomic_write_private, ensure_output_dir, read_capped
+from iltero.core.fs import read_capped
 
-# Where a stage keeps the server's answers to its uploads, one file per answer, under the stage's directory.
-RECEIPTS_DIR: Final = "uploads"
 # The largest record the CLI reads back to compare with what it sends.
 _RECORD_CAP: Final = 64 * 1024 * 1024
 
@@ -216,11 +215,7 @@ class _Upload:
         """Keep the answer, check it against the bytes sent and the ``digests`` of what they hold, and act on each
         result."""
         answer = exchange.answer
-        atomic_write_private(
-            ensure_output_dir(self.receipts) / f"{answer.submission_id}.json",
-            canonical_bytes({"route": route.name, **answer.model_dump(mode="json", by_alias=True)}),
-            durable=True,
-        )
+        keep_answer(self.receipts, route.name, answer, answer.submission_id)
         try:
             check_answers(exchange.sent, digests, answer)
         except ValueError as exc:

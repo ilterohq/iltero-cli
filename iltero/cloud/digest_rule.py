@@ -19,6 +19,9 @@ from iltero.core.logging import get_sensitive_filter
 
 # Why a key the server sent was refused. It never holds the text, which may be a real key with one character wrong.
 _NOT_A_KEY = "The run digest key is not in the form the contract requires."
+# A fixed digest that belongs to no file. Two keys are the same when they give the same result for it, so the keys
+# themselves are never compared.
+_DIGEST_TO_COMPARE_KEYS_WITH = "sha256:" + "0" * 64
 
 
 def run_digest_key(text: object) -> RunDigestKey:
@@ -52,6 +55,10 @@ class KeyedDigests:
 
     def __repr__(self) -> str:
         return "<KeyedDigests>"
+
+    def has_same_key_as(self, other: KeyedDigests) -> bool:
+        """Whether ``other`` is keyed with the same key."""
+        return self.given_file(_DIGEST_TO_COMPARE_KEYS_WITH) == other.given_file(_DIGEST_TO_COMPARE_KEYS_WITH)
 
     def plan(self, tool: IacTool, document: Any, kept_copy: Callable[[], Any]) -> tuple[str, str]:
         return keyed_plan_digest(tool, document, self._key), KEYED_PLAN_DIGEST_VERSIONS[tool]

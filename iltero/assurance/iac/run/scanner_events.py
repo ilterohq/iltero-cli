@@ -102,7 +102,7 @@ def scanner_events(
         digest = mapped.scanner_checks_digest(checks)
         for address in sorted(subjects):
             events.append(
-                _event(
+                scanner_event(
                     run,
                     stage,
                     assertion,
@@ -127,7 +127,7 @@ def _exception(
     return None if found is None else found.model_dump(mode="json")
 
 
-def _event(
+def scanner_event(
     run: RunProvenance,
     stage: Stage,
     assertion: CompiledAssertion,
@@ -138,6 +138,11 @@ def _event(
     subject: dict[str, Any],
     local_exception: dict[str, Any] | None,
 ) -> dict[str, Any]:
+    """The event of one verdict that the scanner checks entry ``checks`` gives ``assertion`` about ``subject``.
+
+    ``observed`` holds the observations of the tool's kept report, or is ``None`` when a required tool gave none.
+    ``checks_digest`` names the entry.
+    """
     ran = {
         "engine": checks.tool,
         # A required scanner that gave no report has no version to name.

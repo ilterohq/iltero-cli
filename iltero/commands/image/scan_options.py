@@ -10,10 +10,16 @@ from pathlib import Path
 
 import typer
 from iltero_schemas.models.image.scanner_tools import IMAGE_SCANNER_TOOLS
+from iltero_schemas.models.image.served_databases import SCANNER_WORDS
 from iltero_schemas.models.image.vulnerability_scans import MAX_VULNERABILITY_DATABASE_AGE_LIMIT_DAYS
 
+from iltero.assurance.image.vulnerability_scanners.registry import DATABASE_METADATA_TOOL, PACKAGE_LIST_TOOL
 from iltero.commands._params import Format, validated
 from iltero.core.validation import validate_unit_name
+
+# The scanner that writes a package list, and the one whose database metadata is given, as the help names them.
+_LISTING_SCANNER = SCANNER_WORDS[PACKAGE_LIST_TOOL]
+_METADATA_SCANNER = SCANNER_WORDS[DATABASE_METADATA_TOOL]
 
 IMAGE = typer.Option(
     "--image",
@@ -50,16 +56,18 @@ SCANNER_REPORT = typer.Option(
 )
 SCANNER_PACKAGE_LIST = typer.Option(
     "--scanner-package-list",
-    help="The CycloneDX package list Grype wrote beside a Grype report. Repeatable.",
+    help=f"The CycloneDX package list {_LISTING_SCANNER} wrote beside a {_LISTING_SCANNER} report. Repeatable.",
     readable=False,
 )
 VULNERABILITY_DATABASE_METADATA = typer.Option(
     "--vulnerability-database-metadata",
-    help="The metadata.json of the Trivy vulnerability database the scan used.",
+    help=f"The metadata.json of the {_METADATA_SCANNER} vulnerability database the scan used.",
     readable=False,
 )
 JAVA_DATABASE_METADATA = typer.Option(
-    "--java-database-metadata", help="The metadata.json of the Trivy Java database the scan used.", readable=False
+    "--java-database-metadata",
+    help=f"The metadata.json of the {_METADATA_SCANNER} Java database the scan used.",
+    readable=False,
 )
 AGE_LIMIT_DAYS = typer.Option(
     "--vulnerability-database-age-limit-days",

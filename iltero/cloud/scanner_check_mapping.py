@@ -1,8 +1,8 @@
 """Downloading the scanner check mapping a run of a stack pinned, and trusting it only after every check passes.
 
 A scanner check mapping says which checks of which scanner decide an assertion. In a run the server opened, a plan
-stage that runs scanners reads their reports with the mapping the server pinned when the run opened, and with no
-other. Before the CLI reads any report with it, it checks, in order:
+stage that runs scanners, and the runtime stage of a runtime check, read scanner reports with the mapping the server
+pinned when the run opened, and with no other. Before the CLI reads any report with it, it checks, in order:
 
 1. The contract package's own check passes. The descriptor names a key the signing keys file lists, the mapping is
    one of Iltero's, and its digest is the digest of its content.

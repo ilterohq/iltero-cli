@@ -49,8 +49,8 @@ NOT_LISTED_NOTE: Final = (
 )
 STORED_NOTE: Final = "A run statement does not say which files were stored."
 LIMIT_NOTE: Final = (
-    "The size limit of {limit} was reached, so the remaining files were not looked at. Exit 5 does not rule out "
-    "files that differ."
+    "The size limit of {limit} was reached, so the remaining files were not looked at. Files that differ "
+    "may be among them."
 )
 NO_RUNS_NOTE: Final = "The audit package has no runs, so there was nothing to fetch."
 CHECK_LOCATION_NOTE: Final = "No file was found. Check that --from is the folder above the run folders."

@@ -38,6 +38,14 @@ COMMANDS_MAY_IMPORT_FROM_CLOUD = {
         "iltero.cloud.submit",
         "iltero.cloud.artifacts.store",
     ),
+    # The runtime check is recorded only in a run on the server: it opens the run and sends each unit's record. Its
+    # output module reads only what became of the upload.
+    Path("commands/iac/runtime.py"): (
+        "iltero.cloud.iac.runtime_session",
+        "iltero.cloud.iac.runtime_inputs",
+        "iltero.cloud.iac.runtime_upload",
+    ),
+    Path("commands/iac/runtime_output.py"): ("iltero.cloud.iac.runtime_answers",),
     Path("commands/image/build.py"): ("iltero.cloud.image.build_session",),
     Path("commands/image/statement.py"): ("iltero.cloud.image.build_statement", "iltero.cloud.signing_keys_file"),
     # The keys command downloads the server's signing keys file. It needs no token.

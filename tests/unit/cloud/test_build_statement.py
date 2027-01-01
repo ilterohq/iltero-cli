@@ -22,7 +22,7 @@ from iltero.cloud.image.build_statement import (
 )
 from iltero.cloud.models.runs import RunStatementNotMade, RunStatementPending
 from iltero.cloud.runs.statement import GET_RUN_STATEMENT
-from iltero.cloud.transport import MAX_RETRY_WAIT_SECONDS
+from iltero.cloud.status_answers import MAX_RETRY_WAIT_SECONDS
 from iltero.cloud.transport_errors import NotStoredError, RefusedError, ServerDefectError
 from iltero.core.exceptions import InvalidInputError
 from tests.unit.cloud.conftest import (

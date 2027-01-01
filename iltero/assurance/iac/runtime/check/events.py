@@ -48,24 +48,32 @@ def local_runtime_run(compiled: CompiledSet, reading: KeptReading, run: RunProve
     """
     assertions = ordered_for_stage(compiled, Stage.RUNTIME)
     named = {assertion.stem: _named_by(assertion, reading) for assertion in assertions}
-    listed = sum(max(1, len(arns)) for arns in named.values())
-    if listed > MAX_EVALUATIONS:
-        raise InvalidInputError(
-            f"The check would list {listed} evaluations, and a runtime check may list at most {MAX_EVALUATIONS}."
-        )
+    refuse_too_many_evaluations(
+        sum(max(1, len(names)) for names in named.values()),
+        "Declare fewer assertions, or give a report of fewer resources.",
+    )
     inputs = RunInputs(compiled, None, None, run)
     events = [
-        _event(inputs, assertion, _subject_of(assertion, arn, reading))
+        _event(inputs, assertion, _subject_of(assertion, name, reading))
         for assertion in assertions
-        for arn in _one_each(named[assertion.stem])
+        for name in _one_each(named[assertion.stem])
     ]
     counts = Counter(event["evaluation"]["status"] for event in events)
-    return checked_run(Stage.RUNTIME, events, counts, {stem: len(arns) for stem, arns in named.items()}, [], 0)
+    return checked_run(Stage.RUNTIME, events, counts, {stem: len(names) for stem, names in named.items()}, [], 0)
 
 
-def _one_each(arns: list[str]) -> list[str | None]:
-    """``arns``, each once, or a single ``None`` when there are none: the assertion's one event without a subject."""
-    return [*arns] if arns else [None]
+def refuse_too_many_evaluations(listed: int, next_step: str) -> None:
+    """Refuse a stage that would list more evaluations than the contract allows one runtime stage."""
+    if listed > MAX_EVALUATIONS:
+        raise InvalidInputError(
+            f"The check would list {listed} evaluations, and a runtime check may list at most {MAX_EVALUATIONS}. "
+            f"{next_step}"
+        )
+
+
+def _one_each(names: list[str]) -> list[str | None]:
+    """``names``, each once, or a single ``None`` when there are none: the assertion's one event without a subject."""
+    return [*names] if names else [None]
 
 
 def _named_by(assertion: CompiledAssertion, reading: KeptReading) -> list[str]:
@@ -75,11 +83,11 @@ def _named_by(assertion: CompiledAssertion, reading: KeptReading) -> list[str]:
     return named_of_a_selected_type(assertion.declared_target, reading.contract_reading, SHIPPED_CATEGORY_TABLE)
 
 
-def _subject_of(assertion: CompiledAssertion, arn: str | None, reading: KeptReading) -> dict[str, Any]:
-    """The subject of an event: the resource ``arn`` names, or none when the assertion selects no named resource."""
-    if arn is None or reading.contract_reading is None:
+def _subject_of(assertion: CompiledAssertion, name: str | None, reading: KeptReading) -> dict[str, Any]:
+    """The subject of an event: the resource called ``name``, or none when the assertion selects no named resource."""
+    if name is None or reading.contract_reading is None:
         return no_subject(assertion.target.kind)
-    read = read_identity_named(reading.contract_reading.covers.provider, arn)
+    read = read_identity_named(reading.contract_reading.covers.provider, name)
     identity = Identity(scheme=read.scheme, value=read.value)
     return {
         "kind": "resource",

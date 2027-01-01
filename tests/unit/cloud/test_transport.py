@@ -16,10 +16,9 @@ from iltero_schemas.models.common.base import StrictModel
 from iltero.cloud.credentials import IdentityToken, RunToken
 from iltero.cloud.retry_after import retry_after_seconds
 from iltero.cloud.route import Route
+from iltero.cloud.status_answers import MAX_RETRY_WAIT_SECONDS, RETRY_JITTER_SECONDS
 from iltero.cloud.transport import (
     MAX_ATTEMPTS,
-    MAX_RETRY_WAIT_SECONDS,
-    RETRY_JITTER_SECONDS,
     SERVER,
     Transport,
     linked_server_url,

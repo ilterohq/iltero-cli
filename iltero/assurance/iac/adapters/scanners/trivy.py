@@ -33,7 +33,7 @@ class Trivy:
     def input_kind(self) -> InputKind:
         return "plan"
 
-    def load(self, path: Path, known: list[str]) -> LoadedReport:
+    def load(self, path: Path, known: list[str], *, named: str | None = None) -> LoadedReport:
         loaded = load_json(path, max_bytes=MAX_REPORT_BYTES)
         # The contract's list of known checks is read only for Prowler; this tool ignores it.
         kept = kept_report(TOOL, loaded.document, [])

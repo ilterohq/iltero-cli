@@ -27,8 +27,8 @@ from iltero.assurance.run.explain import plural, reason_sentence
 
 # The engine a record names when no evaluator ran.
 NO_ENGINE = "none"
-# How the report names each evaluator a record names. A scanner not listed here is named with a capital letter.
-ENGINE_NAMES = {"opa": "OPA", "checkov": "Checkov", "trivy": "Trivy"}
+# How the report names each evaluator a record names. An evaluator not listed here is named with a capital letter.
+ENGINE_NAMES = {"opa": "OPA"}
 
 
 def engine_name(engine: str) -> str:

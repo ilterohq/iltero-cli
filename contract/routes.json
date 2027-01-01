@@ -9,6 +9,19 @@
     "AppliedIdentities": {
       "contract_model": "iltero_schemas.models.iac.applied_identities.AppliedIdentities"
     },
+    "AppliedIdentitiesScope": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "pattern": "^[a-z0-9_][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "type": "object"
+    },
     "ApplyJobDetails": {
       "contract_model": "iltero_schemas.models.iac.apply_job_details.ApplyJobDetails"
     },
@@ -379,8 +392,7 @@
             "plan",
             "pre_deploy",
             "post_deploy",
-            "post_verify",
-            "runtime"
+            "post_verify"
           ],
           "type": "string"
         },
@@ -1253,6 +1265,16 @@
     "ReviewStartingPointNotInHistory": {
       "contract_model": "iltero_schemas.models.common.commit_review.ReviewStartingPointNotInHistory"
     },
+    "RunCloseAnswer": {
+      "oneOf": [
+        {
+          "$ref": "#/models/RunCloseResponse"
+        },
+        {
+          "$ref": "#/models/RuntimeCheckRunCloseResponse"
+        }
+      ]
+    },
     "RunCloseNotStated": {
       "additionalProperties": false,
       "properties": {
@@ -1285,6 +1307,9 @@
       "anyOf": [
         {
           "$ref": "#/models/ChangeRunCloseRequest"
+        },
+        {
+          "$ref": "#/models/RuntimeCheckRunCloseRequest"
         },
         {
           "$ref": "#/models/BuildRunCloseRequest"
@@ -1672,7 +1697,8 @@
         "type": {
           "enum": [
             "change",
-            "build"
+            "build",
+            "runtime_check"
           ],
           "type": "string"
         },
@@ -1820,6 +1846,9 @@
           "$ref": "#/models/ChangeRunTokenRequest"
         },
         {
+          "$ref": "#/models/RuntimeCheckRunTokenRequest"
+        },
+        {
           "$ref": "#/models/BuildRunTokenRequest"
         },
         {
@@ -1956,6 +1985,556 @@
         "served_exceptions",
         "units_without_applied_identities",
         "current_units_known_from"
+      ],
+      "type": "object"
+    },
+    "RuntimeCheckRunCloseRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "environment_key": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,49}$",
+          "type": "string"
+        },
+        "stack_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "type": {
+          "const": "runtime_check",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stack_id",
+        "environment_key",
+        "type"
+      ],
+      "type": "object"
+    },
+    "RuntimeCheckRunCloseResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "iltero.com/v1",
+          "type": "string"
+        },
+        "application_key": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,49}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "closed_at": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+          "type": "string"
+        },
+        "environment_key": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,49}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "RunClosure",
+          "type": "string"
+        },
+        "missing_documents": {
+          "items": {
+            "$ref": "#/models/MissingDocument"
+          },
+          "maxItems": 384,
+          "type": "array"
+        },
+        "missing_documents_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "not_evaluated": {
+          "items": {
+            "$ref": "#/models/NotEvaluatedAssertion"
+          },
+          "maxItems": 1000,
+          "type": "array"
+        },
+        "not_evaluated_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "stack_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage_gaps": {
+          "items": {
+            "$ref": "#/models/StageGap"
+          },
+          "maxItems": 320,
+          "type": "array"
+        },
+        "stage_gaps_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "const": "closed",
+          "type": "string"
+        },
+        "type": {
+          "const": "runtime_check",
+          "type": "string"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/models/UnitClosure"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "upload_budget_exceeded": {
+          "anyOf": [
+            {
+              "$ref": "#/models/UploadBudgetExceeded"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "run_id",
+        "stack_id",
+        "environment_key",
+        "application_key",
+        "status",
+        "closed_at",
+        "not_evaluated_count",
+        "not_evaluated",
+        "missing_documents_count",
+        "missing_documents",
+        "stage_gaps_count",
+        "stage_gaps",
+        "upload_budget_exceeded",
+        "units",
+        "type"
+      ],
+      "type": "object"
+    },
+    "RuntimeCheckRunTokenRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "environment_key": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,49}$",
+          "type": "string"
+        },
+        "stack_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "stage": {
+          "const": "runtime",
+          "type": "string"
+        },
+        "unit": {
+          "pattern": "^[a-z0-9_][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stack_id",
+        "environment_key",
+        "unit",
+        "stage"
+      ],
+      "type": "object"
+    },
+    "RuntimeEventResult": {
+      "additionalProperties": false,
+      "properties": {
+        "conflicts_with": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "different_content_kept_in_this_attempt": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "duplicate",
+            "conflict",
+            "rejected",
+            "invalid"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "stage_mismatch",
+                "stage_not_allowed",
+                "bundle_not_in_run_settings",
+                "run_mismatch",
+                "assertion_not_in_required_set",
+                "assertion_version_mismatch",
+                "unit_limit_reached",
+                "event_limit_reached",
+                "schema_invalid",
+                "run_settings_mismatch",
+                "reply_not_from_server",
+                "applied_plan_not_named",
+                "address_not_in_reported_plan_addresses",
+                "plan_differs_from_pinned_plan",
+                "plan_differs_from_plan_stage",
+                "plan_stage_record_missing",
+                "plan_stage_not_from_this_token",
+                "image_differs_from_pinned_image",
+                "pre_deploy_record_missing",
+                "pre_deploy_differs_from_pre_deploy_stage",
+                "post_deploy_differs_from_post_deploy_stage",
+                "evaluation_input_does_not_hold",
+                "policy_results_differ_from_the_server",
+                "assertion_not_in_the_served_bundle",
+                "policy_evaluation_exceeded_the_server_budget",
+                "resource_categories_differ_from_the_server",
+                "expected_stages_differ_from_run",
+                "required_checks_differ_from_run",
+                "repository_differs_from_run",
+                "environment_differs_from_run",
+                "project_directory_differs_from_stack",
+                "project_directory_differs_from_run",
+                "commit_differs_from_run",
+                "project_tree_differs_from_run",
+                "enforcement_mode_differs_from_run",
+                "status_differs_from_served_reply",
+                "deployment_not_recorded",
+                "post_verify_window_closed",
+                "deployment_differs_from_post_deploy",
+                "another_deployment_began",
+                "state_not_read_after_apply",
+                "approvals_differ_from_served",
+                "build_differs_from_accepted_build",
+                "scan_settings_differ_from_run",
+                "served_exceptions_not_served_to_run",
+                "served_exceptions_differ_from_served",
+                "assertions_outside_the_activity_differ",
+                "files_not_sent_with_record",
+                "no_kept_files_for_scanner_results",
+                "kept_file_holds_a_hidden_value",
+                "kept_file_differs_from_the_record",
+                "kept_file_missing_or_unreadable",
+                "server_could_not_check_kept_files",
+                "scanner_results_differ_from_the_server",
+                "scanner_result_not_required_miscounted",
+                "served_exceptions_differ_from_the_server",
+                "scanner_runs_differ_from_pin",
+                "scanner_pin_changed_since_run_opened"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "kept_files_do_not_match",
+                "scanner_documents_for_an_empty_reading",
+                "applied_identities_differ",
+                "unresolved_resources_differ",
+                "reading_of_an_account_not_expected",
+                "scanner_report_refused"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "outcome",
+        "reason",
+        "event_id",
+        "event_digest",
+        "conflicts_with",
+        "different_content_kept_in_this_attempt"
+      ],
+      "type": "object"
+    },
+    "RuntimeFileQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "runtime_report",
+            "runtime_observations",
+            "runtime_unresolved",
+            "runtime_evaluations",
+            "runtime_resolutions"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit": {
+          "pattern": "^[a-z0-9_][a-z0-9_-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "name"
+      ],
+      "type": "object"
+    },
+    "RuntimeFileReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "enum": [
+            "received",
+            "duplicate"
+          ],
+          "type": "string"
+        },
+        "apiVersion": {
+          "const": "iltero.com/v1",
+          "type": "string"
+        },
+        "body_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "kind": {
+          "const": "RuntimeFileReceipt",
+          "type": "string"
+        },
+        "received_at": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "submission_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "submission_id",
+        "received_at",
+        "body_digest",
+        "size",
+        "answer"
+      ],
+      "type": "object"
+    },
+    "RuntimeRecordAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "iltero.com/v1",
+          "type": "string"
+        },
+        "kind": {
+          "const": "RuntimeRecordAnswer",
+          "type": "string"
+        },
+        "not_checked_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "check_did_not_finish",
+                "run_ended_before_check"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/models/RuntimeSubmissionOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "refused",
+            "not_checked"
+          ],
+          "type": "string"
+        },
+        "submission_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "submission_id",
+        "status",
+        "outcome",
+        "not_checked_reason"
+      ],
+      "type": "object"
+    },
+    "RuntimeRecordPending": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "iltero.com/v1",
+          "type": "string"
+        },
+        "body_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "kind": {
+          "const": "RuntimeRecordPending",
+          "type": "string"
+        },
+        "received_at": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+          "type": "string"
+        },
+        "retry_after_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "submission_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "submission_id",
+        "received_at",
+        "body_digest",
+        "retry_after_seconds"
+      ],
+      "type": "object"
+    },
+    "RuntimeSubmissionOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "iltero.com/v1",
+          "type": "string"
+        },
+        "body_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "kind": {
+          "const": "SubmissionOutcome",
+          "type": "string"
+        },
+        "received_at": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/models/RuntimeEventResult"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "submission_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "kind",
+        "submission_id",
+        "received_at",
+        "body_digest",
+        "results"
       ],
       "type": "object"
     },
@@ -2328,7 +2907,7 @@
   "paths_are_relative_to": "ILTERO_API_URL",
   "routes": [
     {
-      "answer": "#/models/RunCloseResponse",
+      "answer": "#/models/RunCloseAnswer",
       "answer_is_file": false,
       "credential": "ci_identity_token",
       "method": "POST",
@@ -2344,6 +2923,26 @@
         400,
         401,
         409,
+        429,
+        503
+      ],
+      "success": 200,
+      "with_files": null
+    },
+    {
+      "answer": null,
+      "answer_is_file": true,
+      "credential": "run_token",
+      "method": "GET",
+      "name": "get_applied_identities",
+      "other_answers": {},
+      "path": "assurance/runtime/identities",
+      "query": "#/models/AppliedIdentitiesScope",
+      "request": null,
+      "statuses": [
+        200,
+        401,
+        404,
         429,
         503
       ],
@@ -2434,6 +3033,29 @@
         202,
         401,
         409,
+        429,
+        503
+      ],
+      "success": 200,
+      "with_files": null
+    },
+    {
+      "answer": "#/models/RuntimeRecordAnswer",
+      "answer_is_file": false,
+      "credential": "run_token",
+      "method": "GET",
+      "name": "get_runtime_record_answer",
+      "other_answers": {
+        "202": "#/models/RuntimeRecordPending"
+      },
+      "path": "assurance/runtime/records/{submission_id}",
+      "query": null,
+      "request": null,
+      "statuses": [
+        200,
+        202,
+        401,
+        404,
         429,
         503
       ],
@@ -2568,6 +3190,58 @@
         200,
         400,
         401,
+        411,
+        413,
+        429,
+        503
+      ],
+      "success": 200,
+      "with_files": null
+    },
+    {
+      "answer": "#/models/RuntimeFileReceipt",
+      "answer_is_file": false,
+      "credential": "run_token",
+      "method": "POST",
+      "name": "upload_runtime_file",
+      "other_answers": {},
+      "path": "assurance/runtime/files",
+      "query": "#/models/RuntimeFileQuery",
+      "request": null,
+      "statuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409,
+        411,
+        413,
+        422,
+        429,
+        503
+      ],
+      "success": 200,
+      "with_files": null
+    },
+    {
+      "answer": "#/models/RuntimeRecordAnswer",
+      "answer_is_file": false,
+      "credential": "run_token",
+      "method": "POST",
+      "name": "upload_runtime_record",
+      "other_answers": {
+        "202": "#/models/RuntimeRecordPending"
+      },
+      "path": "assurance/runtime/records",
+      "query": null,
+      "request": "#/models/CAR",
+      "statuses": [
+        200,
+        202,
+        400,
+        401,
+        404,
         411,
         413,
         429,

@@ -1,6 +1,6 @@
 [project]
 name = "iltero-cli"
-version = "0.8.0"
+version = "0.9.0rc1"
 description = "Iltero CLI - verifiable assurance records for infrastructure changes"
 authors = [{name = "Iltero Team"}]
 requires-python = ">=3.11"
@@ -44,7 +44,7 @@ dependencies = [
     "packaging>=24.2",            # the wheel platforms this Python can install, to choose a pinned scanner's hash lock
     # The shared contract (schemas, canonicalization, compiler, OPA pin). Exact,
     # because the evaluator pin the wheel was built against lives in that version.
-    "iltero-schemas==0.1.0",
+    "iltero-schemas==0.2.0rc1",
     # Floors on transitive dependencies with published advisories. The lock
     # already resolves above them; the floors protect `pip install iltero-cli`.
     "idna>=3.15",                                        # via httpx; PYSEC-2026-215

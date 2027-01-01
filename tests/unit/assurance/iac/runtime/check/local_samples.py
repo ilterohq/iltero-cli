@@ -118,10 +118,14 @@ def compiled_for_the_plan_only() -> CompiledSet:
     return _as_the_samples_were_made(compile_all(loaded, (), ()))
 
 
+# The version of the contract the samples name as the one that compiled their assertions.
+_SAMPLES_CONTRACT_VERSION = "0.1.0"
+
+
 def _as_the_samples_were_made(compiled: CompiledSet) -> CompiledSet:
-    """The samples were made from an editable checkout of the contract, so the set says so, whatever way the contract
-    is installed here."""
-    return dataclasses.replace(compiled, contract=ContractIdentity(compiled.contract.version, "editable", None))
+    """The samples were made with one version of the contract, from an editable checkout. The set says so, whichever
+    version is installed here and however it was installed."""
+    return dataclasses.replace(compiled, contract=ContractIdentity(_SAMPLES_CONTRACT_VERSION, "editable", None))
 
 
 def compiled_rds() -> CompiledSet:

@@ -116,7 +116,7 @@ def image_build_change(
             if commit is None or metadata is None
             else {
                 "commit": commit,
-                "read_from": "buildx_provenance",
+                "read_from": files.build_commit_read_from,
                 "evidence_ref": metadata,
                 "verification": "not_verified",
             },

@@ -95,7 +95,7 @@ def test_the_close_names_the_stack_and_the_environment_and_sends_the_identity_to
     answer = close_run(
         recorder.transport(),
         identity_token,
-        close_request(stack_id=STACK_ID, environment="production", application=None),
+        close_request(stack_id=STACK_ID, environment="production", application=None, runtime_check=False),
     )
     request = recorder.requests[0]
     assert (request.method, request.url.path) == ("POST", "/v1/runs/close")
@@ -106,7 +106,7 @@ def test_the_close_names_the_stack_and_the_environment_and_sends_the_identity_to
 
 def test_a_refused_close_says_which_job_may_close_the_run(identity_token: IdentityToken) -> None:
     recorder = Recorder(json_response(401, {}))
-    request = close_request(stack_id=STACK_ID, environment="production", application=None)
+    request = close_request(stack_id=STACK_ID, environment="production", application=None, runtime_check=False)
     with pytest.raises(RefusedError, match="close the run from a job of its own, which runs after them"):
         close_run(recorder.transport(), identity_token, request)
 
@@ -124,7 +124,7 @@ def test_a_close_of_another_stack_s_or_environment_s_run_is_refused(
         close_run(
             recorder.transport(),
             identity_token,
-            close_request(stack_id=STACK_ID, environment="production", application=None),
+            close_request(stack_id=STACK_ID, environment="production", application=None, runtime_check=False),
         )
 
 
@@ -134,7 +134,7 @@ def test_an_environment_the_server_cannot_accept_is_refused_before_any_request(i
         close_run(
             recorder.transport(),
             identity_token,
-            close_request(stack_id=STACK_ID, environment="Prod Env", application=None),
+            close_request(stack_id=STACK_ID, environment="Prod Env", application=None, runtime_check=False),
         )
     assert recorder.requests == []
 
@@ -142,7 +142,7 @@ def test_an_environment_the_server_cannot_accept_is_refused_before_any_request(i
 def test_the_close_of_a_build_run_names_its_application(identity_token: IdentityToken) -> None:
     built = close_answer(stack_id=None, environment_key=None, application_key="api")
     recorder = Recorder(json_response(200, built))
-    request = close_request(stack_id=STACK_ID, environment=None, application="api")
+    request = close_request(stack_id=STACK_ID, environment=None, application="api", runtime_check=False)
     answer = close_run(recorder.transport(), identity_token, request)
     assert json.loads(recorder.requests[0].content) == {"application_key": "api"}
     assert answer.application_key == "api"
@@ -151,18 +151,18 @@ def test_the_close_of_a_build_run_names_its_application(identity_token: Identity
 def test_a_close_of_another_application_s_build_run_is_refused(identity_token: IdentityToken) -> None:
     other = close_answer(stack_id=None, environment_key=None, application_key="worker")
     recorder = Recorder(json_response(200, other))
-    request = close_request(stack_id=STACK_ID, environment=None, application="api")
+    request = close_request(stack_id=STACK_ID, environment=None, application="api", runtime_check=False)
     with pytest.raises(IntegrityError, match="closed a different run from the one the CLI asked for"):
         close_run(recorder.transport(), identity_token, request)
 
 
 def test_a_close_names_an_environment_an_application_or_both() -> None:
     with pytest.raises(UsageError, match="--application to close a build run, or both to close an image deploy run"):
-        close_request(stack_id=STACK_ID, environment=None, application=None)
+        close_request(stack_id=STACK_ID, environment=None, application=None, runtime_check=False)
 
 
 def test_a_close_naming_the_application_and_the_environment_closes_the_image_deploy_run() -> None:
-    request = close_request(stack_id=STACK_ID, environment="production", application="api")
+    request = close_request(stack_id=STACK_ID, environment="production", application="api", runtime_check=False)
     assert isinstance(request.root, DeployRunCloseRequest)
     assert request.names() == (None, "production", "api")
 
@@ -185,7 +185,7 @@ def test_a_close_is_never_sent_twice(identity_token: IdentityToken) -> None:
         close_run(
             recorder.transport(),
             identity_token,
-            close_request(stack_id=STACK_ID, environment="production", application=None),
+            close_request(stack_id=STACK_ID, environment="production", application=None, runtime_check=False),
         )
     assert len(recorder.requests) == 1
 
@@ -399,7 +399,7 @@ def test_a_close_answer_for_a_build_run_to_a_change_run_s_request_is_refused(ide
         close_run(
             recorder.transport(),
             identity_token,
-            close_request(stack_id=STACK_ID, environment="production", application=None),
+            close_request(stack_id=STACK_ID, environment="production", application=None, runtime_check=False),
         )
 
 

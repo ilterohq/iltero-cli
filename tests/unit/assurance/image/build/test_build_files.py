@@ -110,6 +110,11 @@ class TestBuildMetadata:
         latest = image_of("127.0.0.1:5000/acme/api:latest")
         read_build_metadata(IMAGE_FIXTURES / "buildx-metadata-index.json", latest, BUILDX)
 
+    def test_the_build_tool_sets_the_largest_file_it_reads(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(BUILDX, "max_metadata_bytes", 10, raising=True)
+        with pytest.raises(InvalidInputError, match="10"):
+            read_build_metadata(IMAGE_FIXTURES / "buildx-metadata-index.json", image_of(), BUILDX)
+
     def test_metadata_about_another_digest_is_refused(self) -> None:
         with pytest.raises(InvalidInputError, match="says it pushed a different image"):
             read_build_metadata(IMAGE_FIXTURES / "buildx-metadata-single.json", image_of(), BUILDX)
@@ -273,7 +278,8 @@ def test_the_metadata_of_a_build_of_a_git_repository_is_read_with_its_commit(tmp
     path = written_json(tmp_path, "metadata.json", document)
     image = image_of("127.0.0.1:5000/acme/hello:min", document["containerimage.digest"])
     paths = build_file_paths(image=image, build_metadata=path, image_index=None, attestation=None, test_reports=())
-    assert read_build_files(paths, policy_from_config(None)).build_commit == GIT_BUILD_COMMIT
+    files = read_build_files(paths, policy_from_config(None))
+    assert (files.build_commit, files.build_commit_read_from) == (GIT_BUILD_COMMIT, "buildx_provenance")
 
 
 def test_a_secret_id_shaped_like_a_credential_is_still_refused(tmp_path: Path) -> None:
@@ -312,7 +318,7 @@ def test_a_credential_elsewhere_in_the_metadata_of_a_build_of_a_git_repository_i
 
 def test_the_metadata_of_a_build_of_a_local_folder_names_no_commit() -> None:
     metadata = read_build_metadata(IMAGE_FIXTURES / "buildx-metadata-index.json", image_of(), BUILDX)
-    assert metadata.pushed.commit is None
+    assert (metadata.pushed.commit, metadata.pushed.commit_read_from) == (None, None)
 
 
 def test_a_key_shaped_like_a_credential_is_refused(tmp_path: Path) -> None:

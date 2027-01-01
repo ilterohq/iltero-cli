@@ -15,8 +15,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
-from iltero_schemas.models.image.buildx import MAX_METADATA_BYTES
-
 from iltero.assurance.given import GivenJson, given_file, read_given_json
 from iltero.assurance.image.build.adapters.buildx.metadata import Buildx
 from iltero.assurance.image.build.build_tool import BuildTool, PushedImage
@@ -52,7 +50,7 @@ def read_build_metadata(path: Path, image: ImageReference, tool: BuildTool) -> B
     repository and tag among the names it pushed. Each name is compared in its one spelling, so ``nginx:1.25`` and
     ``docker.io/library/nginx:1.25`` are one name.
     """
-    data, document = read_given_json(path, max_bytes=MAX_METADATA_BYTES)
+    data, document = read_given_json(path, max_bytes=tool.max_metadata_bytes)
     pushed = tool.read_metadata(data, path)
     if pushed.digest != image.digest:
         raise InvalidInputError(f"{path}: {tool.display_name} says it pushed a different image from {image.digest}.")

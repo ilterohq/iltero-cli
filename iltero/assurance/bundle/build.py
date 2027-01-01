@@ -77,6 +77,18 @@ class EvaluatorBundle:
             "key_id": self.key_id,
         }
 
+    def stage_block(self) -> dict[str, Any]:
+        """The ``bundle`` part of a stage's record.
+
+        It holds the reference, the digest of the list of evaluator functions the bundle may use, and the digest of the
+        signing keys file its signature was checked against. A bundle built here has no signing keys file.
+        """
+        return {
+            **self.reference(),
+            "capabilities_digest": self.capabilities_digest,
+            "signing_keys_file_digest": self.signing_keys_file_digest,
+        }
+
 
 @dataclass(frozen=True)
 class ServedBundleIdentity:
@@ -87,6 +99,21 @@ class ServedBundleIdentity:
     content_digest: str
     key_id: str
     signing_keys_file_digest: str
+
+
+def served_stage_block(identity: ServedBundleIdentity) -> dict[str, Any]:
+    """The ``bundle`` part of a stage's record for a served bundle that no evaluator runs at the stage.
+
+    It is the block ``EvaluatorBundle.stage_block`` gives for the same served bundle.
+    """
+    return {
+        "kind": SERVED_KIND,
+        "tarball_digest": identity.tarball_digest,
+        "content_digest": identity.content_digest,
+        "key_id": identity.key_id,
+        "capabilities_digest": CAPABILITIES_DIGEST,
+        "signing_keys_file_digest": identity.signing_keys_file_digest,
+    }
 
 
 def served_bundle(data: bytes, identity: ServedBundleIdentity, *, work_dir: Path, base: Path) -> EvaluatorBundle:

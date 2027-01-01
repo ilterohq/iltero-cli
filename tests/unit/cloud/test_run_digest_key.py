@@ -16,7 +16,7 @@ from pydantic import ValidationError
 
 from iltero.assurance.run.digest_rule import TOOL_RUN_DIGESTS, DigestRule
 from iltero.cloud.credentials import IdentityToken
-from iltero.cloud.digest_rule import KeyedDigests
+from iltero.cloud.digest_rule import KeyedDigests, keyed_digests
 from iltero.cloud.models.runs import RunTokenResponse, StageNotExpectedResponse
 from iltero.cloud.runs.token import run_token, token_request
 from iltero.cloud.session import served_change_run
@@ -140,3 +140,10 @@ def test_a_given_file_is_keyed_in_a_run_the_server_opened_and_unnamed_in_a_run_o
     assert keyed is not None and keyed.startswith("hmac-sha256:")
     assert served_digests("irk" + "_" + "Q" * 42 + "A").given_file(plain) != keyed
     assert TOOL_RUN_DIGESTS.given_file(plain) is None
+
+
+def test_two_answers_keys_are_told_apart_without_comparing_the_keys() -> None:
+    other = "irk" + "_" + "L" * 42 + "A"
+    first, same, another = (keyed_digests(text) for text in (RUN_DIGEST_KEY_VALUE, RUN_DIGEST_KEY_VALUE, other))
+    assert first.has_same_key_as(same)
+    assert not first.has_same_key_as(another)

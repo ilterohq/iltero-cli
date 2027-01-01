@@ -103,6 +103,11 @@ class BuildFiles:
         return None if self.metadata is None else self.metadata.pushed.commit
 
     @property
+    def build_commit_read_from(self) -> str | None:
+        """Where the build tool wrote that commit, as the contract names the place; ``None`` when it names none."""
+        return None if self.metadata is None else self.metadata.pushed.commit_read_from
+
+    @property
     def metadata_file(self) -> GivenFile | None:
         return None if self.metadata is None else self.metadata.given.file
 
@@ -181,7 +186,7 @@ def _check_options(paths: BuildFilePaths) -> None:
     scan_paths = [
         *(path for _, path in paths.scans.reports),
         *paths.scans.package_lists,
-        *paths.scans.trivy_database_metadata.values(),
+        *paths.scans.database_metadata.values(),
     ]
     given = [
         path for path in (paths.build_metadata, paths.image_index, paths.attestation, *reports, *scan_paths) if path
@@ -205,9 +210,7 @@ def _check_distinct(files: BuildFiles) -> None:
         seen[given.digest] = given.path
     scans = files.scan_files
     for scan in (
-        [report.file for report in scans.reports]
-        + list(scans.package_lists)
-        + list(scans.trivy_database_metadata.values())
+        [report.file for report in scans.reports] + list(scans.package_lists) + list(scans.database_metadata.values())
     ):
         if scan.digest in seen:
             raise UsageError(f"{scan.path} and {seen[scan.digest]} have the same content. Give each file once.")

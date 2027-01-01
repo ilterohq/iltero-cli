@@ -64,18 +64,23 @@ class AssureRequest:
         A run the server opened takes no ``redaction.exempt_paths``, in any stage. The CLI refuses a project's policy
         that has some (exit 2).
         """
-        policy = project_policy(self.config)
-        if self.origin.terms.served is not None and policy.exempt_paths:
-            raise UsageError(
-                "A run the server opened takes no redaction.exempt_paths. Remove redaction.exempt_paths from the "
-                "project's configuration."
-            )
-        return policy
+        return project_policy(self.config) if self.origin.terms.served is None else served_policy(self.config)
 
 
 def project_policy(config: LoadedConfig | None) -> RedactionPolicy:
     """The redaction policy of the project ``config`` describes, or the default one when there is no configuration."""
     return policy_from_config(config.config.redaction if config is not None else None)
+
+
+def served_policy(config: LoadedConfig | None) -> RedactionPolicy:
+    """The project's redaction policy in a run the server opened, which takes no ``redaction.exempt_paths``."""
+    policy = project_policy(config)
+    if policy.exempt_paths:
+        raise UsageError(
+            "A run the server opened takes no redaction.exempt_paths. Remove redaction.exempt_paths from the "
+            "project's configuration."
+        )
+    return policy
 
 
 def refuse_unused(stage: Stage, given: Mapping[str, object]) -> None:

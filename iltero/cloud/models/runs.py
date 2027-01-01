@@ -2,7 +2,8 @@
 
 A job proves which job it is with its CI identity token, sent in the
 ``Authorization`` header and never in a body. A job of a run of a stack names
-the stack, the environment and its stage. A job of a build run names the
+the stack, the environment and its stage. A job of a runtime check names the
+same, with the runtime stage. A job of a build run names the
 application whose image it builds, and its stage. A job of an image deploy run
 names the application whose image it deploys, the environment and its stage.
 The server finds the run of the job's pipeline run for them, or opens one, and
@@ -16,11 +17,11 @@ record carries none of them.
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Annotated, Any, Final, Literal, TypeAlias
+from typing import Annotated, Any, Final, Literal
 
 from iltero_schemas.canonical.common.run_digest_key import RUN_DIGEST_KEY_PATTERN
 from iltero_schemas.change_types import IAC_CHANGE, IMAGE_DEPLOY
-from iltero_schemas.models.common.base import StrictModel
+from iltero_schemas.models.common.base import StrictModel, sorted_unique
 from iltero_schemas.models.common.fields import (
     EnvironmentKey,
     RunStage,
@@ -33,6 +34,7 @@ from iltero_schemas.models.common.units_file import MAX_UNITS
 from iltero_schemas.statement.served_exception_differences import APPROVERS_THE_SETTINGS_REFUSE
 from pydantic import ConfigDict, Field, PlainValidator, RootModel, WithJsonSchema, model_validator
 
+from iltero.assurance.run.origin import CurrentUnitsKnownFrom
 from iltero.cloud.cli_version import refuse_an_older_cli_in_token_answer
 from iltero.cloud.credentials import RUN_TOKEN_PATTERN
 from iltero.cloud.digest_rule import KeyedDigests, keyed_digests
@@ -41,13 +43,17 @@ from iltero.cloud.models.ci_identity import CiIdentity
 from iltero.cloud.models.run_settings import (
     ApplicationKey,
     RunSettings,
-    activity_of_a_run,
     policy_could_leave_out_the_rest,
 )
 
 # The largest answer to a token request. The run settings can list a full bundle's assertions, and the plan stage's
-# answer holds the run's exceptions, which can be as large as the contract allows them to be.
+# answer holds the run's exceptions, which can be as large as the contract allows them to be. A runtime check's answer
+# holds no exceptions, but the addresses the server withheld count toward this limit.
 RUN_ANSWER_CAP: Final = 1024 * 1024 + MAX_SERVED_EXCEPTIONS_BYTES
+
+
+# The stages of a change run of a stack. The runtime stage is a runtime check run's, asked for with its own request.
+ChangeStage = Literal["plan", "pre_deploy", "post_deploy", "post_verify"]
 
 
 class ChangeRunTokenRequest(StrictModel):
@@ -57,7 +63,17 @@ class ChangeRunTokenRequest(StrictModel):
     stack_id: Uuid
     environment_key: EnvironmentKey
     unit: UnitName
-    stage: RunStage
+    stage: ChangeStage
+
+
+class RuntimeCheckRunTokenRequest(StrictModel):
+    """A job's request for a run token for the runtime stage of one unit, in the runtime check run of one stack in one
+    environment."""
+
+    stack_id: Uuid
+    environment_key: EnvironmentKey
+    unit: UnitName
+    stage: Literal["runtime"]
 
 
 class BuildRunTokenRequest(StrictModel):
@@ -79,8 +95,11 @@ class DeployRunTokenRequest(StrictModel):
     stage: DeployStage
 
 
-class RunTokenRequest(RootModel[ChangeRunTokenRequest | BuildRunTokenRequest | DeployRunTokenRequest]):
-    """A job's request for a run token: for a run of a stack, a build run, or an image deploy run."""
+class RunTokenRequest(
+    RootModel[ChangeRunTokenRequest | RuntimeCheckRunTokenRequest | BuildRunTokenRequest | DeployRunTokenRequest]
+):
+    """A job's request for a run token: for a change run of a stack, a runtime check run, a build run, or an image
+    deploy run."""
 
     model_config = ConfigDict(frozen=True)
 
@@ -96,6 +115,15 @@ class ChangeRunCloseRequest(StrictModel):
     environment_key: EnvironmentKey
 
 
+class RuntimeCheckRunCloseRequest(StrictModel):
+    """A job's request to close its pipeline run's runtime check run of one stack in one environment. ``type`` tells it
+    from the request that closes the change run of the same stack and environment."""
+
+    stack_id: Uuid
+    environment_key: EnvironmentKey
+    type: Literal["runtime_check"]
+
+
 class BuildRunCloseRequest(StrictModel):
     """A job's request to close the build run of its pipeline run for one application."""
 
@@ -109,8 +137,11 @@ class DeployRunCloseRequest(StrictModel):
     environment_key: EnvironmentKey
 
 
-class RunCloseRequest(RootModel[ChangeRunCloseRequest | BuildRunCloseRequest | DeployRunCloseRequest]):
-    """A job's request to close the run of its pipeline run: a run of a stack, a build run, or an image deploy run."""
+class RunCloseRequest(
+    RootModel[ChangeRunCloseRequest | RuntimeCheckRunCloseRequest | BuildRunCloseRequest | DeployRunCloseRequest]
+):
+    """A job's request to close the run of its pipeline run: a change run of a stack, a runtime check run, a build run,
+    or an image deploy run."""
 
     model_config = ConfigDict(frozen=True)
 
@@ -121,9 +152,11 @@ class RunCloseRequest(RootModel[ChangeRunCloseRequest | BuildRunCloseRequest | D
 
 def names_of(
     request: ChangeRunTokenRequest
+    | RuntimeCheckRunTokenRequest
     | BuildRunTokenRequest
     | DeployRunTokenRequest
     | ChangeRunCloseRequest
+    | RuntimeCheckRunCloseRequest
     | BuildRunCloseRequest
     | DeployRunCloseRequest,
 ) -> tuple[str | None, str | None, str | None]:
@@ -137,11 +170,6 @@ def names_of(
     if isinstance(request, DeployRunTokenRequest | DeployRunCloseRequest):
         return (None, request.environment_key, request.application_key)
     return (request.stack_id, request.environment_key, None)
-
-
-# How the server knew which units are current when a runtime check run opened: from the applied identities documents
-# alone, or from the units file of an accepted record.
-CurrentUnitsKnownFrom: TypeAlias = Literal["applied_documents_only", "units_file"]
 
 
 class RunTermsResponse(StrictModel):
@@ -181,12 +209,30 @@ class RunTermsResponse(StrictModel):
         return self
 
 
+def _check_units_of_a_runtime_check(
+    without: list[str], known_from: CurrentUnitsKnownFrom, settings: RunSettings
+) -> None:
+    """Raise ``ValueError`` unless what a runtime check's answer says of its units agrees with its run settings."""
+    by_a_units_file = settings.current_units_record_digest is not None
+    if (known_from == "units_file") != by_a_units_file:
+        raise ValueError(
+            "current_units_known_from is units_file exactly when current_units_record_digest names the record that "
+            "decided the current units"
+        )
+    if without and not by_a_units_file:
+        raise ValueError("units_without_applied_identities is empty when no units file decided the current units")
+    if not sorted_unique(without) or set(without) & {entry.unit for entry in settings.applied_identities}:
+        raise ValueError("units_without_applied_identities is sorted, each once, and names no unit that has a document")
+    if set(without) & set(settings.units_no_longer_current):
+        raise ValueError("units_without_applied_identities names no unit that is no longer current")
+
+
 class RunTokenResponse(RunTermsResponse):
     """The server's answer to a token request: the stage's terms, whether this request opened the run, and the token."""
 
     # True when this request opened the run; false when it joined a run another job opened.
     opened: bool
-    run_token: Annotated[str, Field(pattern=RUN_TOKEN_PATTERN)]
+    run_token: Annotated[str, Field(pattern=RUN_TOKEN_PATTERN, repr=False)]
     # The run's key, which every plan digest of the run is keyed with. It arrives as text and is read at once into the
     # run's digest rule, so the answer never keeps the text, and never prints or writes it.
     digests: Annotated[
@@ -196,8 +242,8 @@ class RunTokenResponse(RunTermsResponse):
         Field(alias="run_digest_key", exclude=True, repr=False),
     ]
     # The exceptions the server serves the run, fixed when the run opened. The answer for the stage the run's activity
-    # applies them at holds them, even when there are none: the plan stage of a run of a stack, and the pre-deploy
-    # stage of an image deploy run. Every other answer holds null.
+    # applies them at holds them, even when there are none: the plan stage of a change run of a stack, and the
+    # pre-deploy stage of an image deploy run. Every other answer holds null.
     served_exceptions: ServedExceptions | None
     # For a runtime check run, the current units it was served no applied identities document for, and how the server
     # knew which units are current. The server leaves them empty and null for every other run.
@@ -206,17 +252,23 @@ class RunTokenResponse(RunTermsResponse):
 
     @model_validator(mode="after")
     def _only_a_runtime_check_run_names_its_units(self) -> RunTokenResponse:
-        if self.units_without_applied_identities or self.current_units_known_from is not None:
-            raise ValueError(
-                "only a runtime check run names the units it was served no applied identities document for, and how "
-                "the server knew which units are current"
-            )
+        without = self.units_without_applied_identities
+        if self.run_settings.type != "runtime_check":
+            if without or self.current_units_known_from is not None:
+                raise ValueError(
+                    "only a runtime check run names the units it was served no applied identities document for, and "
+                    "how the server knew which units are current"
+                )
+        elif self.current_units_known_from is None:
+            raise ValueError("a runtime check run says how the server knew which units are current")
+        else:
+            _check_units_of_a_runtime_check(without, self.current_units_known_from, self.run_settings)
         return self
 
     @model_validator(mode="after")
     def _served_exceptions_belong_to_this_answer(self) -> RunTokenResponse:
         settings = self.run_settings
-        activity = activity_of_a_run(settings.stack_id, settings.environment_key, settings.application_key)
+        activity = settings.activity
         applying = activity.stage_that_applies_served_exceptions
         served = self.served_exceptions
         applies = applying is not None and self.stage == applying.value

@@ -25,6 +25,15 @@ from iltero.core.exceptions import EvaluatorError, InvalidInputError
 _PROBLEMS_NAMED: Final = 3
 
 
+class RecordCheckError(EvaluatorError):
+    """A record that does not pass the check of its files. ``problems`` is how many were found, or ``None`` when a file
+    the record keeps could not be read back."""
+
+    def __init__(self, message: str, *, problems: int | None) -> None:
+        super().__init__(message)
+        self.problems = problems
+
+
 def check_written_record(
     document: dict[str, Any], *, out_dir: Path, car_file: Path, signing_keys_source: SigningKeysSource
 ) -> None:
@@ -38,14 +47,16 @@ def check_written_record(
     try:
         problems = with_key_words(kept_problems(record, record_kept_files(record), keys), car, signing_keys_source)
     except InvalidInputError as exc:
-        raise EvaluatorError(
+        raise RecordCheckError(
             f"{car_file}: The CLI cannot read back a file the record keeps, so it wrote no record. "
-            f"{str(exc).rstrip('.')}."
+            f"{str(exc).rstrip('.')}.",
+            problems=None,
         ) from None
     if problems:
         named = " ".join(f"{str(problem).rstrip('.')}." for problem in problems[:_PROBLEMS_NAMED])
         more = len(problems) - _PROBLEMS_NAMED
         rest = f" The CLI does not list {plural(more, 'other problem', 'other problems')}." if more > 0 else ""
-        raise EvaluatorError(
-            f"{car_file}: The record would not pass the checks of its files, so the CLI wrote no record. {named}{rest}"
+        raise RecordCheckError(
+            f"{car_file}: The record would not pass the checks of its files, so the CLI wrote no record. {named}{rest}",
+            problems=len(problems),
         )

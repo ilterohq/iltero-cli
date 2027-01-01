@@ -29,7 +29,7 @@ from iltero.cloud.artifacts.aws_requests import (
     error_of,
     find_region,
 )
-from iltero.cloud.models.artifact_store import S3_PREFIX_PATTERN
+from iltero.cloud.models.aws_artifact_store import S3_PREFIX_PATTERN
 from iltero.core.exceptions import UsageError
 
 try:

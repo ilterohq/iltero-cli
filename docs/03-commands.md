@@ -7,21 +7,21 @@ establish certification or compliance with a regulatory framework.
 
 Every command runs offline except:
 
-- `run close`, `image statement` and `keys fetch`, and `iac check` and `image check` in a project linked to Iltero
-  Platform. These talk to Iltero Platform. In a build run that requires image scanners, `image check` also downloads
-  the vulnerability databases.
+- `iac runtime check`, `run close`, `image statement` and `keys fetch`, and `iac check` and `image check` in a project
+  linked to Iltero Platform. These talk to Iltero Platform. In a build run that requires image scanners, `image check`
+  also downloads the vulnerability databases.
 - `scanners install`, which downloads the pinned scanners and never talks to Iltero Platform
 - `storage fetch`, which reads your own storage with your own cloud credentials and never talks to Iltero Platform
 
 No command uses the system keyring.
 
 A project is linked to Iltero Platform when its configuration file has a `platform` section with `api_url`,
-`organization_id` and `stack_id` (see [Configuration file](#configuration-file)). In a linked project, every
-`iac check` and `image check` runs in a tracked run, unless it is given `--local`. Every other run is a local run.
-`image scan` always runs offline, in a local run. In a linked project it needs `--local`.
-See [In a tracked run](#in-a-tracked-run), [In a build run](#in-a-build-run) and
-[In an image deploy run](#in-an-image-deploy-run). Without a `platform` section, nothing that needs Iltero Platform can
-run: `run close`, the pre-deploy stage of `iac check`, `--upload` and `--store` all exit `2`. The message tells you
+`organization_id` and `stack_id` (see [Configuration file](#configuration-file)). In a linked project, every `iac check`
+and `image check` runs in a tracked run, unless it is given `--local`. `iac runtime check` always runs in a tracked run.
+Every other run is a local run. `image scan` always runs offline, in a local run. In a linked project it needs
+`--local`. See [In a tracked run](#in-a-tracked-run), [In a build run](#in-a-build-run) and [In an image deploy
+run](#in-an-image-deploy-run). Without a `platform` section, nothing that needs Iltero Platform can run: `run close`,
+`iac runtime check`, the pre-deploy stage of `iac check`, `--upload` and `--store` all exit `2`. The message tells you
 to add a `platform` section with `api_url`, `organization_id` and `stack_id`, and to run `iltero init` first when there
 is no configuration file. Such a project still checks its assertions and builds and verifies its records.
 
@@ -32,6 +32,7 @@ iltero [GLOBAL OPTIONS] COMMAND [ARGS] [OPTIONS]
 | Command | Purpose |
 | --- | --- |
 | [`iac check`](#iltero-iac-check) | Check one stage of a change against the assertions and write the record |
+| [`iac runtime check`](#iltero-iac-runtime-check) | Check resources that are already deployed, from a scanner's report of them, and write a record for each unit |
 | [`image check`](#iltero-image-check) | Check a container image a build pushed against the assertions and write the record |
 | [`image scan`](#iltero-image-scan) | Record the vulnerability scans of an image another party built, in a local run |
 | [`image statement`](#iltero-image-statement) | Write the files to attach to a built image: its records and the run's signed statement |
@@ -1803,7 +1804,8 @@ it depends on and the directory that holds its code. [`units list`](#iltero-unit
 ```
 
 When the file exists, `iac check`, `image check`, `record build` and `identity extract` need `--unit`, and the unit
-must be one the file lists. Otherwise they exit `2` before they read or write anything else.
+must be one the file lists. Otherwise they exit `2` before they read or write anything else. `iac runtime check` takes
+no `--unit`, because it covers every current unit of the stack.
 
 The CLI refuses the file (exit `2`) unless:
 
@@ -1813,6 +1815,284 @@ The CLI refuses the file (exit `2`) unless:
 - each `depends_on` entry names another unit in the file, once, and no units depend on each other in a cycle
 - each `working_directory` follows the path rule of the [configuration file](#configuration-file), exists, is a
   directory, stays inside the project after links are followed, and belongs to one unit only
+
+## `iltero iac runtime check`
+
+`iac runtime check` checks resources that are already deployed, from a scanner's report of them. The report comes from
+Prowler, an open-source scanner that reads the resources in a cloud account. The command covers every
+current unit of the stack in one environment. It writes one record for each unit under `--out`, sends the records to
+Iltero Platform and waits for the answers. It changes nothing in the cloud account.
+
+The command runs only in a CI job, in a project linked to Iltero Platform. The pipeline runs Prowler first. The CLI
+does not install or run it.
+
+The command needs version `0.9.0rc1` of the CLI or a later one. See
+[Install a release candidate](01-installation.md#install-a-release-candidate).
+
+A resource is decided only when a tracked deployment recorded it. The command matches each resource in the report to a
+unit through the unit's applied identities document. That document comes from the unit's tracked deployments and ties
+each deployed resource to its cloud identifier. A resource that matches no unit is counted, and it does not change the
+exit code.
+
+### Usage
+
+```text
+iltero iac runtime check --scanner prowler --scanner-report <path> --environment <name> --out <path> --upload [options]
+iltero iac runtime check --scanner prowler --scanner-wrote-no-report --environment <name> --out <path> --upload [options]
+```
+
+### Options
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--scanner <prowler>` | The scanner that read the deployed resources. | Required |
+| `--scanner-report <path>` | The report the scanner wrote. See [Scan the resources](#scan-the-resources). | This option or `--scanner-wrote-no-report` is required, and not both (exit `2`) |
+| `--scanner-wrote-no-report` | In place of `--scanner-report`: the scanner finished and wrote no report. The command then never exits `0`, because nothing shows what the scanner found. | off |
+| `--environment <name>` | The environment the deployed resources are in. | Required |
+| `--out <path>` | A new folder to write the records under. A folder that already holds a run, or files of an earlier check, is refused (exit `2`). | Required |
+| `--upload` | Send each unit's record and files to Iltero Platform. | Required (exit `2` without it) |
+| `--opening-unit <name>` | A deployed unit to open the run with. It is not a filter: the check still covers every unit. In a project with a [units file](#units-file), the file must list it (exit `2`). | The first unit in deploy order, or `root` without a units file |
+| `--config <path>` | The project configuration file. | `.iltero/config.yml`, found from the current directory |
+| `--keep-scratch` | Keep this command's scratch files for inspection. | off |
+| `--format <text\|json>` | `text` for a person. `json` prints one JSON object on stdout. | `text` |
+
+The command takes no `--unit`, `--store`, `--advisory`, `--local`, `--assertions` or `--custom-policy`.
+
+The job needs the same identity token, commit and signing keys file as a stage [in a tracked run](#in-a-tracked-run).
+The CLI requests a run token for each unit, and `ILTERO_ID_TOKEN` can be used only once. So a run of several units
+needs a job that can ask its CI system for tokens (exit `2` otherwise). On GitHub Actions, give the job
+`id-token: write`.
+
+### Scan the resources
+
+Give the command the JSON report that Prowler writes with `--output-formats json-ocsf`. OCSF is the Open Cybersecurity
+Schema Framework, a common format for security findings.
+
+- **Scan soon before the check.** The report must be less than 6 hours old when Iltero Platform issues each run token
+  (exit `5`). The age counts from the time in the report, which is when the scan started.
+- **Scan for the checks the run uses.** The run sets which Prowler checks decide its assertions. After a check, each
+  unit's `runtime/scanner-check-mapping.json` lists them, as the `rule_ids` of its `prowler` entries. Results of other
+  checks decide nothing.
+- **Use a Prowler version the run accepts.** The same entries give the accepted versions, as `tool_version_constraint`.
+  With another version, no check is decided (exit `6`).
+- **Mute nothing.** A report that holds a muted finding is refused (exit `5`). Prowler applies a mute list of its own
+  on AWS unless you give one, so give an empty one.
+- **Give one report, from one scan.** A report with more than one scan time or Prowler version is refused, and so is
+  one larger than 256 MiB or with more than 25,000 findings (exit `5`).
+
+The report may cover only the cloud accounts that Iltero Platform expects for the environment (exit `5`).
+
+### Output
+
+The text output says, for each unit, what the check found and what became of its record. They are separate facts.
+"Accepted" means that Iltero Platform took the record. It does not mean that the checks passed. No output names a
+resource or a cloud account.
+
+```text
+Runtime check of environment production
+Unit app
+  Check: At least one check failed.
+  Record: The server accepted the record.
+Unit network
+  Check: Nothing was checked, because the unit has no resource that a check selects.
+  Record: The server accepted the record.
+```
+
+The output then gives:
+
+- how many assertions the run requires, and how many of them selected a resource matched to a unit
+- how many resources matched no unit, how many of those failed a scanner check, and why they did not match
+- the units that were not checked, and the time of the scan
+- the folder of the records, whether the checks passed and the server accepted the records, and what needs attention
+- what to do next, such as the `iltero record report` command that shows which checks failed
+
+With `--format json`, stdout carries one JSON object:
+
+| Key | Value |
+| --- | --- |
+| `run` | `{id, opened_by_this_check}`. `opened_by_this_check` is `false` when the check joined a run that was already open. |
+| `environment` | The environment checked. |
+| `exit_code` | The code the command exits with. |
+| `reasons` | Why the command does not exit `0`, as sentences. Empty when it does. |
+| `units` | One object for each unit, with the keys in the next table. |
+| `accepted_means` | What "accepted" means, as a sentence. `null` when no record was accepted. |
+| `units_without_record` | The units for which no record could be written. |
+| `assertions_required`, `assertions_with_a_resource` | How many assertions the run requires, and how many of them selected at least one resource matched to a unit. |
+| `unmatched_resources` | The resources that matched no unit: their `count`, how many `failed` a scanner check, and `by_reason`, a list of `{reason, count, sentence}`. |
+| `units_without_applied_identities` | The units with no applied identities document. Their resources cannot be matched. |
+| `units_declared_not_covered` | The units the project's units file lists that the run does not cover. |
+| `units_no_longer_current` | The units deployed earlier that the units file of the stack no longer lists. They are not checked. |
+| `units_may_be_missing` | `true` when Iltero Platform has no list of the stack's units, so the result may leave some out. Compare `units` with the units of your project. |
+| `scanner_wrote_no_report` | Whether `--scanner-wrote-no-report` was given. |
+| `report_names_no_account` | `true` when no result of the checks the run uses names a cloud account. |
+| `read_at` | The time of the scan, from the report. `null` without a report. |
+| `record_folder` | The path of `--out`. |
+| `warnings` | Warnings about the CI job. |
+| `advice` | What to do about records Iltero Platform may still accept, or `null`. |
+| `next` | What to do next, as a list of lines. |
+| `signing_keys_file` | As in the JSON object of `iac check`. See [Output](#output). |
+
+Each object in `units` has these keys:
+
+| Key | Value |
+| --- | --- |
+| `unit` | The unit. |
+| `check` | What the check found: `outcome`, `sentence` and `exit_code`. `outcome` is `checks_met`, `checks_not_met`, `undecided`, `incomplete` or `nothing_to_check`. |
+| `upload` | What became of the record: `status`, `sentence`, `submission_id`, `exit_code` and `may_still_be_accepted`. `status` is `accepted`, `refused`, `not_checked`, `no_answer` or `not_sent`. |
+| `record`, `summary` | The paths of the unit's `car.json` and `summary.json`, or `null` when no record was written. |
+
+A command that stops before it has a result prints no JSON object. The error is on stderr. When the command had already
+opened or joined the run, stderr also says whether records may have been sent.
+
+### Files the runtime check writes
+
+The command writes these files under `--out`:
+
+```text
+run.json                           the run: its units and the exit code of its checks
+units/<unit>/car.json              the unit's record
+units/<unit>/unit.json             the digests of what was checked
+units/<unit>/runtime/summary.json  the unit's result
+units/<unit>/runtime/stage.json    what the stage did, with its coverage
+units/<unit>/runtime/sha256-<hex>  the scanner report, redacted and cut to the fields the check reads
+units/<unit>/runtime/prowler-observations.json
+                                   the results read from the report
+units/<unit>/runtime/scanner-check-mapping.json
+                                   which scanner checks decide which assertions
+units/<unit>/runtime/applied-identities-<unit>.json
+                                   the applied identities document of each unit of the run
+units/<unit>/runtime/unresolved-resources.json
+                                   the resources that matched no unit
+units/<unit>/runtime/resolutions/  the resources matched to this unit
+units/<unit>/runtime/evaluations/  the result of each check
+units/<unit>/runtime/assertions/   the assertions
+units/<unit>/runtime/bundle.tar.gz the assertion bundle of the run
+units/<unit>/runtime/redaction-policy.json
+                                   the redaction policy
+units/<unit>/runtime/uploads/      the final answer of Iltero Platform to the record, by its submission id
+```
+
+> **Warning:** These files name your cloud accounts and deployed resources. Treat the folder as confidential.
+
+Three files differ from those of [`iac check`](#output):
+
+- `run.json` also has `units_due`, every unit the run covers. `units` holds only the units whose record was written, so
+  a check that stopped halfway shows which units are missing. `exit_codes.runtime` is the code of the checks of all
+  units together, before the upload.
+- `summary.json` also has `run_exit_code`, the same code as `exit_codes.runtime`. `exit_code` is the unit's own. When
+  the run fails for a reason beyond the unit's own result, `run_reasons` lists why. A unit with nothing to check has the
+  `outcome` `nothing_to_check`, and a `note` that says so. `events` is `null`, because the evaluations are in
+  `evaluations/`.
+- `uploads/` holds only the final answer to each record. The CLI does not keep an answer that says a record still
+  waits, or the receipts of the other files.
+
+Without a report there is no `prowler-observations.json`. Without a matched resource there is no `resolutions/`.
+
+### Example
+
+This GitHub Actions workflow scans and checks every day, then closes the run.
+
+```yaml
+on:
+  schedule:
+    - cron: "0 3 * * *"
+
+env:
+  ILTERO_API_URL: https://api.iltero.com/v1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      may_close: ${{ steps.check.outputs.may_close }}
+    steps:
+      - uses: actions/checkout@v4
+      # … install the CLI and Prowler, and get read-only credentials for the cloud account
+      - name: Scan
+        run: |
+          printf 'Mutelist:\n  Accounts: {}\n' > ./mutelist.yaml
+          prowler aws --checks <check-ids> --mutelist-file ./mutelist.yaml --ignore-exit-code-3 \
+            --output-formats json-ocsf --output-directory ./scan --output-filename report
+      - name: Check
+        id: check
+        run: |
+          code=0
+          iltero iac runtime check --scanner prowler --scanner-report ./scan/report.ocsf.json \
+            --environment production --out ./runtime-check --upload || code=$?
+          case "$code" in 0|1|3|6) echo "may_close=true" >> "$GITHUB_OUTPUT" ;; esac
+          exit "$code"
+
+  close:
+    needs: check
+    if: ${{ !cancelled() && needs.check.outputs.may_close == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      # … install the CLI
+      - run: iltero run close --runtime-check --environment production
+```
+
+`ILTERO_API_URL` must name the server the project is linked to. Replace `<check-ids>` with the ids of the Prowler checks
+the run uses, separated by spaces. For a first check, leave out `--checks` to scan for every check. See [Scan the
+resources](#scan-the-resources). `--ignore-exit-code-3` keeps the scan step from failing when Prowler finds a problem,
+so the check still runs. The `close` job also runs after a failed check, but only when the check exits `0`, `1`, `3` or
+`6`. With these codes, every record has a final answer.
+
+### Notes
+
+- **The pipeline supplies the report.** The CLI cannot tell whether the scan was filtered or incomplete.
+- **A pass is about the time of the scan.** It says nothing about a change made to a resource afterwards.
+- **A check missing from the scan never passes.** The check is undecided for the resource (exit `3`). When the report
+  names the resource in no result the run uses, the unit is incomplete (exit `6`).
+- **A new check needs a new scan.** To run the check again, re-run the job that scans too. When one job scans and
+  checks, re-running that job is enough.
+- **One check reads one scan.** Prowler scans the accounts one identity can read in one run. A resource in an account
+  that the report leaves out makes its unit incomplete (exit `6`).
+- **Close the run from a later job, also after a failed check.** Do not close it while the output says that a record
+  has no answer, was not sent or was not checked. A script can close it after exit `0`, `1`, `3` or `6`: every record
+  then has a final answer. A record not yet checked when the run closes is not accepted. See
+  [`run close`](#iltero-run-close).
+- **The CLI waits up to 30 minutes without a new answer.** Then it stops and exits `7`. Allow for this in the job's
+  time limit.
+
+### Exit codes
+
+The exit code covers both the checks and the upload. When several codes apply, the order of the exit code table
+decides, so a run that exits `6` or `7` can also hold a failed check. The output then names the units with a failed
+check.
+
+| Code | Meaning |
+| --- | --- |
+| `0` | No check failed or stayed undecided, at least one unit had something to check, and Iltero Platform accepted every record. |
+| `1` | A check failed. |
+| `2` | Usage error, such as neither or both of `--scanner-report` and `--scanner-wrote-no-report`, no `--upload`, a project not linked to Iltero Platform, no CI job, no identity token, an `--out` that already holds a run, an opening unit the units file does not list, a report file whose name a record cannot hold, or a non-empty `redaction.exempt_paths`. |
+| `3` | A check could not be decided, such as one the scan has no result for. |
+| `4` | Iltero Platform's answer is malformed, it rejected a record as not valid, or the CLI is older than the oldest version the run allows. |
+| `5` | The report cannot be read, is refused or is too old, or covers a cloud account that is not expected. Also a run that covers a unit the units file does not list, files too large to send, or a signing keys file that is refused or has expired. |
+| `6` | The check is incomplete. See the list after this table. |
+| `7` | A record or a file could not be written, `--out` is reached through a link, or stdout closed. Or Iltero Platform refused a request or a record, did not check a record, gave no answer in time, or opened no run because the organization reached a limit of its plan. |
+| `8` | The CLI cannot name the commit or the repository, the working tree is at another commit than the CI job, or the answer was for another job. |
+| `9` | Something Iltero Platform sent fails its integrity checks, or a record was refused because it does not match the run. |
+
+The command exits `6` when:
+
+- `--scanner-wrote-no-report` was given. The records are still written and sent.
+- a unit has no applied identities document, or its document is older than the unit's most recent deployment. Deploy the
+  unit in a tracked run, then check again.
+- a resource of a type that a required check selects is not in the report, was deployed after the scan, or has no known
+  cloud identifier
+- the run accepts no result of this Prowler version, or has no scanner check for a required assertion
+- no result of the checks the run uses names a cloud account
+- the unit that opened the run was never deployed in a tracked run. Give a deployed unit with `--opening-unit`.
+- no unit had anything to check, or the run requires no assertion
+
+A unit with nothing to check does not change the exit code when another unit was checked.
 
 ## `iltero image check`
 
@@ -4563,7 +4843,7 @@ when its run list is in the package or given with `--run-list`.
 
 An unsigned package never exits `0`. It exits `6` when nothing fails, whatever was compared, because its list of files
 is not Iltero Platform's word. A failure still exits `9`, and the other codes rank as the
-[precedence order](#exit-codes-26) says. No option lowers this.
+[precedence order](#exit-codes-27) says. No option lowers this.
 
 The text output says why in one sentence. It reads "This package has a coverage gap because it is unsigned." or, when a
 month was not compared, "This package has a coverage gap because it is unsigned and one or more months of its period
@@ -4799,7 +5079,7 @@ iltero audit package --unsigned --run-list ./run-list-2026-10.json ./audit-packa
 ### Exit codes
 
 This command never exits `1`, `3`, `8` or `10`. When a package holds several results, the command exits with the
-code that comes first in the [precedence order](#exit-codes-26). A failed write to `--out` therefore gives exit `7`
+code that comes first in the [precedence order](#exit-codes-27). A failed write to `--out` therefore gives exit `7`
 when the check alone gives `0` or `6`, and exit `9` when the check gives `9`. In both cases the output says which file
 was not written.
 
@@ -4866,7 +5146,7 @@ reason and does not stop the others.
 The text output starts with the organization the run lists are checked for. A server line follows. It says that the
 server is taken from the run lists and was not given. It is left out when no run list of the organization is held. When
 no run list verified, a "Signing keys file" line describes the file used. The notes about that file's age follow, as in
-[`audit package`](#output-3).
+[`audit package`](#output-4).
 
 For each run list that was read, the text output prints:
 
@@ -4901,7 +5181,7 @@ The JSON output has these fields:
 | Field | Meaning |
 | --- | --- |
 | `organization_id` | The organization the run lists were checked for. |
-| `signing_keys_file`, `signing_keys_file_notes`, `checked_by` | The signing keys file used, the notes on its age, and the CLI version, contract version and time of the check, as in [`audit package`](#output-3). |
+| `signing_keys_file`, `signing_keys_file_notes`, `checked_by` | The signing keys file used, the notes on its age, and the CLI version, contract version and time of the check, as in [`audit package`](#output-4). |
 | `server` | The server of the organization's earliest run list, or `null` when no run list of the organization is held. |
 | `server_taken_from_the_run_lists` | `true` when `server` is set. The command is never given a server. |
 | `run_lists` | Each file given, with `path`, `verified`, `refusal` (`reason` and `message`, or `null`), `read_only_to_compare`, `failed` and `signed_by`. `signed_by` is `null` for a run list that did not verify, or holds `key_id` and the `sentence` printed. A file that was read also has `server`, `organization_id`, `period_start`, `period_end`, `statements_read_at`, `issued_at`, `content_digest`, `payload_digest`, `listing`, `run_count`, `previous` (`null`, or `period_start` and `content_digest`), `replaces` (the sentence printed, or `null`), `ended_with_a_statement`, `still_open` and `ended_with_no_statement` (for each reason, a `count` and the `sentence` printed). |
@@ -4926,7 +5206,7 @@ iltero audit runs --organization 2f5c1c0e-7d0a-4a52-9c1b-3a1f6d9e8b21 --format j
 ### Exit codes
 
 This command never exits `1`, `3`, `8` or `10`. When several things fail, the command exits with the code that
-comes first in the [precedence order](#exit-codes-26).
+comes first in the [precedence order](#exit-codes-27).
 
 | Code | Meaning |
 | --- | --- |
@@ -5030,14 +5310,14 @@ No signed document names the location that was read, and the output says so. Wit
 files cited only by records the package does not hold, or refused documents whose path is not known. It also says that a
 run statement does not say which files were stored.
 
-A refused package prints what [`audit package`](#output-3) prints for it, as text or as JSON. With `--format json`, any
+A refused package prints what [`audit package`](#output-4) prints for it, as text or as JSON. With `--format json`, any
 other error before the fetch prints only a message on stderr. Otherwise the object has these keys:
 
 | Key | Meaning |
 | --- | --- |
 | `source` | The storage's `provider` and `location`. |
 | `location_note` | The sentence that says no signed document names the location, or `null` when the package has no runs. |
-| `signing_keys_file`, `signing_keys_file_notes` | The signing keys file used, or `null` when none was given with `--record`, and the notes on its age, as in [`audit package`](#output-3). |
+| `signing_keys_file`, `signing_keys_file_notes` | The signing keys file used, or `null` when none was given with `--record`, and the notes on its age, as in [`audit package`](#output-4). |
 | `out` | The folder given with `--out`, as a full path. |
 | `input` | What was given: its `kind` (`package` or `record`), `path`, `signed` (`true` or `false` for a package, `null` for a record), `record_digest` (`null` for a package), `statement_digest` (the package statement's digest, `null` for a record) and `signed_by` (the fields of `package.signed_by` in `audit package`, or `null` for a record or an unsigned package). |
 | `runs` | For a package, each run's `run_id`, `statement_digest`, `signed_by` and `kept_file_storage_when_opened`, which is what its run statement says of its storage: `state`, `problem`, `latest_check_id` and `latest_check_at`. Empty for a record. |
@@ -5092,7 +5372,7 @@ iltero storage fetch --from s3://acme-evidence/iltero/artifacts/7f3c1f0e-5a3b-4a
 ### Exit codes
 
 When files have several outcomes, the command exits with the code that comes first in the
-[precedence order](#exit-codes-26).
+[precedence order](#exit-codes-27).
 
 Exit `5` ranks before exit `9`, so when the size limit is reached, exit `5` can hide a file that differs. Look for the
 outcomes `differs` and `too_large` in the output, or at `files_not_as_named` in the JSON output. The files after the
@@ -5248,7 +5528,8 @@ pair is not a valid assertion. Every assertion sets `spec.change_type`, to `iac_
 `null` for an assertion about any change. A file without it is not a valid assertion.
 
 An assertion that only scanners decide has no rule (`spec.assert: null`) and names its stages under
-`spec.evidence.stages`. It may name `plan` and `runtime`. `iac check` reads scanner results only at the `plan` stage.
+`spec.evidence.stages`. It may name `plan` and `runtime`. `iac check` reads scanner results only at the `plan` stage,
+and `iac runtime check` at the `runtime` stage.
 Another stage, such as `post_verify`, is reported under the key `spec.evidence.stages`. `iac check` and `image check`
 refuse such a file when they load the assertions (exit `5`).
 
@@ -5810,9 +6091,9 @@ echo "ILTERO_SIGNING_KEYS_FILE=$RUNNER_TEMP/signing-keys.json" >> "$GITHUB_ENV"
 
 ## `iltero run close`
 
-`run close` closes a tracked run: a run of the stack, a build run or an image deploy run. Iltero Platform answers with
-what was required of each unit of the run and never accepted. The command prints the run's totals, then one
-line for each unit with its own counts:
+`run close` closes a tracked run: a run that deploys the stack, a runtime check run, a build run or an image deploy run.
+Iltero Platform answers with what was required of each unit of the run and never accepted. The command prints the run's
+totals, then one line for each unit with its own counts:
 
 - The unit's required assertions that never got an accepted result. An assertion required at two stages counts once
   for each stage where it has no accepted result.
@@ -5874,6 +6155,7 @@ accepted result. The other fields are:
 | `missing_documents_count` | How many missing documents there are. |
 | `stage_gaps` | Every stage that accepted no record, with its `unit`, `stage` and three lists. A gap with a `null` unit holds the entries that named no unit. |
 | `stage_gaps_count` | How many stage gaps there are, not counting a gap with a `null` unit in a run that holds units. |
+| `type` | Always `runtime_check`. Only the answer for a runtime check run has this field. |
 | `upload_budget_exceeded` | `null`, or the `stage`, the `unit` (`null` when none) and the `received_at` time of the upload that went over the limit. |
 
 In a stage gap, `refused_records` and `refused_uploads` each hold entries with a `digest` and a `reason`. At the plan
@@ -5895,25 +6177,36 @@ stdout, and its error is on stderr.
 
 Iltero Platform may close a run on its own, so the command is optional. Run it to close the run at once, or to get the
 list of what was required of each unit and never accepted. Run it once, from a job that runs after every other job of
-the pipeline, and only when they all succeeded. That job must not run a check itself, or Iltero Platform refuses to
-close the run (exit `7`). An image build may close its run from the job that records it. If Iltero Platform has already
-closed the run, the command returns the closed run's answer. A pipeline that failed stays open, so its failed jobs can
-be re-run. Once the run has ended, re-run the pipeline from the plan job.
+the pipeline, and only when they all succeeded. The closing job must not run a check itself, or Iltero Platform refuses
+to close the run (exit `7`). Two kinds of run are exceptions. An image build may close its run from the job that records
+it. A [runtime check run](#close-a-runtime-check-run) may be closed from any job after the check, also when the check
+failed. If Iltero Platform has already closed the run, the command returns the closed run's answer. A pipeline that
+failed stays open, so its failed jobs can be re-run. Once the run has ended, re-run the pipeline from the plan job.
 
 The command gets the job's identity token as `iac check` does in a tracked run. See [In a tracked
 run](#in-a-tracked-run).
 
-With `--environment` alone, the command closes the latest run of the job's pipeline run for the project's stack
-(`platform.stack_id`) and that environment. With `--application` alone, it closes the latest build run of the job's
-pipeline run for that application. With both, it closes the latest image deploy run of the job's pipeline run for
-that application and environment. It reads the project configuration named by
-`--config`, or found from the current directory. A project that is not linked to Iltero Platform is refused (exit
-`2`).
+With `--environment` alone, the command closes the latest run of the job's pipeline run that deploys the project's stack
+(`platform.stack_id`) to that environment. With `--runtime-check` as well, it closes the latest runtime check run of
+that stack and environment instead. With `--application` alone, it closes the latest build run of the job's pipeline run
+for that application. With `--application` and `--environment`, it closes the latest image deploy run of the job's
+pipeline run for that application and environment. It reads the project configuration named by `--config`, or found from
+the current directory. A project that is not linked to Iltero Platform is refused (exit `2`).
+
+### Close a runtime check run
+
+After [`iac runtime check`](#iltero-iac-runtime-check), run `run close --runtime-check --environment <name>` from a later
+job. Close the run after a failed check too. Do not close it while the output of the check says that a record has no
+answer, because a record not yet checked when the run closes is not accepted.
+
+The answer covers the `runtime` stage only. The command refuses an answer that does not say the closed run is a runtime
+check run (exit `9`), or that lists another stage (exit `4`).
 
 ### Usage
 
 ```text
 iltero run close --environment <name> [--config <path>] [--out <path>] [--format <text|json>]
+iltero run close --runtime-check --environment <name> [--config <path>] [--out <path>] [--format <text|json>]
 iltero run close --application <key> [--config <path>] [--out <path>] [--format <text|json>]
 iltero run close --application <key> --environment <name> [--config <path>] [--out <path>] [--format <text|json>]
 ```
@@ -5922,8 +6215,9 @@ iltero run close --application <key> --environment <name> [--config <path>] [--o
 
 | Option | Description | Default |
 | --- | --- | --- |
-| `--environment <name>` | The environment a run of the stack, or an image deploy run, deploys to. | At least one of `--environment` and `--application` is required (exit `2`) |
+| `--environment <name>` | The environment that a run of the stack or an image deploy run deploys to, or that a runtime check read. | At least one of `--environment` and `--application` is required (exit `2`) |
 | `--application <key>` | The application a build run or an image deploy run is about. | |
+| `--runtime-check` | Close the run of `iac runtime check` for the stack in `--environment`. Requires `--environment`, and refuses `--application` (exit `2`). | off |
 | `--config <path>` | The project configuration file. Its `platform.stack_id` names the stack. | `.iltero/config.yml`, found from the current directory |
 | `--out <path>` | Keep Iltero Platform's answer in this directory, as `close.json`. | |
 | `--format <text\|json>` | `text` for a person. `json` prints Iltero Platform's answer as one JSON object. | `text` |
@@ -5935,6 +6229,7 @@ of the pipeline run that can get an identity token and runs no check can close t
 
 ```bash
 iltero run close --environment production --out ./assurance
+iltero run close --runtime-check --environment production
 iltero run close --application api
 iltero run close --application api --environment production
 iltero run close --environment production --format json > close-answer.json
@@ -5945,10 +6240,10 @@ iltero run close --environment production --format json > close-answer.json
 | Code | Meaning |
 | --- | --- |
 | `0` | The run is closed. What was required of each unit and never accepted, and each stage that accepted no record, is counted and listed. |
-| `2` | No project configuration, or one with no `platform` section, neither `--environment` nor `--application`, a value Iltero Platform cannot accept, no identity token, `ILTERO_API_URL` unset, or `ILTERO_API_URL` naming another server than `platform.api_url`. Nothing was sent. |
+| `2` | No project configuration, or one with no `platform` section, neither `--environment` nor `--application`, `--runtime-check` without `--environment` or with `--application`, a value Iltero Platform cannot accept, no identity token, `ILTERO_API_URL` unset, or `ILTERO_API_URL` naming another server than `platform.api_url`. Nothing was sent. |
 | `4` | Iltero Platform could not read the request, or its answer is malformed. |
 | `7` | `--out` could not be created or is reached through a link, and nothing was sent. Or Iltero Platform or the CI system's token service refused the request, could not be reached, or stayed busy. Or the run is closed and Iltero Platform will not state what it never received for it. |
-| `9` | Iltero Platform closed another run than the one asked for, such as a run of another stack, environment or application. |
+| `9` | Iltero Platform closed another run than the one asked for, such as a run of another stack, environment or application, or a runtime check run when `--runtime-check` was not given. Or `--runtime-check` was given, and the answer does not say that the closed run is a runtime check run. |
 
 ## Configuration file
 
@@ -6015,7 +6310,7 @@ The CLI enforces these rules:
   are refused.
 - An environment name holds only lowercase letters, digits, `_` and `-`, starts with a letter or a digit, and is at
   most 50 characters. The CLI does not change its case, so `Prod` is refused. The same rule applies to `--environment`
-  on `init`, `iac check`, `image check` and `run close` (exit `2` otherwise).
+  on `init`, `iac check`, `iac runtime check`, `image check` and `run close` (exit `2` otherwise).
 
 The CLI always hides sensitive values before it checks or stores anything. There is no option to turn redaction off.
 The `redaction` keys add to the hidden values or keep a value visible with a stated reason.
@@ -6044,6 +6339,9 @@ A change passes through up to four stages:
 | `pre_deploy` | The approval step just before the apply |
 | `post_deploy` | After the apply |
 | `post_verify` | After the post-deploy stage, against two readings of the deployed resources |
+
+[`iac runtime check`](#iltero-iac-runtime-check) has one stage of its own, `runtime`. It is not a stage of a change, and
+`out_of_scope` does not affect it.
 
 A record has every expected stage when every stage in its scope has run. `car.json` says so in
 `all_expected_stages_reported`. A project expects all four stages unless `out_of_scope` lists `post_verify`, the only
@@ -6144,13 +6442,14 @@ the server's operator, or save it unchanged from the server's address `/v1/signi
 `curl --fail -o /secure/signing-keys.json https://iltero.example.com/v1/signing/keys`.
 
 Give the file with `ILTERO_SIGNING_KEYS_FILE`, or with `--signing-keys-file` on the commands that have it. The option
-takes precedence over the variable. `iac check` and `image check` read only the variable.
+takes precedence over the variable. `iac check`, `iac runtime check` and `image check` read only the variable.
 
 The following table lists the commands that use the file:
 
 | Command | When no file is given | When the file has expired |
 | --- | --- | --- |
 | `iac check` and `image check` in a tracked run | Download it for this stage only | Refuse it at the plan and pre-deploy stages (exit `5`). Print a warning and go on at the post-deploy and post-verify stages. |
+| `iac runtime check` | Download it for this command only | Refuse it (exit `5`) |
 | `image statement` | Download it for this command only | Refuse it (exit `5`) |
 | `image admission check` | Stop (exit `2`) | Refuse it (exit `5`) |
 | `audit package`, `audit runs`, and `storage fetch` with `--package` | Stop (exit `2`) | Go on, and say so |
@@ -6218,8 +6517,8 @@ digest.
 | `ILTERO_CACHE_DIR` | The cache folder that holds the pinned scanners. Default `~/.iltero/cache`, or `%LOCALAPPDATA%\iltero\cache` on Windows. A folder inside the git repository that holds the current folder is refused (exit `2`), and on Windows one outside the user profile. A cache folder that is a link is refused (exit `9`). See [`iltero scanners install`](#iltero-scanners-install). |
 | `ILTERO_REFUSE_UNTRUSTED_PROGRAMS` | Set to `1` to refuse untrusted programs outside CI, as the CLI always does in CI. See [`iltero doctor`](#iltero-doctor). |
 | `ILTERO_API_URL` | The Iltero Platform API, including its version path, for example `https://api.iltero.com/v1`. Must use HTTPS. `iac check` and `image check` warn when it is set and the project is not linked. |
-| `ILTERO_ID_TOKEN` | The job's identity token, on a CI system the CLI cannot ask for one. Refused when the job can ask its CI system. |
-| `ILTERO_SIGNING_KEYS_FILE` | The path of the server's [signing keys file](#signing-keys-file). `--signing-keys-file` takes precedence. When it is set but empty, `iac check` and `image check` in a tracked run, `image statement` and `keys fetch` stop (exit `2`). |
+| `ILTERO_ID_TOKEN` | The job's identity token, on a CI system the CLI cannot ask for one. Refused when the job can ask its CI system. `iac runtime check` accepts it only in a run of one unit. |
+| `ILTERO_SIGNING_KEYS_FILE` | The path of the server's [signing keys file](#signing-keys-file). `--signing-keys-file` takes precedence. When it is set but empty, `iac check` and `image check` in a tracked run, `iac runtime check`, `image statement` and `keys fetch` stop (exit `2`). |
 | `HTTPS_PROXY`, `NO_PROXY` | The proxy for Iltero Platform, for the downloads of `scanners install` and for the vulnerability databases of a build run, and the hosts reached without it. Lowercase names work too. Only `http://` and `https://` proxies are accepted. |
 | `HTTP_PROXY` | The proxy for plain HTTP requests. The CLI makes none itself. In a build run, it passes the proxy to Trivy, which downloads its own vulnerability databases. The lowercase name works too. Only `http://` and `https://` proxies are accepted. |
 | `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE` | A file of trusted certificate authorities that replaces the default ones. If both are set, they must name the same file. In a build run, the CLI also passes the file to Trivy for its database downloads. |

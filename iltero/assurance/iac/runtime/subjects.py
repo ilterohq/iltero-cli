@@ -20,18 +20,17 @@ from iltero_schemas.models.iac.runtime_resolutions import (
 )
 from iltero_schemas.models.iac.scanner_check_mapping import checks_to_run
 from iltero_schemas.models.iac.scanner_evidence_reading import kept_mappings
-from iltero_schemas.models.iac.scanner_reports.prowler_reading import ProwlerReading
-from iltero_schemas.models.iac.scanner_reports.readers import TOOL_READINGS
 
 from iltero.assurance.car.assertion_index import cited_index
 from iltero.assurance.car.kept_files import record_kept_files
 from iltero.assurance.car.loaded_record import Problem, Record
 from iltero.assurance.car.resolutions import Resolutions
+from iltero.assurance.iac.runtime.deployed_reading import DeployedReading, deployed_reading_reader
 from iltero.assurance.iac.runtime.kept_files import runtime_kept_files
 from iltero.assurance.iac.runtime.reading import reading_is_empty
 
 
-def kept_reading(record: Record, change: IacRuntimeCheck) -> ProwlerReading | None:
+def kept_reading(record: Record, change: IacRuntimeCheck) -> DeployedReading | None:
     """What the report the runtime stage kept covers and names, or ``None`` when the stage's files do not give it. The
     contract reports each such file as a problem of its own."""
     files = runtime_kept_files(record, change).as_kept_files()
@@ -41,10 +40,11 @@ def kept_reading(record: Record, change: IacRuntimeCheck) -> ProwlerReading | No
     report = scanners.reports[0]
     mappings = kept_mappings(scanners, files, "", [])
     document = files.reports.get(report.report_digest)
-    if document is None or len(mappings) != len(scanners.scanner_check_mappings) or report.tool not in TOOL_READINGS:
+    read = deployed_reading_reader(report.tool)
+    if document is None or len(mappings) != len(scanners.scanner_check_mappings) or read is None:
         return None
     try:
-        return TOOL_READINGS[report.tool](document, checks_to_run(mappings, report.tool, Stage.RUNTIME))
+        return read(document, checks_to_run(mappings, report.tool, Stage.RUNTIME))
     except ValueError:
         return None
 

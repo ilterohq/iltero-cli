@@ -84,7 +84,8 @@ def _are(count: int) -> str:
     return "is" if count == 1 else "are"
 
 
-def _failed_results(observations: list[ScannerObservations]) -> list[tuple[str, str]]:
+def failed_results(observations: list[ScannerObservations]) -> list[tuple[str, str]]:
+    """The check and the resource of each failed result of a mapped check on a deployed resource."""
     return [
         (result.rule_id, result.scanner_address)
         for each in observations
@@ -97,7 +98,7 @@ def _failures(
     observations: list[ScannerObservations], unmatched: Mapping[str, str] | None, in_the_unit: set[str]
 ) -> _Failures:
     """``unmatched`` is each resource matched to no unit with its reason, or ``None`` when that is not known."""
-    failed = _failed_results(observations)
+    failed = failed_results(observations)
     rows: list[tuple[str, str, str]] = []
     nowhere = 0
     for rule, resource in failed:
