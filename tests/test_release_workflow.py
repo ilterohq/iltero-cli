@@ -55,7 +55,7 @@ def _project(folder: Path, version: str, contract: str = "0.2.0") -> None:
 
 
 @pytest.mark.parametrize(
-    ("version", "tag"), [("0.9.0", "v0.9.0"), ("0.9.0rc1", "v0.9.0-rc.1"), ("1.10.0rc12", "v1.10.0-rc.12")]
+    ("version", "tag"), [("0.9.0", "v0.9.0"), ("0.9.0rc1", "v0.9.0rc1"), ("1.10.0rc12", "v1.10.0rc12")]
 )
 def test_the_tag_of_the_project_version_is_accepted(tmp_path: Path, version: str, tag: str) -> None:
     _project(tmp_path, version)
@@ -66,11 +66,13 @@ def test_the_tag_of_the_project_version_is_accepted(tmp_path: Path, version: str
     ("version", "tag"),
     [
         ("0.9.0", "v0.9.1"),
-        ("0.9.0", "v0.9.0-rc.1"),
+        ("0.9.0", "v0.9.0rc1"),
         ("0.9.0rc1", "v0.9.0"),
-        ("0.9.0rc1", "v0.9.0rc1"),
-        ("0.9.0rc1", "v0.9.0-rc.2"),
-        ("0.9.0-rc.1", "v0.9.0-rc1"),
+        ("0.9.0rc1", "v0.9.0-rc.1"),
+        ("0.9.0rc1", "v0.9.0rc2"),
+        ("0.9.0-rc.1", "v0.9.0-rc.1"),
+        ("0.9.0rc0", "v0.9.0rc0"),
+        ("0.9.0rc01", "v0.9.0rc01"),
         ("0.9.0b1", "v0.9.0b1"),
     ],
 )
@@ -83,12 +85,12 @@ def test_any_other_tag_is_refused(tmp_path: Path, version: str, tag: str) -> Non
 
 def test_a_commit_that_is_not_on_main_is_refused(tmp_path: Path) -> None:
     _project(tmp_path, "0.9.0rc1")
-    assert _run(tmp_path, "verify", TAG_STEP, "v0.9.0-rc.1", on_main=False).returncode == 1
+    assert _run(tmp_path, "verify", TAG_STEP, "v0.9.0rc1", on_main=False).returncode == 1
 
 
 @pytest.mark.parametrize(
     ("tag", "contract", "code"),
-    [("v0.9.0-rc.1", "0.2.0rc1", 0), ("v0.9.0-rc.1", "0.2.0", 0), ("v0.9.0", "0.2.0", 0), ("v0.9.0", "0.2.0rc1", 1)],
+    [("v0.9.0rc1", "0.2.0rc1", 0), ("v0.9.0rc1", "0.2.0", 0), ("v0.9.0", "0.2.0", 0), ("v0.9.0", "0.2.0rc1", 1)],
 )
 def test_only_a_candidate_may_depend_on_a_candidate_of_the_contract(
     tmp_path: Path, tag: str, contract: str, code: int
@@ -97,7 +99,7 @@ def test_only_a_candidate_may_depend_on_a_candidate_of_the_contract(
     assert _run(tmp_path, "verify", CONTRACT_STEP, tag).returncode == code
 
 
-@pytest.mark.parametrize(("tag", "marked"), [("v0.9.0-rc.1", True), ("v0.9.0", False)])
+@pytest.mark.parametrize(("tag", "marked"), [("v0.9.0rc1", True), ("v0.9.0", False)])
 def test_only_a_candidate_is_published_as_a_prerelease(tmp_path: Path, tag: str, marked: bool) -> None:
     done = _run(tmp_path, "github-release", RELEASE_STEP, tag)
     assert done.returncode == 0
@@ -105,8 +107,8 @@ def test_only_a_candidate_is_published_as_a_prerelease(tmp_path: Path, tag: str,
     assert ("--prerelease" in done.stdout.split()) is marked
 
 
-@pytest.mark.parametrize(("tag", "code"), [("v0.9.0-rc.1", 0), ("v0.9.0", 1)])
+@pytest.mark.parametrize(("tag", "code"), [("v0.9.0rc1", 0), ("v0.9.0", 1)])
 def test_the_changelog_needs_a_section_for_the_tag(tmp_path: Path, tag: str, code: int) -> None:
-    text = "# Changelog\n\n## [Unreleased]\n\n## [0.9.0-rc.1]\n\nA candidate.\n\n## [0.8.0]\n\nFirst.\n"
+    text = "# Changelog\n\n## [Unreleased]\n\n## [0.9.0rc1]\n\nA candidate.\n\n## [0.8.0]\n\nFirst.\n"
     (tmp_path / "CHANGELOG.md").write_text(text, encoding="utf-8")
     assert _run(tmp_path, "verify", CHANGELOG_STEP, tag).returncode == code

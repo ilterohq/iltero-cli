@@ -47,8 +47,8 @@ final version and never a candidate. To install a candidate, name its exact vers
 pip install iltero-cli==X.Y.ZrcN
 ```
 
-The [releases page](https://github.com/ilterohq/iltero-cli/releases) marks each candidate as a pre-release. A
-candidate's tag is `vX.Y.Z-rc.N`. Its version on PyPI and in its file names is `X.Y.ZrcN`.
+The [releases page](https://github.com/ilterohq/iltero-cli/releases) marks each candidate as a pre-release. Its
+tag is `vX.Y.ZrcN`.
 
 ## Install from source
 
